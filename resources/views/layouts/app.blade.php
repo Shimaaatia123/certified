@@ -13,6 +13,17 @@
         @yield('title', config('app.name', 'Certified'))
     </title>
 
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Certified — Online Learning & Certification Platform">
+    <meta property="og:description"
+        content="Full-stack learning and certification platform built with Laravel and PHP.">
+    <meta property="og:url" content="{{ url('/') }}">
+    <meta property="og:image" content="{{ asset('Images/og-certified.png') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+
     <!-- Google Font -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
