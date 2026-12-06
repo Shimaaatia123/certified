@@ -4,11 +4,7 @@
      Secure Message Transmission Experience
      ========================================================= --}}
 
-@once
-    @push('styles')
-        <link rel="stylesheet" href="{{ asset('assets/css/contact/communication-flow.css') }}">
-    @endpush
-@endonce
+
 
 <section class="communication-flow" id="communication-flow" aria-labelledby="communication-flow-title"
     data-communication-flow>
