@@ -4,13 +4,14 @@
 
     <div class="container-custom">
 
-        {{-- =========================
-         Logo
-    ========================== --}}
+        {{-- Logo --}}
 
-        <a href="{{ route('home') }}" class="navbar-logo" aria-label="Certified Home">
+        <a href="{{ route('home') }}" class="navbar-logo"
+            aria-label="{{ __('navbar.certified_home') }}">
 
-            <img src="{{ asset('images/logo/logo.png') }}" alt="Certified Logo" class="navbar-logo-image">
+            <img src="{{ asset('images/logo/logo.png') }}"
+                alt="Certified Logo"
+                class="navbar-logo-image">
 
             <span class="navbar-logo-text">
                 Certified
@@ -19,59 +20,46 @@
         </a>
 
 
-        {{-- =========================
-         Desktop Navigation
-    ========================== --}}
+        {{-- Desktop Navigation --}}
 
-        <nav class="main-navigation" aria-label="Primary Navigation">
+        <nav class="main-navigation"
+            aria-label="{{ __('navbar.primary_navigation') }}">
 
             <ul class="nav-menu">
 
                 <li class="nav-item">
-
-                    <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
-                        Home
+                    <a href="{{ route('home') }}"
+                        class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
+                        {{ __('navbar.home') }}
                     </a>
-
                 </li>
 
-
                 <li class="nav-item">
-
                     <a href="{{ route('courses.route') }}"
                         class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}">
-                        Courses
+                        {{ __('navbar.courses') }}
                     </a>
-
                 </li>
 
-
                 <li class="nav-item">
-
                     <a href="{{ route('certificates') }}"
                         class="nav-link {{ request()->routeIs('certificates') ? 'active' : '' }}">
-                        Certificates
+                        {{ __('navbar.certificates') }}
                     </a>
-
                 </li>
 
-
                 <li class="nav-item">
-
-                    <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}">
-                        About
+                    <a href="{{ route('about') }}"
+                        class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}">
+                        {{ __('navbar.about') }}
                     </a>
-
                 </li>
 
-
                 <li class="nav-item">
-
                     <a href="{{ route('contact') }}"
                         class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}">
-                        Contact
+                        {{ __('navbar.contact') }}
                     </a>
-
                 </li>
 
             </ul>
@@ -79,20 +67,20 @@
         </nav>
 
 
-        {{-- =========================
-         Desktop Actions
-    ========================== --}}
+        {{-- Desktop Actions --}}
 
         <div class="navbar-actions">
 
-            {{-- =========================
-             Language Switcher
-        ========================== --}}
+            {{-- Language Switcher --}}
 
             <div class="navbar-language">
 
-                <button type="button" class="navbar-language-button" id="navbarLanguageButton"
-                    aria-label="Change language" aria-expanded="false" aria-haspopup="true">
+                <button type="button"
+                    class="navbar-language-button"
+                    id="navbarLanguageButton"
+                    aria-label="{{ __('navbar.change_language') }}"
+                    aria-expanded="false"
+                    aria-haspopup="true">
 
                     <span class="navbar-language-icon" aria-hidden="true">
                         <i class="fa-solid fa-globe"></i>
@@ -108,21 +96,27 @@
 
                 </button>
 
-                <div class="navbar-language-dropdown" id="navbarLanguageDropdown" role="menu"
-                    aria-label="Language selection">
+                <div class="navbar-language-dropdown"
+                    id="navbarLanguageDropdown"
+                    role="menu"
+                    aria-label="{{ __('navbar.language_selection') }}">
 
-                    <div class="navbar-language-heading">Language</div>
+                    <div class="navbar-language-heading">
+                        {{ __('navbar.language') }}
+                    </div>
 
                     <a href="{{ LaravelLocalization::getLocalizedURL('en') }}"
                         class="navbar-language-option {{ app()->getLocale() === 'en' ? 'active' : '' }}"
-                        role="menuitem" hreflang="en" lang="en">
+                        role="menuitem"
+                        hreflang="en"
+                        lang="en">
 
                         <span class="navbar-language-option-icon" aria-hidden="true">
                             <i class="fa-solid fa-language"></i>
                         </span>
 
                         <span class="navbar-language-option-text">
-                            <strong>English</strong>
+                            <strong>{{ __('navbar.english') }}</strong>
                             <small>EN</small>
                         </span>
 
@@ -136,14 +130,16 @@
 
                     <a href="{{ LaravelLocalization::getLocalizedURL('ar') }}"
                         class="navbar-language-option {{ app()->getLocale() === 'ar' ? 'active' : '' }}"
-                        role="menuitem" hreflang="ar" lang="ar">
+                        role="menuitem"
+                        hreflang="ar"
+                        lang="ar">
 
                         <span class="navbar-language-option-icon" aria-hidden="true">
                             <i class="fa-solid fa-language"></i>
                         </span>
 
                         <span class="navbar-language-option-text">
-                            <strong>العربية</strong>
+                            <strong>{{ __('navbar.arabic') }}</strong>
                             <small>AR</small>
                         </span>
 
@@ -162,44 +158,45 @@
 
             @guest
 
-                {{-- =========================
-                 Guest Actions
-            ========================== --}}
+                {{-- Guest Actions --}}
 
                 <a href="{{ route('login') }}" class="btn-login">
-                    Login
+                    {{ __('navbar.login') }}
                 </a>
 
                 <a href="{{ route('register') }}" class="btn-register">
-                    Register
+                    {{ __('navbar.register') }}
                 </a>
+
             @else
-                {{-- =========================
-                 Dashboard
-            ========================== --}}
+
+                {{-- Dashboard --}}
 
                 <a href="{{ route('admin.dashboard') }}"
-                    class="navbar-dashboard {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" aria-label="Dashboard">
+                    class="navbar-dashboard {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
+                    aria-label="{{ __('navbar.dashboard') }}">
 
                     <span class="dashboard-icon" aria-hidden="true">
                         <i class="fa-solid fa-gauge-high"></i>
                     </span>
 
                     <span class="dashboard-label">
-                        Dashboard
+                        {{ __('navbar.dashboard') }}
                     </span>
 
                 </a>
 
 
-                {{-- =========================
-                 User Menu
-            ========================== --}}
+                {{-- User Menu --}}
 
                 <div class="user-menu">
 
-                    <button type="button" class="user-button" id="userMenuButton" aria-label="User Menu"
-                        aria-expanded="false" aria-haspopup="true">
+                    <button type="button"
+                        class="user-button"
+                        id="userMenuButton"
+                        aria-label="{{ __('navbar.user_menu') }}"
+                        aria-expanded="false"
+                        aria-haspopup="true">
 
                         <span class="user-avatar" aria-hidden="true">
                             <i class="fa-regular fa-user"></i>
@@ -218,12 +215,14 @@
 
                     {{-- User Dropdown --}}
 
-                    <div class="user-dropdown" id="userDropdown" role="menu">
+                    <div class="user-dropdown"
+                        id="userDropdown"
+                        role="menu">
 
                         <div class="user-dropdown-header">
 
                             <span class="user-dropdown-label">
-                                Signed in as
+                                {{ __('navbar.signed_in_as') }}
                             </span>
 
                             <strong>
@@ -232,35 +231,36 @@
 
                         </div>
 
-
                         <div class="user-dropdown-divider"></div>
 
-
-                        <a href="{{ route('admin.dashboard') }}" class="user-dropdown-item" role="menuitem">
+                        <a href="{{ route('admin.dashboard') }}"
+                            class="user-dropdown-item"
+                            role="menuitem">
 
                             <span class="dropdown-item-icon" aria-hidden="true">
                                 <i class="fa-solid fa-gauge-high"></i>
                             </span>
 
                             <span>
-                                Dashboard
+                                {{ __('navbar.dashboard') }}
                             </span>
 
                         </a>
-
 
                         <form method="POST" action="{{ route('logout') }}">
 
                             @csrf
 
-                            <button type="submit" class="user-logout" role="menuitem">
+                            <button type="submit"
+                                class="user-logout"
+                                role="menuitem">
 
                                 <span class="logout-icon" aria-hidden="true">
                                     <i class="fa-solid fa-right-from-bracket"></i>
                                 </span>
 
                                 <span>
-                                    Log Out
+                                    {{ __('navbar.logout') }}
                                 </span>
 
                             </button>
@@ -276,11 +276,12 @@
         </div>
 
 
-        {{-- =========================
-         Mobile Toggle
-    ========================== --}}
+        {{-- Mobile Toggle --}}
 
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Open Menu" aria-expanded="false"
+        <button class="mobile-toggle"
+            id="mobileToggle"
+            aria-label="{{ __('navbar.open_menu') }}"
+            aria-expanded="false"
             type="button">
 
             <i class="fa-solid fa-bars"></i>
@@ -290,26 +291,27 @@
     </div>
 
 
-    {{-- =========================
-     Mobile Overlay
-========================== --}}
+    {{-- Mobile Overlay --}}
 
     <div class="mobile-overlay" id="mobileOverlay"></div>
 
 
-    {{-- =========================
-     Mobile Menu
-========================== --}}
+    {{-- Mobile Menu --}}
 
-    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu"
+        id="mobileMenu"
+        aria-hidden="true">
 
         <div class="mobile-menu-header">
 
             <span>
-                Menu
+                {{ __('navbar.menu') }}
             </span>
 
-            <button class="mobile-close" id="mobileClose" type="button" aria-label="Close Menu">
+            <button class="mobile-close"
+                id="mobileClose"
+                type="button"
+                aria-label="{{ __('navbar.close_menu') }}">
 
                 <i class="fa-solid fa-xmark"></i>
 
@@ -324,40 +326,38 @@
 
             <li>
                 <a href="{{ route('home') }}">
-                    Home
+                    {{ __('navbar.home') }}
                 </a>
             </li>
 
             <li>
                 <a href="{{ route('courses.route') }}">
-                    Courses
+                    {{ __('navbar.courses') }}
                 </a>
             </li>
 
             <li>
                 <a href="{{ route('certificates') }}">
-                    Certificates
+                    {{ __('navbar.certificates') }}
                 </a>
             </li>
 
             <li>
                 <a href="{{ route('about') }}">
-                    About
+                    {{ __('navbar.about') }}
                 </a>
             </li>
 
             <li>
                 <a href="{{ route('contact') }}">
-                    Contact
+                    {{ __('navbar.contact') }}
                 </a>
             </li>
 
         </ul>
 
 
-        {{-- =========================
-         Mobile Language
-    ========================== --}}
+        {{-- Mobile Language --}}
 
         <div class="mobile-language">
 
@@ -368,7 +368,7 @@
                 </span>
 
                 <span>
-                    Language
+                    {{ __('navbar.language') }}
                 </span>
 
             </div>
@@ -380,7 +380,7 @@
                     class="mobile-language-option {{ app()->getLocale() === 'en' ? 'active' : '' }}">
 
                     <span>
-                        English
+                        {{ __('navbar.english') }}
                     </span>
 
                     @if (app()->getLocale() === 'en')
@@ -394,7 +394,7 @@
                     class="mobile-language-option {{ app()->getLocale() === 'ar' ? 'active' : '' }}">
 
                     <span>
-                        العربية
+                        {{ __('navbar.arabic') }}
                     </span>
 
                     @if (app()->getLocale() === 'ar')
@@ -410,18 +410,17 @@
 
         @auth
 
-            {{-- =========================
-             Mobile Dashboard
-        ========================== --}}
+            {{-- Mobile Dashboard --}}
 
-            <a href="{{ route('admin.dashboard') }}" class="mobile-dashboard">
+            <a href="{{ route('admin.dashboard') }}"
+                class="mobile-dashboard">
 
                 <span class="mobile-dashboard-icon" aria-hidden="true">
                     <i class="fa-solid fa-gauge-high"></i>
                 </span>
 
                 <span class="mobile-dashboard-text">
-                    Dashboard
+                    {{ __('navbar.dashboard') }}
                 </span>
 
                 <span class="mobile-dashboard-arrow" aria-hidden="true">
@@ -429,19 +428,19 @@
                 </span>
 
             </a>
+
         @else
-            {{-- =========================
-             Mobile Guest Actions
-        ========================== --}}
+
+            {{-- Mobile Guest Actions --}}
 
             <div class="mobile-buttons">
 
                 <a href="{{ route('login') }}" class="btn-login">
-                    Login
+                    {{ __('navbar.login') }}
                 </a>
 
                 <a href="{{ route('register') }}" class="btn-register">
-                    Register
+                    {{ __('navbar.register') }}
                 </a>
 
             </div>
