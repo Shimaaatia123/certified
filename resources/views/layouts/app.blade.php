@@ -62,6 +62,7 @@
     <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
     <link rel="stylesheet" href="{{ asset('css/back-to-top.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/contact/contact-success.css') }}">
    
 
     @stack('styles')

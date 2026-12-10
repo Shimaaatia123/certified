@@ -31,25 +31,55 @@ class ContactMessageController extends Controller
         return view("Contact_Message.create");
     }
 
-    public function store(Request $request)
+        /**
+     * Validation rules shared by the public form and the admin form.
+     */
+    private function messageRules(): array
     {
-        $data = $request->validate([
+        return [
             'name'    => ['required', 'string', 'min:3', 'max:255'],
             'email'   => ['required', 'email', 'max:255'],
             'subject' => ['nullable', 'string', 'max:255'],
             'message' => ['required', 'string', 'min:10'],
+        ];
+    }
 
-        ]);
+    /**
+     * Public contact form (visitors): save the message and go back to the Contact page.
+     */
+    public function send(Request $request)
+    {
+        $data = $request->validate($this->messageRules());
 
         Contact_Message::create([
             'name'    => $data['name'],
             'email'   => $data['email'],
-            'subject' => $data['subject'],
+            'subject' => $data['subject'] ?? null,
             'message' => $data['message'],
             'status'  => 'new',
         ]);
 
-        return redirect()->route("admin.dashboard")->with('contact_message', 'Message Sent Successfully 🎉');
+        return redirect()->route('contact')
+            ->with('contact_message', 'Message Sent Successfully 🎉');
+    }
+
+    /**
+     * Admin dashboard form: save the message and go back to the dashboard.
+     */
+    public function store(Request $request)
+    {
+        $data = $request->validate($this->messageRules());
+
+        Contact_Message::create([
+            'name'    => $data['name'],
+            'email'   => $data['email'],
+            'subject' => $data['subject'] ?? null,
+            'message' => $data['message'],
+            'status'  => 'new',
+        ]);
+
+        return redirect()->route('admin.dashboard')
+            ->with('contacts_message', 'Contact Message Created Successfully ✨');
     }
 
     public function edit($id)

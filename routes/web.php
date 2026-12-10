@@ -38,8 +38,7 @@ Route::group(
 
         Route::view('/contact', 'pages.contact')->name('contact');
 
-        Route::post('/contact/send', [ContactMessageController::class, 'store'])
-            ->name('contact.send');
+        Route::post('/contact/send', [ContactMessageController::class, 'send'])->name('contact.send');
 
         Route::middleware('auth')->group(function () {
             Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
