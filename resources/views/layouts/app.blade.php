@@ -63,19 +63,7 @@
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
     <link rel="stylesheet" href="{{ asset('css/back-to-top.css') }}">
 
-    <!-- home CSS -->
-    <link rel="stylesheet" href="{{ asset('css/home/services.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/feature.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/home.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/hero.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/trusted.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/about.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/testimonial.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/how-it-works.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/call-to-action.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/stats.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/home/faq.css') }}">
-
+   
 
     <!-- course CSS -->
     <link rel="stylesheet" href="{{ asset('css/course/courses.css') }}">
@@ -142,19 +130,13 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
     </script>
-    <!-- home js -->
+        <!-- global js (every page) -->
     <script src="{{ asset('js/navbar.js') }}"></script>
-    <script src="{{ asset('js/home/hero.js') }}"></script>
-    <script src="{{ asset('js/home/features.js') }}"></script>
-    <script src="{{ asset('js/home/testimonial.js') }}"></script>
-    <script src="{{ asset('js/home/stats.js') }}"></script>
-    <script src="{{ asset('js/home/about.js') }}"></script>
-    <script src="{{ asset('js/home/services.js') }}"></script>
-    <script src="{{ asset('js/home/how-it-works.js') }}"></script>
-    <script src="{{ asset('js/home/call-to-action.js') }}"></script>
-    <script src="{{ asset('js/home/faq.js') }}"></script>
     <script src="{{ asset('js/footer.js') }}"></script>
     <script src="{{ asset('js/back-to-top.js') }}"></script>
+
+    <!-- page-specific js -->
+    @stack('scripts')
 
     <!-- course js -->
     <script src="{{ asset('js/course/courses.js') }}"></script>
