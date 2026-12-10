@@ -64,10 +64,6 @@
     <link rel="stylesheet" href="{{ asset('css/back-to-top.css') }}">
    
 
-    <!-- contact -->
-    <link rel="stylesheet" href="{{ asset('css/contact/contact-hero.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/contact/communication-flow.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/contact/conversation-terminal.css') }}">
     @stack('styles')
 
     {{-- @vite(['resources/sass/app.scss', 'resources/js/app.js']) --}}
@@ -113,11 +109,6 @@
     @stack('scripts')
 
     
-    <!-- contact js -->
-    <script src="{{ asset('js/contact/contact-hero.js') }}"></script>
-    <script src="{{ asset('js/contact/communication-flow.js') }}"></script>
-    <script src="{{ asset('js/contact/conversation-terminal.js') }}"></script>
-
-</body>
+    </body>
 
 </html>
