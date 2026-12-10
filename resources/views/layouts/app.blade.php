@@ -64,15 +64,6 @@
     <link rel="stylesheet" href="{{ asset('css/back-to-top.css') }}">
    
 
-    <!-- certificate css -->
-    <link rel="stylesheet" href="{{ asset('css/certificate/certificates.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/journey.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/trust-system.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/certificate-cta.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/certificate-tasks.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/certificate-spotlight.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/verification-demo.css') }}">
-
     <!-- about js -->
     <link rel="stylesheet" href="{{ asset('css/about/about-hero.css') }}">
     <link rel="stylesheet" href="{{ asset('css/about/trust-story.css') }}">
@@ -128,19 +119,7 @@
     <!-- page-specific js -->
     @stack('scripts')
 
-    <!-- certificate js -->
-    <script src="{{ asset('js/certificate/certificates.js') }}"></script>
-    <script src="{{ asset('js/certificate/trust-system.js') }}"></script>
-    <script src="{{ asset('js/certificate/certificate-cta.js') }}"></script>
-    <script src="{{ asset('js/certificate/certificate-tasks.js') }}"></script>
-    <script src="{{ asset('js/certificate/cert-spotlight.js') }}"></script>
-
-    {{-- QR Code Generator --}}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-    <script src="{{ asset('js/certificate/verification-demo.js') }}"></script>
-
-
+    
     <!-- about js -->
     <script src="{{ asset('js/about/about-hero.js') }}"></script>
     <script src="{{ asset('js/about/trust-story.js') }}"></script>
