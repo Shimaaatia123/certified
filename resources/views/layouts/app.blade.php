@@ -62,17 +62,7 @@
     <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
     <link rel="stylesheet" href="{{ asset('css/back-to-top.css') }}">
-
    
-
-    <!-- course CSS -->
-    <link rel="stylesheet" href="{{ asset('css/course/courses.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/course/hero.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/course/categories.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/course/featured-courses.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/course/testimonials.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/course/journey.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/course/course-cta.css') }}">
 
     <!-- certificate css -->
     <link rel="stylesheet" href="{{ asset('css/certificate/certificates.css') }}">
@@ -137,15 +127,6 @@
 
     <!-- page-specific js -->
     @stack('scripts')
-
-    <!-- course js -->
-    <script src="{{ asset('js/course/courses.js') }}"></script>
-    <script src="{{ asset('js/course/hero.js') }}"></script>
-    <script src="{{ asset('js/course/categories.js') }}"></script>
-    <script src="{{ asset('js/course/featured-courses.js') }}"></script>
-    <script src="{{ asset('js/course/course-testimonials.js') }}"></script>
-    <script src="{{ asset('js/course/journey.js') }}"></script>
-    <script src="{{ asset('js/course/course-cta.js') }}"></script>
 
     <!-- certificate js -->
     <script src="{{ asset('js/certificate/certificates.js') }}"></script>
