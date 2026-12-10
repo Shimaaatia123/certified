@@ -26,8 +26,7 @@
 
                 <a href="{{ route('home') }}" class="footer-logo" aria-label="Certified Home">
 
-                    <img src="{{ asset('images/logo/logo.png') }}" alt="Certified Logo">
-
+                <img src="{{ asset('images/logo/logo.webp') }}" alt="Certified Logo" width="46" height="46" loading="lazy" decoding="async">
                     <span class="footer-logo-text">
                         <strong class="footer-logo-c">C</strong>ertified
                     </span>

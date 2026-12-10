@@ -9,9 +9,7 @@
         <a href="{{ route('home') }}" class="navbar-logo"
             aria-label="{{ __('navbar.certified_home') }}">
 
-            <img src="{{ asset('images/logo/logo.png') }}"
-                alt="Certified Logo"
-                class="navbar-logo-image">
+        <img src="{{ asset('images/logo/logo.webp') }}" width="46" height="46" alt="Certified Logo" class="navbar-logo-image">
 
             <span class="navbar-logo-text">
                 Certified
