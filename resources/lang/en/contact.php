@@ -2,6 +2,8 @@
 
 return [
 
+    'success' => 'Your message was sent successfully 🎉',
+
     'hero'                  => [
 
         'eyebrow'              => 'Secure Communication Channel',

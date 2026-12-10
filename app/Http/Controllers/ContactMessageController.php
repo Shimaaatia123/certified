@@ -68,8 +68,7 @@ class ContactMessageController extends Controller
         ]);
 
         return redirect()->route('contact')
-            ->with('contact_message', 'Message Sent Successfully 🎉');
-    }
+            ->with('contact_message', __('contact.success'));    }
 
     /**
      * Admin dashboard form: save the message and go back to the dashboard.
