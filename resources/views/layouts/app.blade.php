@@ -105,6 +105,7 @@
     <script src="{{ asset('js/navbar.js') }}"></script>
     <script src="{{ asset('js/footer.js') }}"></script>
     <script src="{{ asset('js/back-to-top.js') }}"></script>
+    <script src="{{ asset('js/flash-message.js') }}"></script>
 
     <!-- page-specific js -->
     @stack('scripts')
