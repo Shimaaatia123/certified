@@ -64,13 +64,6 @@
     <link rel="stylesheet" href="{{ asset('css/back-to-top.css') }}">
    
 
-    <!-- about js -->
-    <link rel="stylesheet" href="{{ asset('css/about/about-hero.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/about/trust-story.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/about/verification-engine.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/about/verification-intelligence.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/about/verification-verdict.css') }}">
-
     <!-- contact -->
     <link rel="stylesheet" href="{{ asset('css/contact/contact-hero.css') }}">
     <link rel="stylesheet" href="{{ asset('css/contact/communication-flow.css') }}">
@@ -120,13 +113,6 @@
     @stack('scripts')
 
     
-    <!-- about js -->
-    <script src="{{ asset('js/about/about-hero.js') }}"></script>
-    <script src="{{ asset('js/about/trust-story.js') }}"></script>
-    <script src="{{ asset('js/about/verification-engine.js') }}"></script>
-    <script src="{{ asset('js/about/verification-intelligence.js') }}"></script>
-    <script src="{{ asset('js/about/verification-verdict.js') }}"></script>
-
     <!-- contact js -->
     <script src="{{ asset('js/contact/contact-hero.js') }}"></script>
     <script src="{{ asset('js/contact/communication-flow.js') }}"></script>
