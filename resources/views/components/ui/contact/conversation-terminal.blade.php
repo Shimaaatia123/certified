@@ -112,8 +112,8 @@
 
 
                 {{-- Laravel-ready form --}}
-                <form class="conversation-terminal__form" method="POST" action="{{ route('contact.send') }}"
-                    data-conversation-form novalidate>
+                <form id="contact-form" class="conversation-terminal__form" method="POST" action="{{ route('contact.send') }}"
+                data-conversation-form novalidate>
 
                     @csrf
 

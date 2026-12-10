@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Contact_Message;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Validator;
 class ContactMessageController extends Controller
 {
     public function index()
@@ -47,9 +47,17 @@ class ContactMessageController extends Controller
     /**
      * Public contact form (visitors): save the message and go back to the Contact page.
      */
-    public function send(Request $request)
+        public function send(Request $request)
     {
-        $data = $request->validate($this->messageRules());
+        $validator = Validator::make($request->all(), $this->messageRules());
+
+        if ($validator->fails()) {
+            return redirect()->to(route('contact') . '#contact-form')
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $data = $validator->validated();
 
         Contact_Message::create([
             'name'    => $data['name'],
