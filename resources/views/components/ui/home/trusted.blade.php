@@ -128,27 +128,27 @@
                 <!-- المجموعة الأولى -->
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/google.png') }}" alt="Google">
+                    <img src="{{ asset('images/companies/google.webp') }}" width="400" height="267" decoding="async" alt="Google">
                 </div>
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/microsoft.png') }}" alt="Microsoft">
+                    <img src="{{ asset('images/companies/microsoft.webp') }}" width="400" height="267" decoding="async" alt="Microsoft">
                 </div>
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/amazon.png') }}" alt="Amazon">
+                    <img src="{{ asset('images/companies/amazon.webp') }}" width="400" height="267" decoding="async" alt="Amazon">
                 </div>
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/meta.png') }}" alt="Meta">
+                    <img src="{{ asset('images/companies/meta.webp') }}" width="400" height="267" decoding="async" alt="Meta">
                 </div>
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/oracle.png') }}" alt="Oracle">
+                    <img src="{{ asset('images/companies/oracle.webp') }}" width="400" height="267" decoding="async" alt="Oracle">
                 </div>
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/ibm.png') }}" alt="IBM">
+                    <img src="{{ asset('images/companies/ibm.webp') }}" width="400" height="267" decoding="async" alt="IBM">
                 </div>
 
                 <!--
@@ -158,27 +158,27 @@
                 -->
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/google.png') }}" alt="Google">
+                    <img src="{{ asset('images/companies/google.webp') }}" width="400" height="267" decoding="async" alt="Google">
                 </div>
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/microsoft.png') }}" alt="Microsoft">
+                    <img src="{{ asset('images/companies/microsoft.webp') }}" width="400" height="267" decoding="async" alt="Microsoft">
                 </div>
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/amazon.png') }}" alt="Amazon">
+                    <img src="{{ asset('images/companies/amazon.webp') }}" width="400" height="267" decoding="async" alt="Amazon">
                 </div>
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/meta.png') }}" alt="Meta">
+                    <img src="{{ asset('images/companies/meta.webp') }}" width="400" height="267" decoding="async" alt="Meta">
                 </div>
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/oracle.png') }}" alt="Oracle">
+                    <img src="{{ asset('images/companies/oracle.webp') }}" width="400" height="267" decoding="async" alt="Oracle">
                 </div>
 
                 <div class="company-item">
-                    <img src="{{ asset('images/companies/ibm.png') }}" alt="IBM">
+                    <img src="{{ asset('images/companies/ibm.webp') }}" width="400" height="267" decoding="async" alt="IBM">
                 </div>
 
             </div>
