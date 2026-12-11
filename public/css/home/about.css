@@ -211,6 +211,8 @@
 
     max-width: 520px;
 
+    height: auto;
+
     position: relative;
 
     z-index: 2;

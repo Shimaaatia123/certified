@@ -73,7 +73,7 @@
      ASSETS
      ------
      Hero image:
-     public/images/hero/hero-banner.png
+     public/images/hero/hero-banner.webp
 
 
      RESPONSIVE BEHAVIOR
@@ -190,8 +190,7 @@
 
          <div class="hero-image-wrapper">
 
-             <img src="{{ asset('images/hero/hero-banner.png') }}" class="hero-image" alt="Hero">
-
+        <img src="{{ asset('images/hero/hero-banner.webp') }}" class="hero-image" alt="Hero" width="800" height="533" fetchpriority="high" decoding="async">
             <div class="floating-card hero-card-one">
 
                  <i class="fa-solid fa-certificate"></i>

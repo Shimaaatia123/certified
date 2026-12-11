@@ -531,6 +531,8 @@
     width: 100%;
 
     max-width: 620px;
+ 
+    height: auto;
 
     animation: floatImage 5s ease-in-out infinite;
 

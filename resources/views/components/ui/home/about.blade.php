@@ -43,7 +43,7 @@
      Assets:
      ----------------------------------------------------------
      About image:
-         public/images/about/about.png
+         public/images/about/about.webp
 
      Frontend Behavior:
      ----------------------------------------------------------
@@ -152,8 +152,7 @@
 
                     </div>
 
-                    <img src="{{ asset('images/about/about.png') }}" alt="About image" class="img-fluid about-image">
-
+            <img src="{{ asset('images/about/about.webp') }}" alt="About image" class="img-fluid about-image" width="800" height="533" loading="lazy" decoding="async">
                 </div>
 
             </div>
