@@ -2,7 +2,7 @@
     class="cvd"
     aria-labelledby="cvd-heading"
     data-cvd-root
-    data-cvd-endpoint="{{ url('/api/certificates/verify') }}"
+    data-cvd-endpoint="/api/certificates/verify"
 >
     <div class="cvd__ambient cvd__ambient--one" aria-hidden="true"></div>
     <div class="cvd__ambient cvd__ambient--two" aria-hidden="true"></div>
