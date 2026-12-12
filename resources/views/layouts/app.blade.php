@@ -96,6 +96,33 @@
             @yield('content')
         </main>
 
+                <div role="note" class="demo-note">
+            {{ app()->getLocale() === 'ar'
+                ? 'مشروع تجريبي: الأرقام والآراء والشركات للعرض فقط'
+                : 'Demo project: stats, reviews and companies are sample data' }}
+        </div>
+
+        <style>
+            .demo-note {
+                padding: 10px 16px;
+                background: #111827;
+                color: #fff;
+                font-size: 12px;
+                text-align: center;
+            }
+
+            @media (min-width: 992px) {
+                .demo-note {
+                    position: fixed;
+                    bottom: 12px;
+                    inset-inline-start: 12px;
+                    z-index: 1050;
+                    max-width: 260px;
+                    border-radius: 8px;
+                }
+            }
+        </style>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
