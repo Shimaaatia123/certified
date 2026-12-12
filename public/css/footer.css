@@ -702,7 +702,7 @@
         rgba(96, 165, 250, 0.35);
 }
 
-.footer-social i {
+.footer-social svg {
     position: relative;
 
     z-index: 2;
@@ -711,7 +711,7 @@
         transform 0.35s ease;
 }
 
-.footer-social a:hover i {
+.footer-social a:hover svg {
     transform:
         scale(1.2)
         rotate(-8deg);

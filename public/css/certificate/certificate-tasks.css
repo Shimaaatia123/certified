@@ -724,11 +724,6 @@
    same colorful premium visual weight as the reference.
 */
 
-.cert-tasks__cloud-card--brand i::before {
-    position: relative;
-    z-index: 2;
-}
-
 .cert-tasks__cloud-card--brand::before {
     content: "";
 
