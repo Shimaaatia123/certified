@@ -52,7 +52,6 @@ public function page()
     {
         $request->validate([
 
-            'id'             => ['required', 'unique:courses,id'],
             'title_ar'       => ['required', 'string', 'max:255'],
             'title_en'       => ['required', 'string', 'max:255'],
             'description_ar' => ['required', 'string'],
@@ -73,7 +72,6 @@ public function page()
 
         Course::create([
 
-            'id'             => $request->id,
             'title_ar'       => $request->title_ar,
             'title_en'       => $request->title_en,
             'description_ar' => $request->description_ar,
