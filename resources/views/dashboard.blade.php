@@ -1336,10 +1336,15 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('certificates.delete', $item->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <form action="{{ route('certificates.delete', $item->id) }}" method="POST"
+    class="d-inline m-0"
+    onsubmit="return confirm('{{ app()->getLocale() === 'ar' ? 'هل تريد حذف هذه الشهادة؟' : 'Delete this certificate?' }}')">
+    @csrf
+    @method('DELETE')
+    <button type="submit" class="btn btn-danger btn-sm" aria-label="Delete certificate">
+        <i class="bi bi-trash-fill"></i>
+    </button>
+</form>
 
                                             </div>
                                         </td>

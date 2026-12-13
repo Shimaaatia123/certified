@@ -94,7 +94,7 @@ Route::group(
 
             //CERTIFICATES
             Route::get("/certificates/show/{id}", [CertificateController::class, "show"])->name("certificates.show");
-            Route::get("/certificates/delete/{id}", [CertificateController::class, "delete"])->name("certificates.delete");
+            Route::delete("/certificates/delete/{id}", [CertificateController::class, "delete"])->name("certificates.delete");
             Route::get("/certificates/create", [CertificateController::class, "create"])->name("certificates.create");
             Route::post("/certificates/store", [CertificateController::class, "store"])->name("certificates.store");
             Route::get("/certificates/edit/{id}", [CertificateController::class, "edit"])->name("certificates.edit");
