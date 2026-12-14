@@ -53,7 +53,7 @@ Route::group(
 
             // USERS
             Route::get("/users/show/{id}", [UserController::class, "show"])->name("users.show");
-            Route::get("/users/delete/{id}", [UserController::class, "delete"])->name("users.delete");
+            Route::delete("/users/delete/{id}", [UserController::class, "delete"])->name("users.delete");
             Route::get("/users/create", [UserController::class, "create"])->name("users.create");
             Route::post("/users/store", [UserController::class, "store"])->name("users.store");
             Route::get("/users/edit/{id}", [UserController::class, "edit"])->name("users.edit");
@@ -70,7 +70,7 @@ Route::group(
 
             //INSTRUCTORS
             Route::get("/instructors/show/{id}", [InstructorController::class, "show"])->name("instructors.show");
-            Route::get("/instructors/delete/{id}", [InstructorController::class, "delete"])->name("instructors.delete");
+            Route::delete("/instructors/delete/{id}", [InstructorController::class, "delete"])->name("instructors.delete");
             Route::get("/instructors/create", [InstructorController::class, "create"])->name("instructors.create");
             Route::post("/instructors/store", [InstructorController::class, "store"])->name("instructors.store");
             Route::get("/instructors/edit/{id}", [InstructorController::class, "edit"])->name("instructors.edit");
@@ -78,7 +78,7 @@ Route::group(
 
             //ENROLLMENTS
             Route::get("/enrollments/show/{id}", [EnrollmentController::class, "show"])->name("enrollments.show");
-            Route::get("/enrollments/delete/{id}", [EnrollmentController::class, "delete"])->name("enrollments.delete");
+            Route::delete("/enrollments/delete/{id}", [EnrollmentController::class, "delete"])->name("enrollments.delete");
             Route::get("/enrollments/create", [EnrollmentController::class, "create"])->name("enrollments.create");
             Route::post("/enrollments/store", [EnrollmentController::class, "store"])->name("enrollments.store");
             Route::get("/enrollments/edit/{id}", [EnrollmentController::class, "edit"])->name("enrollments.edit");
@@ -86,7 +86,7 @@ Route::group(
 
             //LESSONS
             Route::get("/lessons/show/{id}", [LessonController::class, "show"])->name("lessons.show");
-            Route::get("/lessons/delete/{id}", [LessonController::class, "delete"])->name("lessons.delete");
+            Route::delete("/lessons/delete/{id}", [LessonController::class, "delete"])->name("lessons.delete");
             Route::get("/lessons/create", [LessonController::class, "create"])->name("lessons.create");
             Route::post("/lessons/store", [LessonController::class, "store"])->name("lessons.store");
             Route::get("/lessons/edit/{id}", [LessonController::class, "edit"])->name("lessons.edit");
@@ -102,7 +102,7 @@ Route::group(
 
             //EXAMS
             Route::get("/exams/show/{id}", [ExamController::class, "show"])->name("exams.show");
-            Route::get("/exams/delete/{id}", [ExamController::class, "delete"])->name("exams.delete");
+            Route::delete("/exams/delete/{id}", [ExamController::class, "delete"])->name("exams.delete");
             Route::get("/exams/create", [ExamController::class, "create"])->name("exams.create");
             Route::post("/exams/store", [ExamController::class, "store"])->name("exams.store");
             Route::get("/exams/edit/{id}", [ExamController::class, "edit"])->name("exams.edit");
@@ -110,7 +110,7 @@ Route::group(
 
             //QUESTIONS
             Route::get("/questions/show/{id}", [QuestionController::class, "show"])->name("questions.show");
-            Route::get("/questions/delete/{id}", [QuestionController::class, "delete"])->name("questions.delete");
+            Route::delete("/questions/delete/{id}", [QuestionController::class, "delete"])->name("questions.delete");
             Route::get("/questions/create", [QuestionController::class, "create"])->name("questions.create");
             Route::post("/questions/store", [QuestionController::class, "store"])->name("questions.store");
             Route::get("/questions/edit/{id}", [QuestionController::class, "edit"])->name("questions.edit");
@@ -118,7 +118,7 @@ Route::group(
 
             //ANSWERS
             Route::get("/answers/show/{id}", [AnswerController::class, "show"])->name("answers.show");
-            Route::get("/answers/delete/{id}", [AnswerController::class, "delete"])->name("answers.delete");
+            Route::delete("/answers/delete/{id}", [AnswerController::class, "delete"])->name("answers.delete");
             Route::get("/answers/create", [AnswerController::class, "create"])->name("answers.create");
             Route::post("/answers/store", [AnswerController::class, "store"])->name("answers.store");
             Route::get("/answers/edit/{id}", [AnswerController::class, "edit"])->name("answers.edit");
@@ -126,7 +126,7 @@ Route::group(
 
             //RESULTS
             Route::get("/results/show/{id}", [ResultController::class, "show"])->name("results.show");
-            Route::get("/results/delete/{id}", [ResultController::class, "delete"])->name("results.delete");
+            Route::delete("/results/delete/{id}", [ResultController::class, "delete"])->name("results.delete");
             Route::get("/results/create", [ResultController::class, "create"])->name("results.create");
             Route::post("/results/store", [ResultController::class, "store"])->name("results.store");
             Route::get("/results/edit/{id}", [ResultController::class, "edit"])->name("results.edit");
@@ -134,7 +134,7 @@ Route::group(
 
             //CATEGORIES
             Route::get("/categories/show/{id}", [CategoryController::class, "show"])->name("categories.show");
-            Route::get("/categories/delete/{id}", [CategoryController::class, "delete"])->name("categories.delete");
+            Route::delete("/categories/delete/{id}", [CategoryController::class, "delete"])->name("categories.delete");
             Route::get("/categories/create", [CategoryController::class, "create"])->name("categories.create");
             Route::post("/categories/store", [CategoryController::class, "store"])->name("categories.store");
             Route::get("/categories/edit/{id}", [CategoryController::class, "edit"])->name("categories.edit");
@@ -142,7 +142,7 @@ Route::group(
 
             //REVIEWS
             Route::get("/reviews/show/{id}", [ReviewController::class, "show"])->name("reviews.show");
-            Route::get("/reviews/delete/{id}", [ReviewController::class, "delete"])->name("reviews.delete");
+            Route::delete("/reviews/delete/{id}", [ReviewController::class, "delete"])->name("reviews.delete");
             Route::get("/reviews/create", [ReviewController::class, "create"])->name("reviews.create");
             Route::post("/reviews/store", [ReviewController::class, "store"])->name("reviews.store");
             Route::get("/reviews/edit/{id}", [ReviewController::class, "edit"])->name("reviews.edit");
@@ -150,7 +150,7 @@ Route::group(
 
             //CONTACT MESSAGES
             Route::get("/contacts/show/{id}", [ContactMessageController::class, "show"])->name("contacts.show");
-            Route::get("/contacts/delete/{id}", [ContactMessageController::class, "delete"])->name("contacts.delete");
+            Route::delete("/contacts/delete/{id}", [ContactMessageController::class, "delete"])->name("contacts.delete");
             Route::get("/contacts/create", [ContactMessageController::class, "create"])->name("contacts.create");
             Route::post("/contacts/store", [ContactMessageController::class, "store"])->name("contacts.store");
             Route::get("/contacts/edit/{id}", [ContactMessageController::class, "edit"])->name("contacts.edit");

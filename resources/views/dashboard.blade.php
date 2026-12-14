@@ -716,10 +716,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('users.delete', $user->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('users.delete', $user->id)" />
 
                                             </div>
                                         </td>
@@ -966,10 +963,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('instructors.delete', $item->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('instructors.delete', $item->id)" />
 
                                             </div>
                                         </td>
@@ -1083,10 +1077,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('enrollments.delete', $item->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('enrollments.delete', $item->id)" />
 
                                             </div>
                                         </td>
@@ -1204,10 +1195,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('lessons.delete', $item->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('lessons.delete', $item->id)" />
 
                                             </div>
                                         </td>
@@ -1477,10 +1465,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('exams.delete', $item->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('exams.delete', $item->id)" />
 
                                             </div>
                                         </td>
@@ -1602,10 +1587,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('questions.delete', $item->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('questions.delete', $item->id)" />
 
                                             </div>
                                         </td>
@@ -1715,10 +1697,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('answers.delete', $item->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('answers.delete', $item->id)" />
 
                                             </div>
                                         </td>
@@ -1811,10 +1790,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('results.delete', $item->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('results.delete', $item->id)" />
 
                                             </div>
                                         </td>
@@ -1911,10 +1887,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('categories.delete', $item->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('categories.delete', $item->id)" />
 
                                             </div>
                                         </td>
@@ -1998,10 +1971,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('reviews.delete', $item->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('reviews.delete', $item->id)" />
 
                                             </div>
                                         </td>
@@ -2090,10 +2060,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('contacts.delete', $item->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('contacts.delete', $item->id)" />
 
                                             </div>
                                         </td>
