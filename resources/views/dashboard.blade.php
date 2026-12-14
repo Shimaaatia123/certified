@@ -734,7 +734,7 @@
 
 
             {{-- ================= COURSES ================= --}}
-            <div class="col-md-12 mb-5">
+            <div class="col-md-12 mb-5" id="courses-section" style="scroll-margin-top: 90px;">
                 <div class="card border-0 shadow-lg">
                     {{-- HEADER --}}
                     <div class="card-header bg-dark text-white border-0">
@@ -846,10 +846,7 @@
                                                     <i class="bi bi-pencil-square"></i>
                                                 </a>
 
-                                                <a href="{{ route('courses.delete', $course->id) }}"
-                                                    class="btn btn-danger btn-sm">
-                                                    <i class="bi bi-trash-fill"></i>
-                                                </a>
+                                                <x-delete-button :action="route('courses.delete', $course->id)" />
 
                                             </div>
                                         </td>
@@ -2117,6 +2114,7 @@
 @push('scripts')
     <script>
         document.querySelectorAll('.alert-success').forEach((alert) => {
+            alert.scrollIntoView({ block: 'center' });
             setTimeout(() => {
                 alert.style.transition = 'opacity .5s';
                 alert.style.opacity = '0';

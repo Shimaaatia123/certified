@@ -74,7 +74,7 @@ Route::group(
 
             //COURSES
             Route::get("/courses/show/{id}", [CourseController::class, "show"])->name("courses.show");
-            Route::get("/courses/delete/{id}", [CourseController::class, "delete"])->name("courses.delete");
+            Route::delete("/courses/delete/{id}", [CourseController::class, "delete"])->name("courses.delete");
             Route::get("/courses/create", [CourseController::class, "create"])->name("courses.create");
             Route::post("/courses/store", [CourseController::class, "store"])->name("courses.store");
             Route::get("/courses/edit/{id}", [CourseController::class, "edit"])->name("courses.edit");
