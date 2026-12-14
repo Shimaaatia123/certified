@@ -45,6 +45,8 @@ COPY --from=frontend /app/public/build ./public/build
 
 RUN composer install --no-dev --optimize-autoloader
 
+ENV PUBLIC_DISK_ROOT=/data/public
+
 RUN php artisan storage:link
 
 RUN chown -R www-data:www-data storage bootstrap/cache

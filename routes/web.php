@@ -51,18 +51,6 @@ Route::group(
             Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])
                 ->name('admin.dashboard');
 
-                // TEMP: storage diagnostics (remove after fix)
-            Route::get('/storage-check', function () {
-              return response()->json([
-              'uid' => posix_geteuid(),
-              'gid' => posix_getegid(),
-              'storage_writable' => is_writable(storage_path('app/public')),
-              'storage_owner' => fileowner(storage_path('app/public')),
-              'data_exists' => is_dir('/data'),
-              'data_writable' => is_writable('/data'),
-            ]);
-            });
-
             // USERS
             Route::get("/users/show/{id}", [UserController::class, "show"])->name("users.show");
             Route::get("/users/delete/{id}", [UserController::class, "delete"])->name("users.delete");
