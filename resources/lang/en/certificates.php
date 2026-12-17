@@ -117,10 +117,9 @@ return [
         'title_2' => 'verified achievement.',
 
         'description' =>
-            'Complete professional courses, earn industry-recognized certificates, and build credentials that speak for your skills.',
+            'Complete a course, receive a certificate with a unique ID, and let anyone verify it online.',
 
-        'primary_btn' => 'Explore Certificates',
-
+        'primary_btn' => 'Browse Courses',
         'secondary_btn' => 'Why Certificates Matter',
 
         'trust' => [

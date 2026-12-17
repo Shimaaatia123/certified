@@ -1621,3 +1621,18 @@
     }
 
 }
+
+@media (min-width: 768px) and (max-width: 992px) {
+    .cert-cta__card { grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr); gap: 24px; padding: 36px 28px; }
+    .cert-cta__content { text-align: start; }
+    .cert-cta__description { margin-inline: 0; }
+    .cert-cta__actions, .cert-cta__trust { justify-content: flex-start; }
+    .cert-cta__title { font-size: 2rem; }
+}
+
+/* Floating cards sit above and below the certificate on small screens */
+@media (max-width: 992px) {
+    .cert-cta__visual { min-height: 400px; }
+    .cert-cta__floating--top { top: auto; bottom: calc(100% + 18px); }
+    .cert-cta__floating--bottom { bottom: auto; top: calc(100% + 18px); }
+}

@@ -4,13 +4,9 @@
 
 @push('styles')
     {{-- Certificates page CSS (original order kept: cascade depends on it) --}}
-    <link rel="stylesheet" href="{{ asset('css/certificate/certificates.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/journey.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/trust-system.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/certificate-cta.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/certificate-tasks.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/certificate-spotlight.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/certificate/verification-demo.css') }}">
+    @foreach (['certificates', 'journey', 'trust-system', 'certificate-cta', 'certificate-tasks', 'certificate-spotlight', 'verification-demo'] as $name)
+        <link rel="stylesheet" href="{{ asset("css/certificate/$name.css") }}?v={{ filemtime(public_path("css/certificate/$name.css")) }}">
+    @endforeach
 @endpush
 
 @push('scripts')
