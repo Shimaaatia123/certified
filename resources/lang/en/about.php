@@ -255,7 +255,7 @@ return [
 
             'hash'      => [
                 'title'  => 'Credential Hash',
-                'status' => 'AES-256 Secure',
+                'status' => 'SHA-256 Fingerprint',
             ],
 
             'issuer'    => [

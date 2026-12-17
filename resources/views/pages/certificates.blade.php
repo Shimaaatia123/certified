@@ -16,7 +16,7 @@
 @push('scripts')
     {{-- Certificates page JS (original order kept) --}}
     <script src="{{ asset('js/certificate/certificates.js') }}"></script>
-    <script src="{{ asset('js/certificate/trust-system.js') }}"></script>
+    <script src="{{ asset('js/certificate/journey.js') }}" defer></script>
     <script src="{{ asset('js/certificate/certificate-cta.js') }}"></script>
     <script src="{{ asset('js/certificate/certificate-tasks.js') }}"></script>
     <script src="{{ asset('js/certificate/cert-spotlight.js') }}"></script>

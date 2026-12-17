@@ -1,386 +1,118 @@
-<!--===================================================================
+{{--
+    Certificate verification journey.
 
-    CERTIFICATE VERIFICATION JOURNEY
+    Six real steps, from issuing a certificate to the result on screen.
+    Behaviour lives in public/js/certificate/journey.js:
+    scroll reveal, a "play the journey" walkthrough, and a soft cursor glow.
+    Without JavaScript the section is fully readable; the play button stays hidden.
+--}}
 
-    Purpose:
-    Displays the complete certificate verification workflow
-    from generation to final verification.
+@php
+    // step number => Font Awesome icon (texts live in lang/<locale>/journey.php)
+    $steps = [
+        1 => 'fa-file-circle-check',
+        2 => 'fa-fingerprint',
+        3 => 'fa-share-nodes',
+        4 => 'fa-keyboard',
+        5 => 'fa-database',
+        6 => 'fa-circle-check',
+    ];
 
-    Structure:
+    $total = count($steps);
+@endphp
 
-    01. Divider 
-    02. Background Layers
-    03. Section Header
-    04. Verification Pipeline
-    05. Verification Cards
-    06. Footer Decoration
+<section class="cert-journey" id="certificate-journey" aria-labelledby="cert-journey-title" data-journey>
 
-====================================================================-->
-
-<section class="cert-journey" id="certificate-journey">
-
-    <div class="cert-journey__divider"></div>
-
-    <!-- ======================================================
-        Background Layers
-    ======================================================= -->
+    <div class="cert-journey__divider" aria-hidden="true"></div>
 
     <div class="cert-journey__background" aria-hidden="true">
 
-        <div class="cert-journey__grid"></div>
+        <div class="cert-journey__glow" data-journey-glow></div>
 
-        <div class="cert-journey__aurora"></div>
-
-        <div class="cert-journey__blur cert-journey__blur--1"></div>
-        <div class="cert-journey__blur cert-journey__blur--2"></div>
-
-        <div class="cert-journey__mouse-glow"></div>
-
-        <div class="cert-journey__particles">
-
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-            <span class="cert-journey__star"></span>
-
-            <span class="cert-journey__sparkle"></span>
-            <span class="cert-journey__sparkle"></span>
-            <span class="cert-journey__sparkle"></span>
-            <span class="cert-journey__sparkle"></span>
-            <span class="cert-journey__sparkle"></span>
-            <span class="cert-journey__sparkle"></span>
-
-
+        <div class="cert-journey__stars">
+            @for ($i = 0; $i < 14; $i++)
+                <span class="cert-journey__star"></span>
+            @endfor
         </div>
 
     </div>
 
     <div class="container cert-journey__container">
 
-        <!-- ======================================================
-            Section Header
-        ======================================================= -->
-
         <header class="cert-journey__header">
 
-            <span class="cert-journey__eyebrow">
-
-                <i class="fas fa-shield-halved" aria-hidden="true"></i>
-
-                {{ __('certificates.hero.journey_badge') }}
-
+            <span class="cert-journey__badge">
+                <i class="fa-solid fa-route" aria-hidden="true"></i>
+                {{ __('journey.badge') }}
             </span>
 
-            <h2 class="cert-journey__title">
-
-                {{ __('certificates.hero.journey_title') }}
-
+            <h2 class="cert-journey__title" id="cert-journey-title">
+                {{ __('journey.title') }}
             </h2>
 
             <p class="cert-journey__description">
-
-                {{ __('certificates.hero.journey_description') }}
-
+                {{ __('journey.description') }}
             </p>
 
         </header>
 
-        <!-- ======================================================
-            Verification Pipeline
-        ======================================================= -->
-
-        <div class="cert-journey__pipeline" role="list">
-
-
-
-            <!-- ======================================================
-                Step 01
-            ======================================================= -->
-
-            <article class="cert-journey__card cert-reveal" role="listitem" data-step="1">
-
-                <span class="cert-journey__number">
-
-                    01
-
-                </span>
-
-                <div class="cert-journey__connector">
-
-                    <span class="cert-journey__connector-line"></span>
-
-                    <span class="cert-journey__connector-glow"></span>
-
-                </div>
-
-                <div class="cert-journey__icon">
-
-                    <div class="cert-journey__icon-ring"></div>
-
-                    <i class="fas fa-file-circle-check" aria-hidden="true"></i>
-
-                </div>
-
-                <h3 class="cert-journey__card-title">
-
-                    {{ __('certificates.hero.journey_step_1_title') }}
-
-                </h3>
-
-                <p class="cert-journey__card-description">
-
-                    {{ __('certificates.hero.journey_step_1_description') }}
-
-                </p>
-
-            </article>
-
-            <!-- ======================================================
-                Step 02
-            ======================================================= -->
-
-            <article class="cert-journey__card cert-reveal" role="listitem" data-step="2">
-
-                <span class="cert-journey__number">
-
-                    02
-
-                </span>
-
-                <div class="cert-journey__connector">
-
-                    <span class="cert-journey__connector-line"></span>
-
-                    <span class="cert-journey__connector-glow"></span>
-
-                </div>
-
-                <div class="cert-journey__icon">
-
-                    <div class="cert-journey__icon-ring"></div>
-
-                    <i class="fas fa-user-shield" aria-hidden="true"></i>
-
-                </div>
-
-                <h3 class="cert-journey__card-title">
-
-                    {{ __('certificates.hero.journey_step_2_title') }}
-
-                </h3>
-
-                <p class="cert-journey__card-description">
-
-                    {{ __('certificates.hero.journey_step_2_description') }}
-
-                </p>
-
-            </article>
-
-            <!-- ======================================================
-                Step 03
-            ======================================================= -->
-
-            <article class="cert-journey__card cert-reveal" role="listitem" data-step="3">
-
-                <span class="cert-journey__number">
-
-                    03
-
-                </span>
-
-                <div class="cert-journey__connector">
-
-                    <span class="cert-journey__connector-line"></span>
-
-                    <span class="cert-journey__connector-glow"></span>
-
-                </div>
-
-                <div class="cert-journey__icon">
-
-                    <div class="cert-journey__icon-ring"></div>
-
-                    <i class="fas fa-signature" aria-hidden="true"></i>
-
-                </div>
-
-                <h3 class="cert-journey__card-title">
-
-                    {{ __('certificates.hero.journey_step_3_title') }}
-
-                </h3>
-
-                <p class="cert-journey__card-description">
-
-                    {{ __('certificates.hero.journey_step_3_description') }}
-
-                </p>
-
-            </article>
-
-            <!-- ======================================================
-                Step 04
-            ======================================================= -->
-
-            <article class="cert-journey__card cert-reveal" role="listitem" data-step="4">
-
-                <span class="cert-journey__number">
-
-                    04
-
-                </span>
-
-                <div class="cert-journey__connector">
-
-                    <span class="cert-journey__connector-line"></span>
-
-                    <span class="cert-journey__connector-glow"></span>
-
-                </div>
-
-                <div class="cert-journey__icon">
-
-                    <div class="cert-journey__icon-ring"></div>
-
-                    <i class="fas fa-database" aria-hidden="true"></i>
-
-                </div>
-
-                <h3 class="cert-journey__card-title">
-
-                    {{ __('certificates.hero.journey_step_4_title') }}
-
-                </h3>
-
-                <p class="cert-journey__card-description">
-
-                    {{ __('certificates.hero.journey_step_4_description') }}
-
-                </p>
-
-            </article>
-
-            <!-- ======================================================
-                Step 05
-            ======================================================= -->
-
-            <article class="cert-journey__card cert-reveal" role="listitem" data-step="5">
-
-                <span class="cert-journey__number">
-
-                    05
-
-                </span>
-
-                <div class="cert-journey__connector">
-
-                    <span class="cert-journey__connector-line"></span>
-
-                    <span class="cert-journey__connector-glow"></span>
-
-                </div>
-
-                <div class="cert-journey__icon">
-
-                    <div class="cert-journey__icon-ring"></div>
-
-                    <i class="fas fa-qrcode" aria-hidden="true"></i>
-
-                </div>
-
-                <h3 class="cert-journey__card-title">
-
-                    {{ __('certificates.hero.journey_step_5_title') }}
-
-                </h3>
-
-                <p class="cert-journey__card-description">
-
-                    {{ __('certificates.hero.journey_step_5_description') }}
-
-                </p>
-
-            </article>
-
-            <!-- ======================================================
-                Step 06
-            ======================================================= -->
-
-            <article class="cert-journey__card cert-journey__card--highlight cert-reveal" role="listitem" data-step="6">
-
-                <span class="cert-journey__number">
-
-                    06
-
-                </span>
-
-                <div class="cert-journey__icon">
-
-                    <div class="cert-journey__icon-ring"></div>
-
-                    <i class="fas fa-circle-check" aria-hidden="true"></i>
-
-                </div>
-
-                <h3 class="cert-journey__card-title">
-
-                    {{ __('certificates.hero.journey_step_6_title') }}
-
-                </h3>
-
-                <p class="cert-journey__card-description">
-
-                    {{ __('certificates.hero.journey_step_6_description') }}
-
-                </p>
-
-                <div class="cert-journey__status" role="status" aria-live="polite">
-
-                    <span class="cert-journey__status-dot"></span>
-
-                    <span class="cert-journey__status-text">
-
-                        {{ __('certificates.hero.journey_verified_status') }}
-
-                    </span>
-
-                </div>
-
-            </article>
-
-        </div>
-
-        <!-- ======================================================
-            Footer Decoration
-        ======================================================= -->
-
-        <div class="cert-journey__footer-decoration" aria-hidden="true">
-
-            <span></span>
-            <span></span>
-            <span></span>
+        <ol class="cert-journey__steps" role="list">
+
+            @foreach ($steps as $number => $icon)
+                <li
+                    class="cert-journey__card {{ $number === $total ? 'cert-journey__card--result' : '' }}"
+                    style="--i: {{ $number }}"
+                    data-journey-step
+                    data-announce="{{ __('journey.announce', ['n' => $number, 'total' => $total, 'title' => __("journey.steps.$number.title")]) }}"
+                >
+
+                    <div class="cert-journey__card-top">
+
+                        <span class="cert-journey__number" aria-hidden="true">
+                            {{ sprintf('%02d', $number) }}
+                        </span>
+
+                        <span class="cert-journey__icon" aria-hidden="true">
+                            <i class="fa-solid {{ $icon }}"></i>
+                        </span>
+
+                    </div>
+
+                    <h3 class="cert-journey__card-title">
+                        {{ __("journey.steps.$number.title") }}
+                    </h3>
+
+                    <p class="cert-journey__card-text">
+                        {{ __("journey.steps.$number.description") }}
+                    </p>
+
+                    @if ($number === $total)
+                        <p class="cert-journey__chip">
+                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                            {{ __('journey.result_chip') }}
+                        </p>
+                    @endif
+
+                </li>
+            @endforeach
+
+        </ol>
+
+        <div class="cert-journey__controls">
+
+            <button type="button" class="cert-journey__play" data-journey-play hidden>
+                <i class="fa-solid fa-play" aria-hidden="true" data-journey-play-icon></i>
+                <span
+                    data-journey-play-label
+                    data-play="{{ __('journey.play') }}"
+                    data-replay="{{ __('journey.replay') }}"
+                >{{ __('journey.play') }}</span>
+            </button>
+
+            <p class="cert-journey__sr" role="status" aria-live="polite" data-journey-status></p>
 
         </div>
 
     </div>
-
-    <div class="cert-journey__noise" aria-hidden="true"></div>
 
 </section>

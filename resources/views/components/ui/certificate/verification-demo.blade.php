@@ -1,4 +1,5 @@
 <section
+    id="verification-demo"
     class="cvd"
     aria-labelledby="cvd-heading"
     data-cvd-root

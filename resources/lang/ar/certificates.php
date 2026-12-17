@@ -4,86 +4,38 @@ return [
 
     'meta_title' => 'الشهادات',
 
-    'hero' => [
-
-        'badge' => 'شهادات احترافية موثوقة عالمياً',
-
+        'hero' => [
+        'badge_text' => 'شهادات قابلة للتحقق',
         'title_1' => 'احصل على',
-        'title_2' => 'شهادات',
-        'title_3' => 'احترافية معتمدة',
-
-        'subtitle' =>
-            'أكمل الدورات التدريبية واجتز التقييمات واحصل على شهادات قابلة للتحقق تعكس مهاراتك وتساعدك على التميز في سوق العمل.',
-
-        'primary_btn' => 'استكشف الشهادات',
+        'headline_2' => 'شهادات',
+        'headline_3' => 'قابلة للتحقق',
+        'lead' => 'أكمل الدورة، واحصل على شهادة برقم فريد يقدر أي حد يتحقق منه أونلاين.',
         'secondary_btn' => 'التحقق من شهادة',
+        'how_btn' => 'شوف رحلة التحقق',
 
-        'issued' => 'شهادة صادرة',
-        'courses' => 'دورة احترافية',
-        'success' => 'معدل النجاح',
-        'verified' => 'شهادة موثقة',
+        'fact_1_value' => 'SHA-256', 'fact_1_label' => 'بصمة الشهادة',
+        'fact_2_value' => '4', 'fact_2_label' => 'اختبارات للتحقق',
+        'fact_3_value' => 'EN · AR', 'fact_3_label' => 'لغتين',
+        'float_1_title' => 'قابلة للتحقق', 'float_1_text' => 'أونلاين',
+        'float_2_title' => 'SHA-256', 'float_2_text' => 'بصمة رقمية',
+        'float_3_title' => 'رقم فريد', 'float_3_text' => 'لكل شهادة',
 
-        'student' => 'الطالب',
-        'course' => 'الدورة',
-        'instructor' => 'المدرب',
-        'issue_date' => 'تاريخ الإصدار',
-        'certificate_id' => 'رقم الشهادة',
-        'signature' => 'التوقيع المعتمد',
-        'duration' => 'المدة',
-        'completed' => 'أتم بنجاح',
+        'sample' => 'نموذج',
+        'sample_text' => 'شهادة توضيحية',
+        'brand' => 'Certified',
         'presented' => 'تُمنح هذه الشهادة إلى',
-
-        'scroll' => 'اسحب للأسفل',
-
-        'floating_verified' => 'موثق',
-        'floating_premium' => 'احترافي',
-        'floating_pdf' => 'PDF',
-
-        'ribbon' => 'موثق',
-        'brand' => 'سيرتيفايد',
-
         'student_full_name' => 'اسم الطالب',
+        'completed' => 'أتم بنجاح',
         'course_name' => 'تطوير مواقع الويب Full Stack',
-        'student_name' => 'اسم الطالب',
+        'instructor' => 'المدرب',
         'instructor_name' => 'أكاديمية Certified',
-
-        'issue_date_value' => '24 يوليو 2026',
+        'duration' => 'المدة',
         'duration_value' => '120 ساعة',
+        'issue_date' => 'تاريخ الإصدار',
+        'issue_date_value' => '24 يوليو 2026',
+        'certificate_id' => 'رقم الشهادة',
         'certificate_number' => 'CERT-2026-458791',
-
-        'hologram' => 'موثق',
-
-        'journey_badge' => 'رحلة التحقق',
-        'journey_title' => 'رحلة التحقق من الشهادة',
-
-        'journey_description' =>
-            'تمر كل شهادة بعدة مراحل آمنة تبدأ من إصدارها وحتى التحقق منها رقمياً لضمان الموثوقية والأصالة.',
-
-        'journey_step_1_title' => 'إصدار الشهادة',
-        'journey_step_1_description' =>
-            'يتم إنشاء الشهادة بهوية رقمية فريدة وآمنة.',
-
-        'journey_step_2_title' => 'المراجعة الأكاديمية',
-        'journey_step_2_description' =>
-            'تتم مراجعة جميع البيانات واعتمادها قبل النشر.',
-
-        'journey_step_3_title' => 'التوقيع الرقمي',
-        'journey_step_3_description' =>
-            'تُوقع الشهادة رقمياً لضمان عدم التلاعب بها.',
-
-        'journey_step_4_title' => 'الأرشفة الآمنة',
-        'journey_step_4_description' =>
-            'يتم حفظ الشهادات داخل أرشيف رقمي آمن دائم.',
-
-        'journey_step_5_title' => 'رمز QR',
-        'journey_step_5_description' =>
-            'يمكن التحقق من الشهادة فوراً عبر رمز QR.',
-
-        'journey_step_6_title' => 'التحقق الفوري',
-        'journey_step_6_description' =>
-            'يمكن لأي جهة التحقق من صحة الشهادة بثقة كاملة.',
-
-        'journey_verified_status' => 'تم التحقق بنجاح',
+        'signature' => 'التوقيع المعتمد',
     ],
 
     'trust' => [
@@ -135,6 +87,8 @@ return [
         ],
 
         'panel' => [
+
+            'sample_note' => 'بطاقة توضيحية للعرض فقط، وليست شهادة حقيقية.',
 
             'status' => 'جاهزة للتحقق',
 
@@ -347,7 +301,7 @@ return [
 
         'meta' => [
             'secure_lookup' => 'بحث آمن',
-            'hash_verified' => 'الهاش موثّق',
+            'hash_verified' => 'بصمة SHA-256',
         ],
 
         'certificate_id' => 'معرّف الشهادة',
@@ -373,8 +327,8 @@ return [
         'engine_title' =>
             'مصمم لبناء الثقة في الشهادات.',
 
-        'engine_description' =>
-            'تتم مطابقة كل شهادة مع سجلات الإصدار الآمنة وهاش تحقق مقاوم للتلاعب.',
+                'engine_description' =>
+            'يتم البحث عن كود كل شهادة في سجلات الإصدار، ويُعرض معه بصمة SHA-256.',
 
         'trust' => [
 
@@ -382,7 +336,7 @@ return [
                 'بحث مشفّر عن الشهادة',
 
             'hash_matching' =>
-                'مطابقة الهاش الموقّع من الجهة المُصدرة',
+                'بصمة SHA-256 للشهادة',
 
             'qr_authenticity' =>
                 'تحقق من الأصالة عبر QR',
@@ -392,7 +346,7 @@ return [
             'جارٍ التحقق من الشهادة…',
 
         'loading_description' =>
-            'يتم فحص سجلات الإصدار والبيانات الأمنية والهاش.',
+            'يتم فحص سجلات الإصدار وبيانات الشهادة.',
 
         'success_kicker' =>
             'تم التحقق بنجاح',
@@ -408,12 +362,12 @@ return [
             'status' => 'الحالة',
         ],
 
-        'hash' => 'هاش الشهادة',
+        'hash' => 'بصمة الشهادة',
 
         'qr_alt' => 'رمز QR للتحقق',
 
         'secured_badge' =>
-            'مؤمنة وموثقة بالهاش',
+            'موجودة في سجلات الإصدار',
 
         'not_found_kicker' =>
             'نتيجة التحقق',
@@ -439,4 +393,5 @@ return [
         'serverError' =>
             'تعذر التحقق من الشهادة حاليًا.',
     ],
+    
 ];

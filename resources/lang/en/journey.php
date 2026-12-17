@@ -1,38 +1,60 @@
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| Certificate verification journey (English)
+|--------------------------------------------------------------------------
+| Six real steps, from issuing a certificate to the result on screen.
+*/
+
 return [
 
-    'badge' => 'Learning Journey',
+    'badge' => 'Verification journey',
 
-    'title' => 'Your Road To Becoming',
+    'title' => 'How a certificate gets verified',
 
-    'title_highlight' => 'Certified',
+    'description' => 'Six steps, from the moment a certificate is issued to the result on screen.',
 
-    'subtitle' => 'Every successful developer starts with one step. Follow our proven learning path and build real-world skills with confidence.',
+    'steps' => [
 
-    'step1' => [
-        'title' => 'Choose Course',
-        'description' => 'Pick the perfect learning path based on your goals and experience.',
+        1 => [
+            'title' => 'Certificate issued',
+            'description' => 'A certificate record is created for one student and one course.',
+        ],
+
+        2 => [
+            'title' => 'Unique ID assigned',
+            'description' => 'The certificate gets its own ID. Anyone can use it later to check the certificate.',
+        ],
+
+        3 => [
+            'title' => 'ID shared',
+            'description' => 'The student shares the ID with whoever needs to confirm the certificate.',
+        ],
+
+        4 => [
+            'title' => 'ID entered',
+            'description' => 'The verifier types the ID into the form on this page. The form calls the public verification endpoint.',
+        ],
+
+        5 => [
+            'title' => 'Record looked up',
+            'description' => 'The server finds the certificate in the database and computes its SHA-256 fingerprint.',
+        ],
+
+        6 => [
+            'title' => 'Result shown',
+            'description' => 'The page shows whether the certificate is valid or revoked, with the student and the course.',
+        ],
+
     ],
 
-    'step2' => [
-        'title' => 'Learn by Building',
-        'description' => 'Practice with projects designed to simulate real company environments.',
-    ],
+    'result_chip' => 'Valid or revoked',
 
-    'step3' => [
-        'title' => 'Complete Projects',
-        'description' => 'Build portfolio-ready applications that impress recruiters.',
-    ],
+    'play' => 'Play the journey',
 
-    'step4' => [
-        'title' => 'Final Assessment',
-        'description' => 'Validate your knowledge through professional exams and practical challenges.',
-    ],
+    'replay' => 'Play again',
 
-    'step5' => [
-        'title' => 'Get Certified',
-        'description' => 'Receive your certificate and start applying confidently for real jobs.',
-    ],
+    'announce' => 'Step :n of :total: :title',
 
 ];

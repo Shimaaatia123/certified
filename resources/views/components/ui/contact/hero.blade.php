@@ -274,7 +274,7 @@
                     </span>
 
                     <strong>
-                        AES-256
+                        SHA-256
                     </strong>
 
                 </div>

@@ -4,86 +4,38 @@ return [
 
     'meta_title' => 'Certificates',
 
-    'hero' => [
-
-        'badge' => 'Trusted Worldwide Certification',
-
+        'hero' => [
+        'badge_text' => 'Verifiable certificates',
         'title_1' => 'Earn',
-        'title_2' => 'Industry-Recognized',
-        'title_3' => 'Certificates',
-
-        'subtitle' =>
-            'Complete professional courses, pass assessments, and receive verifiable certificates that showcase your skills and help you stand out to employers worldwide.',
-
-        'primary_btn' => 'Explore Certificates',
+        'headline_2' => 'Verifiable',
+        'headline_3' => 'Certificates',
+        'lead' => 'Complete a course, receive a certificate with a unique ID, and let anyone check it online.',
         'secondary_btn' => 'Verify Certificate',
+        'how_btn' => 'How it works',
 
-        'issued' => 'Certificates Issued',
-        'courses' => 'Professional Courses',
-        'success' => 'Success Rate',
-        'verified' => 'Verified Certificate',
+        'fact_1_value' => 'SHA-256', 'fact_1_label' => 'Certificate fingerprint',
+        'fact_2_value' => '4', 'fact_2_label' => 'Verification tests',
+        'fact_3_value' => 'EN · AR', 'fact_3_label' => 'Two languages',
+        'float_1_title' => 'Verifiable', 'float_1_text' => 'Check online',
+        'float_2_title' => 'SHA-256', 'float_2_text' => 'Fingerprint',
+        'float_3_title' => 'Unique ID', 'float_3_text' => 'Per certificate',
 
-        'student' => 'Student',
-        'course' => 'Course',
-        'instructor' => 'Instructor',
-        'issue_date' => 'Issue Date',
-        'certificate_id' => 'Certificate ID',
-        'signature' => 'Authorized Signature',
-        'duration' => 'Duration',
-        'completed' => 'has successfully completed',
-        'presented' => 'This Certificate is Proudly Presented To',
-
-        'scroll' => 'Scroll Down',
-
-        'floating_verified' => 'Verified',
-        'floating_premium' => 'Premium',
-        'floating_pdf' => 'PDF',
-
-        'ribbon' => 'VERIFIED',
+        'sample' => 'SAMPLE',
+        'sample_text' => 'Sample certificate',
         'brand' => 'Certified',
-
+        'presented' => 'This certificate is presented to',
         'student_full_name' => 'Student Full Name',
+        'completed' => 'has successfully completed',
         'course_name' => 'Full Stack Web Development',
-        'student_name' => 'Student Name',
+        'instructor' => 'Instructor',
         'instructor_name' => 'Certified Academy',
-
-        'issue_date_value' => 'July 24, 2026',
+        'duration' => 'Duration',
         'duration_value' => '120 Hours',
+        'issue_date' => 'Issue Date',
+        'issue_date_value' => 'July 24, 2026',
+        'certificate_id' => 'Certificate ID',
         'certificate_number' => 'CERT-2026-458791',
-
-        'hologram' => 'VERIFIED',
-
-        'journey_badge' => 'Verification Journey',
-        'journey_title' => 'Certificate Verification Journey',
-
-        'journey_description' =>
-            'Follow the complete lifecycle of every certificate, from secure issuance to instant verification and trusted digital validation.',
-
-        'journey_step_1_title' => 'Certificate Issued',
-        'journey_step_1_description' =>
-            'Every certificate is securely generated with a unique digital identity.',
-
-        'journey_step_2_title' => 'Academic Review',
-        'journey_step_2_description' =>
-            'Certificate data is carefully reviewed and approved before publication.',
-
-        'journey_step_3_title' => 'Digital Signature',
-        'journey_step_3_description' =>
-            'Each certificate receives a tamper-resistant digital signature.',
-
-        'journey_step_4_title' => 'Secure Archive',
-        'journey_step_4_description' =>
-            'Certificates are stored safely for permanent access and protection.',
-
-        'journey_step_5_title' => 'QR Verification',
-        'journey_step_5_description' =>
-            'Every certificate includes a QR code for fast verification.',
-
-        'journey_step_6_title' => 'Instant Validation',
-        'journey_step_6_description' =>
-            'Anyone can instantly verify authenticity with complete confidence.',
-
-        'journey_verified_status' => 'Verified & Trusted',
+        'signature' => 'Authorized Signature',
     ],
 
     'trust' => [
@@ -133,8 +85,9 @@ return [
                     'Every certificate is digitally signed to ensure authenticity and integrity.',
             ],
         ],
-
         'panel' => [
+
+            'sample_note' => 'Sample card for illustration only. Not a real certificate.',
 
             'status' => 'Verification Ready',
 
@@ -142,7 +95,6 @@ return [
 
             'description' =>
                 'Each issued certificate contains secure metadata that enables instant online verification.',
-
             'certificate_id' => 'Certificate ID',
             'issue_date' => 'Issue Date',
             'hash' => 'Verification Hash',
@@ -348,7 +300,7 @@ return [
         'meta' => [
 
             'secure_lookup' => 'Secure lookup',
-            'hash_verified' => 'Hash verified',
+            'hash_verified' => 'SHA-256 fingerprint',
         ],
 
         'certificate_id' => 'Certificate ID',
@@ -374,8 +326,8 @@ return [
         'engine_title' =>
             'Built for certificate trust.',
 
-        'engine_description' =>
-            'Every certificate is cross-checked against secure issuance records and a tamper-evident verification hash.',
+                'engine_description' =>
+            'Every certificate code is looked up in the issuance records and returned with its SHA-256 fingerprint.',
 
         'trust' => [
 
@@ -383,7 +335,7 @@ return [
                 'Encrypted certificate lookup',
 
             'hash_matching' =>
-                'Issuer-signed hash matching',
+                'SHA-256 certificate fingerprint',
 
             'qr_authenticity' =>
                 'QR-linked authenticity check',
@@ -393,7 +345,7 @@ return [
             'Verifying certificate…',
 
         'loading_description' =>
-            'Checking issuance records, identity data, and security hash.',
+            'Checking issuance records and certificate details.',
 
         'success_kicker' =>
             'Verification successful',
@@ -410,13 +362,13 @@ return [
         ],
 
         'hash' =>
-            'Certificate Hash',
+            'Certificate fingerprint',
 
         'qr_alt' =>
             'QR verification code',
 
         'secured_badge' =>
-            'Secured & hash-verified',
+            'Found in issuance records',
 
         'not_found_kicker' =>
             'Verification result',
@@ -442,4 +394,6 @@ return [
         'serverError' =>
             'Unable to verify the certificate right now.',
     ],
+
+    
 ];

@@ -254,7 +254,7 @@ return [
 
             'hash'      => [
                 'title'  => 'بصمة الاعتماد',
-                'status' => 'مؤمنة بـ AES-256',
+                'status' => 'بصمة SHA-256',
             ],
 
             'issuer'    => [
