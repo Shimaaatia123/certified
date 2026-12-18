@@ -1543,3 +1543,15 @@
             rotate(0);
     }
 }
+
+/* Section starts right under the navbar so the whole form is visible */
+.cvd {
+    scroll-margin-top: 0;
+    padding-block: calc(12px + 1rem) 2rem;
+}
+
+/* Short laptop screens (e.g. 1366x768): make the card a bit shorter */
+@media (min-width: 992px) and (max-height: 800px) {
+    .cvd__card  { min-height: 400px; }
+    .cvd__state { min-height: 340px; }
+}

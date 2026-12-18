@@ -164,64 +164,18 @@ return [
     */
 
     'tasks' => [
-
-        'eyebrow' => 'SECTION 02 OF 02',
-
-        'title_before' => 'PERFORMING TASKS',
-
-        'title_accent' => 'IN GOOGLE CLOUD',
-
-        'description' =>
-            'This section measures your ability to perform the following tasks in Google Cloud.',
-
+        'title_before' => 'What\'s inside',
+        'title_accent' => 'Certified',
+        'description' => 'Six things you can check in the code on GitHub.',
         'cards' => [
-
-            'resources' => [
-                'title' => 'Create & Manage Resources',
-                'description' =>
-                    'Provision and manage Google Cloud resources efficiently.',
-            ],
-
-            'security' => [
-                'title' => 'Configure IAM & Security',
-                'description' =>
-                    'Manage permissions and secure your cloud environment.',
-            ],
-
-            'applications' => [
-                'title' => 'Deploy & Manage Applications',
-                'description' =>
-                    'Deploy scalable applications using Google Cloud services.',
-            ],
-
-            'data' => [
-                'title' => 'Store & Manage Data',
-                'description' =>
-                    'Store, process, and manage data with reliable services.',
-            ],
-
-            'performance' => [
-                'title' => 'Monitor & Optimize Performance',
-                'description' =>
-                    'Monitor performance and optimize your cloud solutions.',
-            ],
-
-            'reliability' => [
-                'title' => 'Ensure Reliability & Compliance',
-                'description' =>
-                    'Implement best practices to ensure reliability and compliance.',
-            ],
+            'api' => ['title' => 'Verification API', 'description' => 'A read-only endpoint that answers 200, 400 or 404.'],
+            'status' => ['title' => 'Certificate status', 'description' => 'Every result shows whether the certificate is valid or revoked.'],
+            'fingerprint' => ['title' => 'SHA-256 fingerprint', 'description' => 'Computed from the certificate data on each request.'],
+            'admin' => ['title' => 'Admin dashboard', 'description' => 'Courses, users and certificates are managed from a separate admin area.'],
+            'languages' => ['title' => 'English and Arabic', 'description' => 'Two languages, with a right-to-left layout for Arabic.'],
+            'tests' => ['title' => 'Feature tests', 'description' => 'Four tests cover missing, unknown, valid and revoked certificates.'],
         ],
-
-        'cta' => [
-
-            'title' => 'Show Your Skills. Get Certified.',
-
-            'description' =>
-                'Demonstrate your expertise in Google Cloud by completing these tasks and preparing for the Associate Cloud Engineer certification.',
-
-            'button' => 'Start Your Journey',
-        ],
+        'cta' => ['title' => 'Try it yourself', 'description' => 'Enter a certificate ID and see the result.', 'button' => 'Verify a certificate'],
     ],
 
     /*
