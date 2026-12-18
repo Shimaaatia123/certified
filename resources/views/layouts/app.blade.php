@@ -60,7 +60,7 @@
     <!-- NAV&FOOT CSS -->
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
     <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css') }}?v={{ filemtime(public_path('css/footer.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/back-to-top.css') }}">
     <link rel="stylesheet" href="{{ asset('css/contact/contact-success.css') }}">
    
@@ -130,7 +130,7 @@
     </script>
         <!-- global js (every page) -->
     <script src="{{ asset('js/navbar.js') }}"></script>
-    <script src="{{ asset('js/footer.js') }}"></script>
+    <script src="{{ asset('js/footer.js') }}?v={{ filemtime(public_path('js/footer.js')) }}" defer></script>
     <script src="{{ asset('js/back-to-top.js') }}"></script>
     <script src="{{ asset('js/flash-message.js') }}"></script>
 

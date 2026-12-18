@@ -1,1069 +1,312 @@
 /* ==========================================================
-                        FOOTER
+   FOOTER
+   Content never depends on JS or scroll-reveal: always visible.
+   Motion is transform/opacity only, and off for reduced-motion.
 ========================================================== */
 
 .footer {
     position: relative;
-    overflow: hidden;
-
-    padding: 90px 0 25px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #0f172a 0%,
-            #16213e 45%,
-            #1e3a8a 100%
-        );
-
-    color: #fff;
-
     isolation: isolate;
-}
-
-
-/* ==========================================================
-                    TOP DIVIDER
-========================================================== */
-
-.footer-top-divider {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 3px;
-
     overflow: hidden;
-
-    background: rgba(255, 255, 255, 0.05);
-
-    z-index: 10;
+    padding-block: 48px 24px;
+    background: linear-gradient(160deg, #0b1226 0%, #14203f 50%, #1e3a8a 100%);
+    color: #cbd5e1;
+    overflow-wrap: anywhere;
 }
 
-.footer-top-divider span {
-    position: absolute;
+.footer h2, .footer p { margin: 0; }
+.footer p { line-height: 1.8; }
+.footer-inner { position: relative; z-index: 2; }
 
+/* ---------- Decorative layer ---------- */
+.footer-fx { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+
+.footer-fx__stars {
+    position: absolute;
+    inset-inline: 0;
     top: 0;
-    left: -30%;
-
-    width: 30%;
-    height: 100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            #38bdf8,
-            #ffffff,
-            #8b5cf6,
-            transparent
-        );
-
-    filter: blur(0.5px);
-
-    animation:
-        footerDivider 5s linear infinite;
-}
-
-@keyframes footerDivider {
-
-    from {
-        left: -30%;
-    }
-
-    to {
-        left: 130%;
-    }
-
-}
-
-
-/* ==========================================================
-                    BACKGROUND STARS
-========================================================== */
-
-.footer-stars {
-    position: absolute;
-
-    inset: 0;
-
-    overflow: hidden;
-
-    pointer-events: none;
-
-    z-index: 0;
-}
-
-.footer-stars::before,
-.footer-stars::after {
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
-
+    height: calc(100% + 320px);
     background-image:
-        radial-gradient(
-            circle,
-            #ffffff 1.3px,
-            transparent 1.5px
-        ),
-        radial-gradient(
-            circle,
-            #60a5fa 1.2px,
-            transparent 1.4px
-        ),
-        radial-gradient(
-            circle,
-            #93c5fd 1.2px,
-            transparent 1.4px
-        );
-
-    background-size:
-        180px 180px,
-        260px 260px,
-        320px 320px;
-
-    animation:
-        footerStarsMove 55s linear infinite;
-
-    opacity: 0.45;
+        radial-gradient(circle at 18% 22%, #fff 1.3px, transparent 1.7px),
+        radial-gradient(circle at 72% 58%, #93c5fd 1.2px, transparent 1.6px),
+        radial-gradient(circle at 44% 86%, #fff 1px, transparent 1.4px),
+        radial-gradient(circle at 90% 12%, #7dd3fc 1.1px, transparent 1.5px);
+    background-size: 200px 200px;
+    opacity: .5;
+    animation: footerStars 45s linear infinite;
 }
-
-.footer-stars::after {
-    animation-duration: 80s;
-    opacity: 0.22;
+.footer-fx__stars--far {
+    background-size: 320px 320px;
+    opacity: .28;
+    animation: footerStars 80s linear infinite, footerTwinkle 6s ease-in-out infinite alternate;
 }
+@keyframes footerStars { to { transform: translateY(-320px); } }
+@keyframes footerTwinkle { from { opacity: .12; } to { opacity: .4; } }
 
-@keyframes footerStarsMove {
-
-    from {
-        transform: translateY(0);
-    }
-
-    to {
-        transform: translateY(-220px);
-    }
-
-}
-
-
-/* ==========================================================
-                    BACKGROUND GLOW
-========================================================== */
-
-.footer::before {
-    content: "";
-
+.footer-fx__ring {
     position: absolute;
-
-    inset: 0;
-
-    background:
-        radial-gradient(
-            circle at top right,
-            rgba(59, 130, 246, 0.15),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at bottom left,
-            rgba(6, 182, 212, 0.12),
-            transparent 40%
-        );
-
-    pointer-events: none;
-
-    z-index: 0;
+    border: 1.5px solid rgba(125, 211, 252, .22);
+    border-radius: 50%;
+}
+.footer-fx__ring--a { width: 220px; height: 220px; top: -70px; inset-inline-end: 8%; animation: footerFloat 14s ease-in-out infinite alternate; }
+.footer-fx__ring--b { width: 140px; height: 140px; bottom: 12%; inset-inline-start: 4%; border-color: rgba(167, 139, 250, .25); animation: footerFloat 11s ease-in-out infinite alternate-reverse; }
+@keyframes footerFloat {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(18px, 26px, 0) scale(1.08); }
 }
 
-
-/* ==========================================================
-                    AURORA
-========================================================== */
-
-.footer-aurora {
+.footer-fx__aurora {
     position: absolute;
-
-    top: -45%;
-    left: -35%;
-
-    width: 60%;
-    height: 220%;
-
-    pointer-events: none;
-
-    background:
-        linear-gradient(
-            115deg,
-            transparent 0%,
-            transparent 42%,
-            rgba(255, 255, 255, 0.02) 47%,
-            rgba(56, 189, 248, 0.08) 50%,
-            rgba(255, 255, 255, 0.14) 52%,
-            rgba(139, 92, 246, 0.08) 55%,
-            transparent 60%,
-            transparent 100%
-        );
-
+    top: -40%;
+    inset-inline-start: -30%;
+    width: 55%;
+    height: 180%;
+    background: linear-gradient(115deg, transparent 40%, rgba(56, 189, 248, .08) 49%, rgba(255, 255, 255, .1) 52%, rgba(139, 92, 246, .07) 55%, transparent 62%);
     transform: rotate(-18deg);
-
-    filter: blur(12px);
-
-    animation:
-        footerAurora 11s linear infinite;
-
-    opacity: 0.9;
-
-    z-index: 1;
+    animation: footerAurora 12s linear infinite;
 }
-
 @keyframes footerAurora {
-
-    0% {
-        transform:
-            translateX(-120%)
-            rotate(-18deg);
-    }
-
-    100% {
-        transform:
-            translateX(320%)
-            rotate(-18deg);
-    }
-
+    from { transform: translateX(-120%) rotate(-18deg); }
+    to   { transform: translateX(380%) rotate(-18deg); }
 }
 
-
-/* ==========================================================
-                    MAIN CONTENT
-========================================================== */
-
-.footer-content {
-    position: relative;
-
-    display: grid;
-
-    grid-template-columns:
-        2fr
-        1fr
-        1fr
-        1fr;
-
-    gap: 60px;
-
-    z-index: 2;
+.footer-scan { position: absolute; inset-inline: 0; top: 0; height: 3px; z-index: 3; overflow: hidden; background: rgba(255,255,255,.06); }
+.footer-scan span {
+    position: absolute; top: 0; left: 0; width: 30%; height: 100%;
+    background: linear-gradient(90deg, transparent, #38bdf8, #fff, #8b5cf6, transparent);
+    animation: footerScan 5s linear infinite;
 }
+@keyframes footerScan { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
 
-
-/* ==========================================================
-                    BRAND
-========================================================== */
-
-.footer-brand {
-    position: relative;
+/* ---------- Verify strip ---------- */
+.footer-verify {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px 24px;
+    padding-block-end: 28px;
+    border-block-end: 1px solid rgba(148, 197, 253, .2);
 }
+.footer .footer-verify__title { color: #fff; font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 800; }
+.footer-verify__text { color: #b6c4da; }
 
+/* ---------- Main grid ---------- */
+.footer-main { display: grid; gap: 32px; padding-block: 32px; }
+.footer-main > * { min-width: 0; }
 
-/* ================= Logo ================= */
+.footer-brand { display: flex; flex-direction: column; gap: 22px; }
 
-.footer-logo {
-    display: flex;
-
-    align-items: center;
-
-    gap: 14px;
-
-    width: fit-content;
-
-    text-decoration: none;
-
-    margin-bottom: 25px;
-}
-
-.footer-logo img {
-    width: 52px;
-
-    transition:
-        transform 0.35s ease,
-        filter 0.35s ease;
-}
-
-.footer-logo:hover img {
-    transform:
-        rotate(-8deg)
-        scale(1.12);
-
-    filter:
-        drop-shadow(
-            0 0 18px
-            rgba(96, 165, 250, 0.55)
-        );
-}
-
-
-/* ================= Certified ================= */
+.footer-logo { display: inline-flex; align-items: center; gap: 12px; margin-block-end: 14px; text-decoration: none; }
+.footer-logo img { width: 46px; height: 46px; transition: transform .35s, filter .35s; }
+.footer-logo:hover img { transform: rotate(-8deg) scale(1.1); filter: drop-shadow(0 0 16px rgba(96, 165, 250, .6)); }
 
 .footer-logo-text {
-    font-size: 1.8rem;
-
-    font-weight: 800;
-
-    background:
-        linear-gradient(
-            90deg,
-            #60a5fa,
-            #38bdf8,
-            #8b5cf6
-        );
-
-    -webkit-background-clip: text;
+    font-size: 1.9rem; font-weight: 800; line-height: 1.2;
+    background: linear-gradient(90deg, #60a5fa, #38bdf8, #a78bfa);
+    -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
-
-    filter:
-        drop-shadow(
-            0 0 10px
-            rgba(96, 165, 250, 0.35)
-        )
-        drop-shadow(
-            0 0 22px
-            rgba(139, 92, 246, 0.18)
-        );
 }
-
 .footer-logo-c {
     display: inline-block;
-
-    background:
-        linear-gradient(
-            180deg,
-            #38bdf8,
-            #2563eb,
-            #8b5cf6
-        );
-
-    -webkit-background-clip: text;
+    font-weight: 800;
+    background: linear-gradient(180deg, #38bdf8, #2563eb, #8b5cf6);
+    -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
+    animation: footerC 7s ease-in-out infinite;
+}
+@keyframes footerC {
+    0%, 70%, 100% { transform: rotate(0) scale(1); }
+    78% { transform: rotate(120deg) scale(1.08); }
+    88% { transform: rotate(240deg) scale(1.08); }
+    96% { transform: rotate(360deg) scale(1); }
+}
+.footer-logo:hover .footer-logo-c { animation: footerC 1s ease; }
 
-    filter:
-        drop-shadow(
-            0 0 12px
-            rgba(56, 189, 248, 0.45)
-        );
+.footer-about { max-width: 46ch; }
 
-    transform-origin: center;
+.footer-flow {
+    display: grid; gap: 10px; margin: 0; padding: 0; list-style: none;
+}
+.footer-flow li {
+    display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px;
+    border-inline-start: 3px solid #38bdf8; border-radius: 6px;
+    background: rgba(255, 255, 255, .05); color: #e2e8f0; font-weight: 600;
+}
+.footer-flow i { flex: none; width: 20px; text-align: center; color: #7dd3fc; }
 
-    will-change: transform;
+.footer-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.footer-nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding-inline: 16px;
+    border: 1px solid rgba(148, 197, 253, .22); border-radius: 999px;
+    color: #e2e8f0; text-decoration: none; background: rgba(255, 255, 255, .04);
+    transition: background-color .2s, border-color .2s, color .2s;
+}
+.footer-nav a:hover { color: #fff; border-color: #7dd3fc; background: rgba(56, 189, 248, .16); }
+
+.footer-place { display: flex; align-items: center; gap: 10px; }
+.footer-place i { color: #7dd3fc; }
+
+/* ---------- Developer card ---------- */
+.footer-dev { position: relative; padding: 2px; border-radius: 22px; overflow: hidden; isolation: isolate; }
+.footer-dev::before {
+    content: ""; position: absolute; inset: -60%; z-index: -2;
+    background: conic-gradient(from 0deg, transparent 0 62%, #38bdf8 76%, #a78bfa 88%, #f0abfc 94%, transparent 100%);
+    animation: footerSpin 7s linear infinite;
+}
+@keyframes footerSpin { to { transform: rotate(360deg); } }
+
+.footer-dev__inner {
+    display: grid; gap: 16px; padding: 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #101b38, #0c1530);
 }
 
+.footer-dev__head { display: flex; align-items: center; gap: 16px; }
+.footer-seal {
+    position: relative; flex: none;
+    display: grid; place-items: center; width: 56px; height: 56px;
+    border-radius: 50%; color: #fff; font-size: 1.3rem;
+    background: linear-gradient(135deg, #2563eb, #8b5cf6);
+}
+.footer-seal::before {
+    content: ""; position: absolute; inset: -6px; border-radius: 50%;
+    border: 1.5px dashed rgba(125, 211, 252, .6);
+    animation: footerSpin 24s linear infinite;
+}
+.footer-dev__label { color: #7dd3fc; font-size: .9rem; line-height: 1.4 !important; }
+.footer .footer-dev__name {
+    font-size: clamp(1.6rem, 5vw, 2.1rem); font-weight: 800; line-height: 1.3;
+    background: linear-gradient(90deg, #7dd3fc, #a78bfa, #f0abfc, #7dd3fc);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: footerName 9s linear infinite;
+}
+@keyframes footerName { to { background-position: -250% 0; } }
 
-/* ==========================================================
-                    C LOGO ANIMATION
-========================================================== */
+.footer-dev__role {
+    position: relative; overflow: hidden;
+    justify-self: start; max-width: 100%;
+    padding: 8px 18px;
+    border: 1px solid rgba(125, 211, 252, .55);
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(37, 99, 235, .45), rgba(139, 92, 246, .45));
+    color: #fff; font-size: 1.05rem; font-weight: 800; line-height: 1.5;
+    box-shadow: 0 0 22px rgba(56, 189, 248, .25);
+}
+.footer-dev__role::after {
+    content: ""; position: absolute; inset: 0; transform: translateX(-130%);
+    background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .35), transparent 65%);
+    animation: footerRoleShine 5s ease-in-out infinite;
+}
+@keyframes footerRoleShine { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+.footer-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.footer-stack li {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+    border: 1px solid rgba(125, 211, 252, .3); border-radius: 999px;
+    background: rgba(56, 189, 248, .08); color: #e0f2fe; font-size: .9rem; font-weight: 600;
+}
+.footer-stack i { color: #7dd3fc; }
 
-/*
-    Elegant brand animation:
-    The C rotates once every few seconds.
-*/
+/* ---------- Buttons ---------- */
+.footer-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 46px; padding: 10px 18px;
+    border: 1px solid transparent; border-radius: 12px;
+    font-weight: 700; text-align: center; text-decoration: none;
+    transition: transform .2s, background-color .2s, box-shadow .2s;
+}
+.footer-btn--solid { background: linear-gradient(90deg, #2563eb, #0ea5e9); color: #fff; }
+.footer-btn--solid:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(37, 99, 235, .45); }
+.footer-btn--light { background: #fff; color: #0f172a; }
+.footer-btn--light:hover { color: #0f172a; background: #dbeafe; transform: translateY(-2px); }
 
-.footer-logo-c {
-    animation:
-        footerLogoCRotate 7s ease-in-out infinite;
+/* ---------- Email row ---------- */
+.footer-email { display: flex; align-items: stretch; gap: 8px; }
+.footer-email__link {
+    flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 46px; padding: 8px 12px;
+    border: 1px solid rgba(148, 197, 253, .3); border-radius: 12px;
+    color: #fff; font-size: clamp(.8rem, 3.4vw, .95rem); text-decoration: none;
+    transition: border-color .2s, background-color .2s;
+}
+.footer-email__link:hover { color: #fff; border-color: #7dd3fc; background: rgba(56, 189, 248, .12); }
+.footer-email__link i { color: #7dd3fc; }
+
+.footer-copy {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 46px; min-height: 46px; padding: 0;
+    border: 1px solid rgba(148, 197, 253, .3); border-radius: 12px;
+    background: transparent; color: #fff; cursor: pointer;
+    transition: border-color .2s, background-color .2s;
+}
+.footer-copy[hidden] { display: none; }
+.footer-copy:hover { border-color: #7dd3fc; background: rgba(56, 189, 248, .12); }
+.footer-copy.is-copied { border-color: #34d399; background: rgba(52, 211, 153, .18); color: #6ee7b7; }
+
+/* ---------- GitHub / Source code tiles ---------- */
+.footer-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.footer-tile {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 12px;
+    min-width: 0; padding: 12px 14px;
+    border: 1px solid rgba(148, 197, 253, .28); border-radius: 14px;
+    background: rgba(255, 255, 255, .04);
+    color: #fff; text-decoration: none;
+    transition: transform .25s, border-color .25s, background-color .25s;
+}
+.footer-tile::after {
+    content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .16), transparent 70%);
+    transition: transform .7s;
+}
+.footer-tile:hover { color: #fff; transform: translateY(-3px); border-color: #7dd3fc; background: rgba(56, 189, 248, .1); }
+.footer-tile:hover::after { transform: translateX(120%); }
+.footer-tile--repo { border-style: dashed; }
+
+.footer-tile__icon {
+    flex: none; display: grid; place-items: center; width: 42px; height: 42px;
+    border-radius: 12px; font-size: 1.3rem; color: #fff;
+    background: linear-gradient(135deg, #1e293b, #334155);
+    transition: transform .3s, background .3s;
+}
+.footer-tile--repo .footer-tile__icon { background: linear-gradient(135deg, #7c3aed, #2563eb); }
+.footer-tile:hover .footer-tile__icon { transform: rotate(-10deg) scale(1.08); }
+
+.footer-tile__text { flex: 1; min-width: 0; display: grid; line-height: 1.4; }
+.footer-tile__text strong { font-size: 1rem; }
+.footer-tile__text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; color: #a5b4cc; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .8rem; }
+.footer-tile__go { flex: none; color: #7dd3fc; font-size: .85rem; transition: transform .25s; }
+.footer-tile:hover .footer-tile__go { transform: translate(3px, -3px); }
+
+.footer a:focus-visible, .footer button:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 3px; }
+
+/* ---------- Bottom ---------- */
+.footer .footer-bottom {
+    padding-block-start: 20px;
+    border-block-start: 1px solid rgba(148, 197, 253, .2);
+    color: #94a3b8; font-size: .9rem; text-align: center;
 }
 
-@keyframes footerLogoCRotate {
-
-    0%,
-    72%,
-    100% {
-        transform:
-            rotate(0deg)
-            scale(1);
-    }
-
-    78% {
-        transform:
-            rotate(90deg)
-            scale(1.06);
-    }
-
-    84% {
-        transform:
-            rotate(180deg)
-            scale(1.08);
-    }
-
-    90% {
-        transform:
-            rotate(270deg)
-            scale(1.06);
-    }
-
-    96% {
-        transform:
-            rotate(360deg)
-            scale(1);
-    }
-
+/* ---------- Responsive ---------- */
+@media (min-width: 992px) {
+    .footer { padding-block-start: 56px; }
+    .footer-main { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 56px; align-items: stretch; }
+    .footer-brand { justify-content: center; gap: 28px; }
 }
 
-
-/* ================= Hover ================= */
-
-.footer-logo:hover .footer-logo-c {
-    animation: footerLogoCHover 0.8s ease;
+@media (min-width: 560px) {
+    .footer-flow { grid-template-columns: repeat(3, 1fr); }
+    .footer-flow li { flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 12px 10px; border-inline-start: 0; border-block-start: 3px solid #38bdf8; }
 }
 
-@keyframes footerLogoCHover {
-
-    0% {
-        transform: rotate(0deg) scale(1);
-    }
-
-    50% {
-        transform: rotate(180deg) scale(1.12);
-    }
-
-    100% {
-        transform: rotate(360deg) scale(1);
-    }
-
+@media (max-width: 420px) {
+    .footer-dev__inner { padding: 18px; }
+    .footer-logo-text { font-size: 1.6rem; }
+    .footer-tiles { grid-template-columns: 1fr; }
 }
-
-
-/* ==========================================================
-                    DESCRIPTION
-========================================================== */
-
-.footer-description {
-    max-width: 360px;
-
-    color:
-        rgba(255, 255, 255, 0.72);
-
-    line-height: 1.9;
-
-    margin-bottom: 30px;
-}
-
-
-/* ==========================================================
-                    FOOTER COLUMNS
-========================================================== */
-
-.footer-column {
-    position: relative;
-}
-
-.footer-column h4 {
-    font-size: 1.15rem;
-
-    margin-bottom: 25px;
-
-    font-weight: 700;
-}
-
-
-/* ==========================================================
-                    DESKTOP TOGGLE
-========================================================== */
-
-.footer-toggle {
-    all: unset;
-
-    display: block;
-
-    width: 100%;
-
-    color: #fff;
-
-    font-size: 1.15rem;
-
-    font-weight: 700;
-
-    cursor: default;
-
-    position: relative;
-
-    padding-bottom: 10px;
-
-    margin-bottom: 25px;
-}
-
-.footer-toggle::after {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    bottom: 0;
-
-    width: 40px;
-    height: 3px;
-
-    border-radius: 50px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #3b82f6,
-            #60a5fa
-        );
-}
-
-.footer-toggle i {
-    display: none;
-}
-
-
-/* ==========================================================
-                    FOOTER MENU
-========================================================== */
-
-.footer-menu {
-    list-style: none;
-
-    padding: 0;
-    margin: 0;
-
-    max-height: none;
-
-    overflow: visible;
-}
-
-.footer-menu li {
-    margin-bottom: 16px;
-
-    color:
-        rgba(255, 255, 255, 0.72);
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 10px;
-}
-
-
-/* ==========================================================
-                    FOOTER LINKS
-========================================================== */
-
-.footer-menu a {
-    color:
-        rgba(255, 255, 255, 0.72);
-
-    text-decoration: none;
-
-    transition:
-        color 0.3s ease,
-        transform 0.3s ease;
-
-    position: relative;
-}
-
-.footer-menu a::after {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    bottom: -5px;
-
-    width: 0;
-    height: 2px;
-
-    background: #3b82f6;
-
-    transition:
-        width 0.3s ease;
-}
-
-.footer-menu a:hover {
-    color: #fff;
-
-    transform: translateX(4px);
-}
-
-.footer-menu a:hover::after {
-    width: 100%;
-}
-
-
-/* ==========================================================
-                    CONTACT ITEMS
-========================================================== */
-
-.footer-menu li a {
-    display: flex;
-
-    align-items: center;
-
-    gap: 10px;
-}
-
-.footer-contact-item {
-    display: flex;
-
-    align-items: center;
-
-    gap: 10px;
-}
-
-.footer-contact-item i,
-.footer-menu li a i {
-    width: 18px;
-
-    flex-shrink: 0;
-}
-
-
-/* ==========================================================
-                    SOCIAL
-========================================================== */
-
-.footer-social {
-    display: flex;
-
-    gap: 14px;
-}
-
-.footer-social a {
-    position: relative;
-
-    width: 46px;
-    height: 46px;
-
-    border-radius: 50%;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    color: #fff;
-
-    text-decoration: none;
-
-    background:
-        rgba(255, 255, 255, 0.08);
-
-    backdrop-filter: blur(10px);
-
-    overflow: hidden;
-
-    transition:
-        transform 0.35s ease,
-        background 0.35s ease,
-        box-shadow 0.35s ease;
-}
-
-.footer-social a::before {
-    content: "";
-
-    position: absolute;
-
-    top: -100%;
-    left: -100%;
-
-    width: 220%;
-    height: 220%;
-
-    background:
-        linear-gradient(
-            135deg,
-            transparent,
-            rgba(255, 255, 255, 0.35),
-            transparent
-        );
-
-    transform: rotate(25deg);
-
-    transition: 0.6s;
-}
-
-.footer-social a:hover {
-    transform:
-        translateY(-6px)
-        scale(1.08);
-
-    background:
-        linear-gradient(
-            135deg,
-            #2563eb,
-            #38bdf8
-        );
-
-    box-shadow:
-        0 12px 35px
-        rgba(37, 99, 235, 0.45),
-        0 0 35px
-        rgba(96, 165, 250, 0.35);
-}
-
-.footer-social svg {
-    position: relative;
-
-    z-index: 2;
-
-    transition:
-        transform 0.35s ease;
-}
-
-.footer-social a:hover svg {
-    transform:
-        scale(1.2)
-        rotate(-8deg);
-}
-
-.footer-social a:hover::before {
-    top: 100%;
-    left: 100%;
-}
-
-
-/* ==========================================================
-                    FOOTER BOTTOM
-========================================================== */
-
-.footer-bottom {
-    position: relative;
-
-    margin-top: 70px;
-
-    padding-top: 25px;
-
-    border-top:
-        1px solid
-        rgba(255, 255, 255, 0.12);
-
-    text-align: center;
-
-    color:
-        rgba(255, 255, 255, 0.65);
-
-    z-index: 2;
-}
-
-.footer-bottom p {
-    margin: 0;
-
-    line-height: 1.8;
-}
-
-
-/* ==========================================================
-                    GLOW LINE
-========================================================== */
-
-.footer-glow-line {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 2px;
-
-    overflow: hidden;
-
-    background:
-        rgba(255, 255, 255, 0.05);
-
-    z-index: 5;
-}
-
-.footer-glow-line::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: -35%;
-
-    width: 35%;
-    height: 100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            #60a5fa,
-            #ffffff,
-            #60a5fa,
-            transparent
-        );
-
-    filter: blur(0.5px);
-
-    animation:
-        footerGlow 5s linear infinite;
-}
-
-@keyframes footerGlow {
-
-    from {
-        left: -35%;
-    }
-
-    to {
-        left: 135%;
-    }
-
-}
-
-
-/* ==========================================================
-                    SCROLL REVEAL
-                    FOOTER ONLY
-========================================================== */
-
-.footer .reveal-up {
-    opacity: 0;
-
-    transform: translateY(40px);
-
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
-}
-
-.footer .reveal-up.active {
-    opacity: 1;
-
-    transform: translateY(0);
-}
-
-
-/* ==========================================================
-                    TABLET
-========================================================== */
-
-@media (max-width: 992px) {
-
-    .footer-content {
-        grid-template-columns:
-            1fr
-            1fr;
-
-        gap: 45px;
-    }
-
-}
-
-
-/* ==========================================================
-                    MOBILE ACCORDION
-========================================================== */
-
-@media (max-width: 768px) {
-
-    .footer {
-        padding: 70px 0 20px;
-    }
-
-
-    /* ================= Layout ================= */
-
-    .footer-content {
-        grid-template-columns: 1fr;
-
-        gap: 18px;
-
-        text-align: center;
-    }
-
-
-    /* ================= Brand ================= */
-
-    .footer-logo {
-        justify-content: center;
-
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .footer-description {
-        margin:
-            auto
-            auto
-            30px;
-    }
-
-    .footer-social {
-        justify-content: center;
-    }
-
-
-    /* ================= Column ================= */
-
-    .footer-column {
-        width: 100%;
-
-        background:
-            rgba(255, 255, 255, 0.03);
-
-        border:
-            1px solid
-            rgba(255, 255, 255, 0.08);
-
-        border-radius: 22px;
-
-        overflow: hidden;
-
-        backdrop-filter: blur(10px);
-
-        transition:
-            transform 0.35s ease,
-            border-color 0.35s ease,
-            background 0.35s ease;
-    }
-
-    .footer-column:hover {
-        transform: translateY(-4px);
-
-        border-color:
-            rgba(96, 165, 250, 0.2);
-    }
-
-
-    /* ================= Toggle ================= */
-
-    .footer-toggle {
-        all: unset;
-
-        box-sizing: border-box;
-
-        width: 100%;
-
-        display: flex;
-
-        align-items: center;
-
-        justify-content: space-between;
-
-        padding: 18px 22px;
-
-        color: #fff;
-
-        font-size: 17px;
-
-        font-weight: 700;
-
-        cursor: pointer;
-
-        text-align: inherit;
-    }
-
-    .footer-toggle::after {
-        display: none;
-    }
-
-    .footer-toggle i {
-        display: block;
-
-        flex-shrink: 0;
-
-        font-size: 16px;
-
-        transition:
-            transform 0.35s ease;
-    }
-
-
-    /* ================= Menu ================= */
-
-    .footer-menu {
-        max-height: 0;
-
-        overflow: hidden;
-
-        padding:
-            0 22px;
-
-        transition:
-            max-height 0.4s ease,
-            padding 0.4s ease;
-    }
-
-    .footer-menu li {
-        justify-content: flex-start;
-
-        margin-bottom: 18px;
-
-        text-align: start;
-    }
-
-
-    /* ================= Active ================= */
-
-    .footer-column.active {
-        background:
-            rgba(255, 255, 255, 0.055);
-
-        border-color:
-            rgba(96, 165, 250, 0.2);
-    }
-
-    .footer-column.active .footer-menu {
-        max-height: 400px;
-
-        padding-bottom: 18px;
-    }
-
-    .footer-column.active .footer-toggle i {
-        transform: rotate(180deg);
-    }
-
-}
-
-
-/* ==========================================================
-                    SMALL MOBILE
-========================================================== */
-
-@media (max-width: 576px) {
-
-    .footer-logo-text {
-        font-size: 1.6rem;
-    }
-
-    .footer-logo img {
-        width: 46px;
-    }
-
-    .footer-social a {
-        width: 42px;
-        height: 42px;
-    }
-
-    .footer-bottom {
-        margin-top: 50px;
-    }
-
-    .footer-bottom p {
-        font-size: 14px;
-    }
-
-}
-
-
-/* ==========================================================
-                    REDUCED MOTION
-========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
-    .footer *,
-    .footer *::before,
-    .footer *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-
-        transition-duration: 0.01ms !important;
-
-        scroll-behavior: auto !important;
+    .footer *, .footer *::before, .footer *::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
     }
-
 }

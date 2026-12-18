@@ -17,6 +17,7 @@ return [
     "No Image" => "No Image",
     "Title" => "Title",
     "Status" => "Status",
+    "Action" => "Actions",
     "Actions" => "Actions",
     "Operations" => "Operations",
     "Date" => "Date",
