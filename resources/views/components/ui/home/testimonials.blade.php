@@ -1,204 +1,100 @@
-{{-- ==========================================================
-     CERTIFIED — HOME TESTIMONIALS SECTION
-     ----------------------------------------------------------
-     Purpose:
-     Displays learner testimonials and provides an interactive
-     testimonial slider on the Home page.
+{{-- CERTIFIED HOME · FOUND AND FIXED (prefix "ff-"). Text: lang/*/home-fixes.php. No data from the database. --}}
+@php
+    $ff = fn (string $k, array $r = []) => __('home-fixes.' . $k, $r);
+    $repo = 'https://github.com/Shimaaatia123/certified';
+    $items = [
+        ['key' => 'api', 'icon' => 'fa-shield-halved', 'hash' => '6c98a9a'],
+        ['key' => 'https', 'icon' => 'fa-lock', 'hash' => '9dfeefb'],
+        ['key' => 'storage', 'icon' => 'fa-hard-drive', 'hash' => 'ca423ae'],
+        ['key' => 'honest', 'icon' => 'fa-fingerprint', 'hash' => null],
+    ];
+    $total = count($items);
+@endphp
 
-     Content Source:
-     - Laravel translation files.
-     - No database queries.
-     - No API integration.
+<section class="ff" id="fixes" aria-labelledby="ff-title">
+    <div class="ff-bg" aria-hidden="true">
+        <span class="ff-orb ff-orb--a"></span>
+        <span class="ff-orb ff-orb--b"></span>
+        <span class="ff-grid-bg"></span>
 
-     Structure:
-     1. Decorative background layer
-     2. Section header
-     3. Testimonial slider
-     4. Progress indicator
-     5. Navigation dots
+        <span class="ff-tile ff-tile--s" style="--y: 64px; --x: 10px; --c: #fcd34d; --d: 0s"><i class="fas fa-bug"></i></span>
+        <span class="ff-tile ff-tile--s" style="--y: 150px; --x: -30px; --c: #7dd3fc; --d: -2.5s"><i class="fas fa-magnifying-glass"></i></span>
+        <span class="ff-tile ff-tile--s" style="--y: 236px; --x: 20px; --c: #34d399; --d: -5s"><i class="fas fa-wrench"></i></span>
 
-     Backend Integration:
-     Not required.
-
-     JavaScript:
-     - Automatic testimonial rotation
-     - Manual navigation through dots
-
-     Responsive:
-     Supported through dedicated CSS media queries.
-========================================================== --}}
-<section class="testimonials-section py-5">
-    {{-- Background --}}
-    {{-- ==========================================================
-     DECORATIVE BACKGROUND
-     ----------------------------------------------------------
-     Visual-only elements.
-     They do not contain business data and require no
-     backend integration.
-========================================================== --}}
-    <div class="testimonials-bg">
-
-        <div class="bg-grid"></div>
-
-        <span class="bg-blob blob-1"></span>
-        <span class="bg-blob blob-2"></span>
-
-        <span class="floating-circle circle-1"></span>
-        <span class="floating-circle circle-2"></span>
-        <span class="floating-circle circle-3"></span>
-
-       
-        <div class="shape shape1"></div>
-        <div class="shape shape2"></div>
-        <div class="shape shape3"></div>
+        <span class="ff-tile ff-tile--e" style="--y: 84px; --x: 20px; --c: #a78bfa; --d: -1.5s"><i class="fas fa-code-commit"></i></span>
+        <span class="ff-tile ff-tile--e" style="--y: 170px; --x: -20px; --c: #22d3ee; --d: -4s"><i class="fas fa-flask"></i></span>
+        <span class="ff-tile ff-tile--e" style="--y: 256px; --x: 10px; --c: #f472b6; --d: -6.5s"><i class="fas fa-shield-halved"></i></span>
     </div>
-    <div class="container">
-        {{-- ==========================================================
-          SECTION HEADER
-        ========================================================== --}}
-        {{-- Header --}}
-        <div class="testimonials-header text-center reveal-up">
 
-            <span class="section-title">
-                {{ __('home-testimonials.badge') }}
-            </span>
+    <div class="ff-container">
 
-            <h2 class="section-badge">
-                {{ __('home-testimonials.title') }}
+        <header class="ff-head">
+            <p class="ff-eyebrow"><i class="fas fa-screwdriver-wrench"></i> {{ $ff('badge') }}</p>
+            <h2 class="ff-title" id="ff-title">
+                <span class="ff-t1">{{ $ff('title_1') }}</span>
+                <span class="ff-grad">{{ $ff('title_2') }}</span>
             </h2>
+            <p class="ff-sub">{{ $ff('lead') }}</p>
+        </header>
 
-            <p class="section-subtitle mt-5">
-                {{ __('home-testimonials.subtitle') }}
-            </p>
+        <div class="ff-slider" role="region" aria-roledescription="carousel" aria-label="{{ $ff('carousel_label') }}">
 
-        </div>
-       {{-- ==========================================================
-        TESTIMONIAL SLIDER
-       ----------------------------------------------------------
-       Each testimonial is rendered from the translation files.
-       The first testimonial is active by default.
-       ========================================================== --}}
-        {{-- Slider --}}
-        <div class="testimonials-wrapper reveal-up delay-1">
+            <div class="ff-track" aria-live="off">
+                @foreach ($items as $i => $item)
+                    @php
+                        $k = $item['key'];
+                        $href = $item['hash'] ? $repo . '/commit/' . $item['hash'] : $repo . '/commits/master';
+                    @endphp
+                    <article class="ff-slide" role="group" aria-roledescription="slide" aria-label="{{ $i + 1 }} / {{ $total }}">
+                        <div class="ff-slide__top">
+                            <span class="ff-tag"><i class="fas {{ $item['icon'] }}"></i> {{ $ff($k . '_tag') }}</span>
+                            <span class="ff-hash"><i class="fas fa-code-commit"></i> {{ $item['hash'] ?? $ff('history_chip') }}</span>
+                        </div>
 
-            {{-- Testimonial 1 --}}
-            <div class="testimonial active">
+                        <h3 class="ff-slide__title">{{ $ff($k . '_title') }}</h3>
 
-                <div class="rating">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                </div>
+                        <div class="ff-rows">
+                            <div class="ff-row ff-row--found">
+                                <h4>{{ $ff('found') }}</h4>
+                                <p>{{ $ff($k . '_found') }}</p>
+                            </div>
+                            <div class="ff-row ff-row--cause">
+                                <h4>{{ $ff('cause') }}</h4>
+                                <p>{{ $ff($k . '_cause') }}</p>
+                            </div>
+                            <div class="ff-row ff-row--fixed">
+                                <h4>{{ $ff('fixed') }}</h4>
+                                <p>{{ $ff($k . '_fixed') }}</p>
+                            </div>
+                        </div>
 
-                <div class="quote-icon">
-                    <i class="fas fa-quote-left"></i>
-                </div>
-
-                <p>
-                    {{ __('home-testimonials.items.0.text') }}
-                </p>
-
-                <div class="user">
-
-                    <div class="avatar">
-                        <span>{{ __('home-testimonials.items.0.avatar') }}</span>
-                    </div>
-
-                    <div>
-                        <h6>{{ __('home-testimonials.items.0.name') }}</h6>
-                        <small>{{ __('home-testimonials.items.0.job') }}</small>
-                    </div>
-
-                </div>
-
+                        <a class="ff-link" href="{{ $href }}" target="_blank" rel="noopener noreferrer">
+                            {{ $ff($item['hash'] ? 'cta_commit' : 'cta_history') }} <i class="fas fa-arrow-up-right-from-square ff-ext"></i>
+                        </a>
+                    </article>
+                @endforeach
             </div>
 
-            {{-- Testimonial 2 --}}
-            <div class="testimonial">
+            <div class="ff-progress" aria-hidden="true"><span class="ff-bar"></span></div>
 
-                <div class="rating">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
+            <div class="ff-controls">
+                <span class="ff-count" data-ff-count aria-hidden="true">01 / {{ str_pad($total, 2, '0', STR_PAD_LEFT) }}</span>
+
+                <button class="ff-arrow" type="button" data-ff-prev aria-label="{{ $ff('prev') }}"><i class="fas fa-chevron-left"></i></button>
+
+                <div class="ff-dots" role="group" aria-label="{{ $ff('carousel_label') }}">
+                    @foreach ($items as $i => $item)
+                        <button class="ff-dot" type="button" aria-label="{{ $ff('go_to', ['n' => $i + 1]) }}"></button>
+                    @endforeach
                 </div>
 
-                <div class="quote-icon">
-                    <i class="fas fa-quote-left"></i>
-                </div>
+                <button class="ff-arrow" type="button" data-ff-next aria-label="{{ $ff('next') }}"><i class="fas fa-chevron-right"></i></button>
 
-                <p>
-                    {{ __('home-testimonials.items.1.text') }}
-                </p>
-
-                <div class="user">
-
-                    <div class="avatar">
-                        <span>{{ __('home-testimonials.items.1.avatar') }}</span>
-                    </div>
-
-                    <div>
-                        <h6>{{ __('home-testimonials.items.1.name') }}</h6>
-                        <small>{{ __('home-testimonials.items.1.job') }}</small>
-                    </div>
-
-                </div>
-
-            </div>
-
-            {{-- Testimonial 3 --}}
-            <div class="testimonial">
-
-                <div class="rating">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                </div>
-
-                <div class="quote-icon">
-                    <i class="fas fa-quote-left"></i>
-                </div>
-
-                <p>
-                    {{ __('home-testimonials.items.2.text') }}
-                </p>
-
-                <div class="user">
-
-                    <div class="avatar">
-                        <span>{{ __('home-testimonials.items.2.avatar') }}</span>
-                    </div>
-
-                    <div>
-                        <h6>{{ __('home-testimonials.items.2.name') }}</h6>
-                        <small>{{ __('home-testimonials.items.2.job') }}</small>
-                    </div>
-
-                </div>
-
+                <button class="ff-play" type="button" data-ff-toggle aria-pressed="false" aria-label="{{ $ff('pause') }}">
+                    <i class="fas fa-pause ff-ic-pause"></i><i class="fas fa-play ff-ic-play"></i>
+                </button>
             </div>
 
         </div>
-
-        <div class="testimonial-progress reveal-up delay-2">
-            <span class="progress-bar"></span>
-        </div>
-
-        <div class="dots reveal-up delay-3">
-
-            <button class="dot active" type="button" aria-label="Show testimonial 1">
-            </button>
-
-            <button class="dot" type="button" aria-label="Show testimonial 2">
-            </button>
-
-            <button class="dot" type="button" aria-label="Show testimonial 3">
-            </button>
-
-        </div>
+    </div>
 </section>

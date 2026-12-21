@@ -1,277 +1,104 @@
 {{-- =========================================================
-     STATS SECTION
+     HOME / STATS  ("sn-" prefix)
      ---------------------------------------------------------
-     Purpose:
-     Displays the main platform statistics using four
-     responsive statistic cards.
-
-     Data Source:
-     Static marketing values.
-
-     Backend Integration:
-     Not required.
-
-     Localization:
-     All visible text is retrieved from Laravel translation
-     files through the `stats.*` translation keys.
+     Purpose : real figures from the repository, each with a link
+               to where it can be checked.
+     Data    : the $items array below is the single source of truth.
+               Re-count before every release:
+                 tests     -> php artisan test (passed + assertions)
+                 endpoints -> routes/api.php
+     Text    : lang/{en,ar}/stats-home.php
 ========================================================= --}}
+@php
+    $repo = 'https://github.com/Shimaaatia123/certified';
 
-<section class="stats-section py-5">
+    $items = [
+        [
+            'key' => 'tests',
+            'value' => 29,
+            'proof' => ['php artisan test', '29 passed', '69 assertions'],
+            'icon' => 'shield',
+            'href' => $repo . '/tree/master/tests',
+            'external' => true,
+        ],
+        [
+            'key' => 'api',
+            'value' => 3,
+            'proof' => ['/api/categories/all', '/api/courses/all', '/api/certificates/verify'],
+            'icon' => 'code',
+            'href' => $repo . '/blob/master/routes/api.php',
+            'external' => true,
+        ],
+        [
+            'key' => 'langs',
+            'value' => 2,
+            'proof' => ['/en', '/ar', 'LTR + RTL'],
+            'icon' => 'globe',
+            'href' => url(app()->getLocale() === 'ar' ? '/en' : '/ar'),
+            'external' => false,
+        ],
+    ];
 
-    {{-- =====================================================
-         DECORATIVE BACKGROUND
-         -----------------------------------------------------
-         Contains the visual background effects of the section:
-         - Grid
-         - Animated blobs
-         - Floating circles
-         - Mouse-follow glow
-    ====================================================== --}}
-    <div class="stats-bg">
+    // Static SVG paths (no user input), rendered with {!! !!}.
+    $icons = [
+        'shield' => '<path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+        'code'   => '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/>',
+        'globe'  => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3 2.8 15 0 18-2.8-3-2.8-15 0-18z"/>',
+    ];
+@endphp
 
-        {{-- Background grid --}}
-        <div class="bg-grid"></div>
+<section class="sn" id="project-numbers" aria-labelledby="sn-title">
 
-        {{-- Decorative animated blobs --}}
-        <span class="bg-blob blob-1"></span>
-        <span class="bg-blob blob-2"></span>
-
-        {{-- Decorative floating circles --}}
-        <span class="floating-circle circle-1"></span>
-        <span class="floating-circle circle-2"></span>
-        <span class="floating-circle circle-3"></span>
-
-        {{-- Mouse-follow visual effect --}}
-        <div class="mouse-glow"></div>
-
-    </div>
-
+    <div class="sn-bg" aria-hidden="true"></div>
 
     <div class="container">
 
-        {{-- =================================================
-             SECTION HEADER
-             -------------------------------------------------
-             Contains:
-             - Section badge
-             - Main title
-             - Supporting subtitle
-        ================================================== --}}
-        <div class="stats-header text-center reveal-up">
+        <header class="sn-head sn-reveal">
+            <span class="sn-badge">{{ __('stats-home.badge') }}</span>
+            <h2 class="sn-title" id="sn-title">{{ __('stats-home.title') }}</h2>
+            <p class="sn-sub">{{ __('stats-home.subtitle') }}</p>
+        </header>
 
-            {{-- Section badge --}}
-            <span class="stats-badge">
+        <ul class="sn-ledger sn-reveal" role="list">
+            @foreach ($items as $item)
+                <li class="sn-row">
 
-                <i class="fas fa-shield-alt"></i>
-
-                {{ __('stats.badge') }}
-
-            </span>
-
-
-            {{-- Section title --}}
-            <h2 class="stats-title">
-
-                {{ __('stats.title') }}
-
-            </h2>
-
-
-            {{-- Section description --}}
-            <p class="section-subtitle">
-
-                {{ __('stats.subtitle') }}
-
-            </p>
-
-        </div>
-
-
-        {{-- =================================================
-             STATISTICS GRID
-             -------------------------------------------------
-             Bootstrap grid:
-             - 4 columns on large screens
-             - 2 columns on medium screens
-             - Responsive stacking on smaller screens
-        ================================================== --}}
-        <div class="row text-center g-4 g-lg-5">
-
-
-            {{-- =================================================
-                 STAT 01 — ACTIVE USERS
-            ================================================== --}}
-            <div class="col-lg-3 col-md-6 reveal-up">
-
-                <div class="stat-box">
-
-                    {{-- Statistic icon --}}
-                    {{-- Active Users --}}
-                    <div class="stat-icon stat-icon-users" aria-hidden="true">
-                        <span class="user-head user-head-main"></span>
-                        <span class="user-body user-body-main"></span>
-                        <span class="user-head user-head-secondary"></span>
-                        <span class="user-body user-body-secondary"></span>
-                    </div>
-
-
-                    {{-- Animated counter --}}
-                    <h2 class="counter" data-target="12000" data-suffix="K+">
-
-                        0
-
-                    </h2>
-
-
-                    {{-- Statistic title --}}
-                    <h5>
-
-                        {{ __('stats.active_users') }}
-
-                    </h5>
-
-
-                    {{-- Statistic description --}}
-                    <p>
-
-                        {{ __('stats.active_users_desc') }}
-
+                    <p class="sn-num">
+                        <span class="sn-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{!! $icons[$item['icon']] !!}</svg>
+                        </span>
+                        <span class="sn-sr">{{ $item['value'] }}</span>
+                        <span class="sn-value" data-count="{{ $item['value'] }}" aria-hidden="true">{{ $item['value'] }}</span>
                     </p>
 
-                </div>
-
-            </div>
-
-
-            {{-- =================================================
-                 STAT 02 — CERTIFICATES
-            ================================================== --}}
-            <div class="col-lg-3 col-md-6 reveal-up delay-1">
-
-                <div class="stat-box">
-
-                    {{-- Statistic icon --}}
-                    <div class="stat-icon stat-icon-certificate" aria-hidden="true">
-                        <span class="certificate-ring"></span>
-                        <span class="certificate-center"></span>
-                        <span class="certificate-ribbon certificate-ribbon-left"></span>
-                        <span class="certificate-ribbon certificate-ribbon-right"></span>
+                    <div class="sn-text">
+                        <h3 class="sn-label">{{ __('stats-home.items.' . $item['key'] . '.label') }}</h3>
+                        <p class="sn-desc">{{ __('stats-home.items.' . $item['key'] . '.desc') }}</p>
+                        <ul class="sn-chips" role="list">
+                            @foreach ($item['proof'] as $chip)
+                                <li class="sn-chip">{{ $chip }}</li>
+                            @endforeach
+                        </ul>
                     </div>
 
+                    <a class="sn-proof" href="{{ $item['href'] }}"
+                       @if ($item['external']) target="_blank" rel="noopener noreferrer" @endif>
+                        {{ __('stats-home.items.' . $item['key'] . '.cta') }}
+                        @if ($item['external'])
+                            <span class="sn-sr">({{ __('stats-home.new_tab') }})</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>
+                            </svg>
+                        @endif
+                    </a>
 
-                    {{-- Animated counter --}}
-                    <h2 class="counter" data-target="8500" data-suffix="K+">
+                </li>
+            @endforeach
+        </ul>
 
-                        0
-
-                    </h2>
-
-
-                    {{-- Statistic title --}}
-                    <h5>
-
-                        {{ __('stats.certificates') }}
-
-                    </h5>
-
-
-                    {{-- Statistic description --}}
-                    <p>
-
-                        {{ __('stats.certificates_desc') }}
-
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            {{-- =================================================
-                 STAT 03 — SUCCESS RATE
-            ================================================== --}}
-            <div class="col-lg-3 col-md-6 reveal-up delay-2">
-
-                <div class="stat-box">
-
-                    {{-- Statistic icon --}}
-                    <div class="stat-icon stat-icon-success" aria-hidden="true">
-                        <span class="success-star">★</span>
-                    </div>
-
-
-                    {{-- Animated counter --}}
-                    <h2 class="counter" data-target="99" data-suffix="%">
-
-                        0
-
-                    </h2>
-
-
-                    {{-- Statistic title --}}
-                    <h5>
-
-                        {{ __('stats.success_rate') }}
-
-                    </h5>
-
-
-                    {{-- Statistic description --}}
-                    <p>
-
-                        {{ __('stats.success_rate_desc') }}
-
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            {{-- =================================================
-                 STAT 04 — YEARS OF EXPERIENCE
-            ================================================== --}}
-            <div class="col-lg-3 col-md-6 reveal-up delay-3">
-
-                <div class="stat-box">
-
-                    {{-- Statistic icon --}}
-                    <div class="stat-icon stat-icon-award" aria-hidden="true">
-                        <span class="award-medal"></span>
-                        <span class="award-ribbon award-ribbon-left"></span>
-                        <span class="award-ribbon award-ribbon-right"></span>
-                    </div>
-
-
-                    {{-- Animated counter --}}
-                    <h2 class="counter" data-target="5" data-suffix="+">
-
-                        0
-
-                    </h2>
-
-
-                    {{-- Statistic title --}}
-                    <h5>
-
-                        {{ __('stats.years_experience') }}
-
-                    </h5>
-
-
-                    {{-- Statistic description --}}
-                    <p>
-
-                        {{ __('stats.years_experience_desc') }}
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
+        <p class="sn-note sn-reveal">{{ __('stats-home.note') }}</p>
 
     </div>
-
 </section>

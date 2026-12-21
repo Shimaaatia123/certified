@@ -1,190 +1,69 @@
-/* ==========================================================
-   CERTIFIED — HOME
-   TRUSTED SECTION
-   ==========================================================
+/*
+ * Certified home · "Under the hood"
+ * Works with: trusted.blade.php + trusted.css
+ * 1) reveals the blocks when they scroll into view (staggered by --i in the CSS)
+ * 2) moves the soft light on a card to follow the pointer (mouse devices only)
+ * 3) pauses the technology slider while it is off screen
+ * Without JavaScript everything is simply visible.
+ */
+(function () {
+    "use strict";
 
-   File:
-   trusted.js
+    var root = document.querySelector("[data-tr]");
+    if (!root) return;
 
-   Section:
-   Home → Trusted
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-   Purpose:
-   ----------------------------------------------------------
-   Controls the interactive behavior of the Trusted Section.
+    /* ---------------------------------------------- reveal */
 
-   Responsibilities:
-   - Scroll reveal animation
-   - Mouse-follow glow
-   - Mouse-leave glow reset
+    var items = Array.prototype.slice.call(root.querySelectorAll("[data-tr-reveal]"));
 
+    if (!reduce && "IntersectionObserver" in window) {
+        root.classList.add("is-ready");
 
-   Backend Integration:
-   ----------------------------------------------------------
-   NOT REQUIRED.
-
-   This script performs frontend-only visual interactions.
-
-   No:
-   - API requests
-   - AJAX / Fetch requests
-   - Database operations
-   - Form submissions
-   - Authentication logic
-   - Server communication
-
-
-   Dependencies:
-   ----------------------------------------------------------
-   - Vanilla JavaScript
-   - DOMContentLoaded
-   - IntersectionObserver API
-
-   No external JavaScript library is required.
-
-
-   Section Scope:
-   ----------------------------------------------------------
-   All DOM queries are scoped to:
-
-       .trusted-section
-
-   This prevents the script from interfering with other
-   sections on the Home page.
-
-
-   Features:
-   ----------------------------------------------------------
-
-   01. Scroll Reveal
-       Uses IntersectionObserver to add the .show state
-       when .reveal-up elements enter the viewport.
-
-
-   02. Mouse Glow
-       Tracks the mouse position inside the Trusted Section
-       and moves the decorative .mouse-glow element.
-
-
-   03. Mouse Leave
-       Hides the glow when the pointer leaves the section.
-
-
-   Performance:
-   ----------------------------------------------------------
-   - Uses IntersectionObserver instead of scroll events
-     for reveal animations.
-   - Does not perform network requests.
-   - Does not manipulate unrelated DOM elements.
-   - Uses section-scoped selectors.
-
-
-   Error Safety:
-   ----------------------------------------------------------
-   The script checks whether the Trusted Section exists
-   before continuing.
-
-   The mouse-glow element is also checked before attaching
-   mouse interaction.
-
-
-   Maintenance Rule:
-   ----------------------------------------------------------
-   Do not add backend/API logic here unless the Trusted
-   Section requirements change in the future.
-
-   Keep this file responsible only for Trusted Section
-   frontend interactions.
-
-
-   Status:
-   ----------------------------------------------------------
-   CLOSED
-   ========================================================== */
-/* ==========================================================
-   CERTIFIED — HOME
-   TRUSTED SECTION
-   JavaScript
-   ========================================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    /* ======================================================
-       01. SECTION ELEMENTS
-       ====================================================== */
-
-    const section = document.querySelector(".trusted-section");
-
-    if (!section) {
-        return;
-    }
-
-    const glow = section.querySelector(".mouse-glow");
-
-    const revealElements = section.querySelectorAll(".reveal-up");
-
-
-    /* ======================================================
-       02. REVEAL ON SCROLL
-       Uses IntersectionObserver to reveal section content
-       when it enters the viewport.
-       ====================================================== */
-
-    const revealObserver = new IntersectionObserver(
-        (entries) => {
-
-            entries.forEach((entry) => {
-
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                }
-
+        var revealer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-in");
+                revealer.unobserve(entry.target);
             });
+        }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
 
-        },
-        {
-            threshold: 0.2,
-        }
-    );
-
-
-    revealElements.forEach((element) => {
-        revealObserver.observe(element);
-    });
-
-
-    /* ======================================================
-       03. MOUSE GLOW
-       Decorative interaction only.
-       No backend communication is required.
-       ====================================================== */
-
-    if (!glow) {
-        return;
+        items.forEach(function (el) { revealer.observe(el); });
     }
 
+    /* ---------------------------------------------- card light (mouse only) */
 
-    section.addEventListener("mousemove", (event) => {
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-        const rect = section.getBoundingClientRect();
+    if (fine && !reduce) {
+        root.querySelectorAll("[data-tr-card]").forEach(function (card) {
+            var raf = 0;
+            var x = 0;
+            var y = 0;
 
-        glow.style.left = `${event.clientX - rect.left}px`;
+            card.addEventListener("pointermove", function (e) {
+                var r = card.getBoundingClientRect();
+                x = e.clientX - r.left;
+                y = e.clientY - r.top;
+                if (!raf) {
+                    raf = window.requestAnimationFrame(function () {
+                        card.style.setProperty("--mx", x + "px");
+                        card.style.setProperty("--my", y + "px");
+                        raf = 0;
+                    });
+                }
+            });
+        });
+    }
 
-        glow.style.top = `${event.clientY - rect.top}px`;
+    /* ---------------------------------------------- slider: run only when visible */
 
-        glow.style.opacity = "1";
+    var marquee = root.querySelector("[data-tr-marquee]");
 
-    });
-
-
-    /* ======================================================
-       04. HIDE GLOW WHEN MOUSE LEAVES
-       ====================================================== */
-
-    section.addEventListener("mouseleave", () => {
-
-        glow.style.opacity = "0";
-
-    });
-
-});
+    if (marquee && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+            marquee.classList.toggle("is-paused", !entries[0].isIntersecting);
+        }, { threshold: 0 }).observe(marquee);
+    }
+})();

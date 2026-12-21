@@ -1,134 +1,98 @@
-
 /* =========================================================
-   STATS SECTION JAVASCRIPT
+   HOME / STATS  ("sn-" prefix)
    ---------------------------------------------------------
-   Purpose:
-   Controls all interactive behavior inside the Stats section.
+   1. Reveal on scroll   (adds .sn-in)
+   2. Count-up numbers   (reads data-count, runs once)
+   3. Beam switch        (adds .sn-live while visible)
+   4. Pointer light      (sets --x / --y on each row)
 
-   Responsibilities:
-   1. Animated statistics counters.
-   2. Scroll-based reveal animation.
-   3. Mouse-follow glow effect.
-
-   Isolation:
-   All elements are queried from `.stats-section` to prevent
-   this script from affecting other sections.
+   Without JavaScript the final numbers are already in the HTML
+   and nothing is hidden. Reduced motion skips all animation.
 ========================================================= */
-document.addEventListener("DOMContentLoaded", () => {
-    const section = document.querySelector(".stats-section");
-    const counters = document.querySelectorAll(".counter");
-    const revealItems = document.querySelectorAll(".reveal-up");
-    const glow = document.querySelector(".mouse-glow");
+(() => {
+    const section = document.querySelector(".sn");
+    if (!section) return;
 
-    /* ==========================================
-                Counter Animation
-    ========================================== */
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealItems = section.querySelectorAll(".sn-reveal");
+    const counters = section.querySelectorAll("[data-count]");
 
-    function animateCounter(counter) {
-        const target = Number(counter.dataset.target);
-        const suffix = counter.dataset.suffix || "";
+    const showAll = () => revealItems.forEach((el) => el.classList.add("sn-in"));
 
-        const duration = 2200; 
+    /* ---------- Count-up ---------- */
+    function countUp(el) {
+        const target = Number(el.dataset.count);
 
-        let start = null;
-
-        function step(timestamp) {
-            if (!start) {
-                start = timestamp;
-            }
-
-            const progress = Math.min((timestamp - start) / duration, 1);
-
-            const eased = 1 - Math.pow(1 - progress, 3);
-
-            const value = Math.floor(eased * target);
-
-            if (suffix === "K+") {
-                counter.textContent =
-                    (value / 1000)
-                        .toFixed(value >= 10000 ? 0 : 1)
-                        .replace(".0", "") + "K+";
-            } else {
-                counter.textContent = value + suffix;
-            }
-
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            } else {
-                if (suffix === "K+") {
-                    counter.textContent =
-                        (target / 1000)
-                            .toFixed(target >= 10000 ? 0 : 1)
-                            .replace(".0", "") + "K+";
-                } else {
-                    counter.textContent = target + suffix;
-                }
-            }
+        if (reduceMotion || !Number.isFinite(target)) {
+            el.textContent = String(target);
+            return;
         }
 
-        requestAnimationFrame(step);
+        const duration = 1200;
+        let startTime = null;
+
+        const tick = (now) => {
+            if (startTime === null) startTime = now;
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            el.textContent = String(progress < 1 ? Math.round(target * eased) : target);
+
+            if (progress < 1) requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
     }
 
-    /* ==========================================
-                Observer
-    ========================================== */
+    /* ---------- Reveal + count (one observer) ---------- */
+    if (!("IntersectionObserver" in window)) {
+        showAll(); // numbers are already final in the HTML
+    } else {
+        section.classList.add("sn-js");
 
-    const counterObserver = new IntersectionObserver(
-        (entries, observer) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
+        if (!reduceMotion) counters.forEach((el) => (el.textContent = "0"));
 
-                animateCounter(entry.target);
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
 
-                observer.unobserve(entry.target);
-            });
-        },
-        {
-            threshold: 0.35,
-        },
-    );
+                    const el = entry.target;
+                    el.classList.add("sn-in");
 
-    counters.forEach((counter) => {
-        counterObserver.observe(counter);
-    });
+                    if (el.classList.contains("sn-ledger")) counters.forEach(countUp);
 
-    /* ==========================================
-                Reveal
-    ========================================== */
+                    observer.unobserve(el);
+                });
+            },
+            { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+        );
 
-    const revealObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                }
-            });
-        },
-        {
-            threshold: 0.2,
-        },
-    );
+        revealItems.forEach((el) => observer.observe(el));
+    }
 
-    revealItems.forEach((item) => {
-        revealObserver.observe(item);
-    });
+    /* ---------- Beam only runs while the section is visible ---------- */
+    if (!reduceMotion && "IntersectionObserver" in window) {
+        new IntersectionObserver(
+            ([entry]) => section.classList.toggle("sn-live", entry.isIntersecting),
+            { threshold: 0.1 }
+        ).observe(section);
+    }
 
-    /* ==========================================
-                Mouse Glow
-    ========================================== */
-if (section && glow) {
-    section.addEventListener("mousemove", (e) => {
-        const rect = section.getBoundingClientRect();
+    /* ---------- Pointer light (mouse only) ---------- */
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-        glow.style.left = `${e.clientX - rect.left}px`;
-        glow.style.top = `${e.clientY - rect.top}px`;
-        glow.style.opacity = "1";
-    });
-
-    section.addEventListener("mouseleave", () => {
-        glow.style.opacity = "0";
-    });
-}
-
-   
-});
+    if (finePointer && !reduceMotion) {
+        section.querySelectorAll(".sn-row").forEach((row) => {
+            row.addEventListener(
+                "pointermove",
+                (e) => {
+                    const rect = row.getBoundingClientRect();
+                    row.style.setProperty("--x", `${e.clientX - rect.left}px`);
+                    row.style.setProperty("--y", `${e.clientY - rect.top}px`);
+                },
+                { passive: true }
+            );
+        });
+    }
+})();

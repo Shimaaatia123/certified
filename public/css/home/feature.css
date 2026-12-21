@@ -1,775 +1,236 @@
-/* ==========================================================
-   CERTIFIED — HOME
-   FEATURES SECTION
-   ==========================================================
-
-   File:
-   ----------------------------------------------------------
-   features.css
-
-
-   Section:
-   ----------------------------------------------------------
-   Home → Features
-
-
-   Purpose:
-   ----------------------------------------------------------
-   Provides the complete visual system for the Features
-   Section.
-
-   Includes:
-   - Section layout
-   - Features badge
-   - Header typography
-   - Feature cards
-   - Card icons
-   - Card numbers
-   - 3D hover effects
-   - Mouse-follow light
-   - Premium borders
-   - Shine effects
-   - Background glow
-   - Scroll reveal states
-   - Responsive behavior
-   - Premium divider
-
-
-   Data Source:
-   ----------------------------------------------------------
-   Static / Translation-based content.
-
-
-   Backend Integration:
-   ----------------------------------------------------------
-   NOT REQUIRED.
-
-   Feature cards represent fixed platform capabilities and
-   are not currently derived from database records.
-
-
-   JavaScript:
-   ----------------------------------------------------------
-   features.js
-
-   Handles:
-   - Scroll reveal
-   - Desktop card tilt
-   - Mouse-follow light
-
-
-   Architecture:
-   ----------------------------------------------------------
-   JavaScript controls interaction/state.
-
-   CSS controls visual presentation.
-
-
-   Selector Scope:
-   ----------------------------------------------------------
-   Feature-specific selectors should remain scoped under:
-
-       .features-section
-
-   This prevents conflicts with other Home sections.
-
-
-   Animations:
-   ----------------------------------------------------------
-   featuresBadgeShine
-   featuresFloatGlow
-   featuresFadeUp
-   featuresIconFloat
-   featuresBadgeFloatLeft
-   featuresBadgeFloatRight
-   featuresDividerShine
-
-
-   Cleanup Notes:
-   ----------------------------------------------------------
-   - Duplicate feature-card::after declarations consolidated.
-   - Duplicate feature-card:hover declarations consolidated.
-   - Generic keyframe names scoped to Features.
-   - Generic selectors reduced where safe.
-   - Existing layout values intentionally preserved.
-
-
-   Responsive:
-   ----------------------------------------------------------
-   Breakpoints:
-   - 991px
-   - 768px
-   - 576px
-
-
-   Status:
-   CLOSED
-   ========================================================== */
-
-   /* ==========================================================
-   01. SECTION ROOT
-   ========================================================== */
-
-.features-section {
-    position: relative;
-
-    overflow: hidden;
-
-    padding: 40px 0 15px;
-
-    background: linear-gradient(
-        180deg,
-        #f7f9ff 0%,
-        #ffffff 100%
-    );
-}
-
-
-/* ==========================================================
-   02. BACKGROUND PARTICLES / GLOW
-   ========================================================== */
-
-.features-particles {
-    position: absolute;
-
-    inset: 0;
-
-    overflow: hidden;
-
-    pointer-events: none;
-
-    z-index: 0;
-}
-
-.features-section::before {
-    content: "";
-
-    position: absolute;
-
-    width: 500px;
-    height: 500px;
-
-    top: -200px;
-    right: -200px;
-
-    background: radial-gradient(
-        circle,
-        rgba(79, 124, 255, 0.12),
-        transparent 60%
-    );
-
-    filter: blur(40px);
-
-    animation:
-        featuresFloatGlow 8s ease-in-out infinite alternate;
-}
-
-.features-section .container {
-    position: relative;
-
-    z-index: 2;
-}
-
-
-/* ==========================================================
-   03. SECTION HEADER
-   ========================================================== */
-
-.features-section .section-header h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
-
-    font-weight: 800;
-
-    letter-spacing: -1px;
-
-    margin-bottom: 18px;
-}
-
-.features-section .section-header p {
-    max-width: 720px;
-
-    margin: auto;
-
-    font-size: 1.05rem;
-
-    line-height: 1.9;
-}
-
-
-/* ==========================================================
-   04. FEATURES BADGE
-   ========================================================== */
-
-.features-badge {
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 10px;
-
-    padding: 12px 24px;
-
-    margin-bottom: 22px;
-
-    border-radius: 999px;
-
-    background: rgba(99, 102, 241, 0.08);
-
-    border: 1px solid rgba(99, 102, 241, 0.15);
-
-    color: #4f46e5;
-
-    font-size: 0.82rem;
-
-    font-weight: 700;
-
-    letter-spacing: 0.15em;
-
-    text-transform: uppercase;
-
-    backdrop-filter: blur(12px);
-
-    overflow: hidden;
+/* CERTIFIED HOME · FEATURES (prefix "ft-"). Continues "About": same colour at the top, no seam. */
+
+.ft {
+    --ft-text: #e8f0ff;
+    --ft-soft: #a9bbe0;
+    --ft-line: rgba(96, 165, 250, 0.2);
+    --ft-cyan: #22d3ee;
+    --ft-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
     position: relative;
-}
-
-.features-badge::after {
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
-
-    background: linear-gradient(
-        120deg,
-        transparent,
-        rgba(255, 255, 255, 0.8),
-        transparent
-    );
-
-    transform: translateX(-140%);
-
-    animation:
-        featuresBadgeShine 5s linear infinite;
-}
-
-.features-badge i {
-    font-size: 15px;
-}
-
-.features-badge .badge-icon-left {
-    animation:
-        featuresBadgeFloatLeft 3s ease-in-out infinite;
-}
-
-.features-badge .badge-icon-right {
-    animation:
-        featuresBadgeFloatRight 3s ease-in-out infinite;
-
-    animation-delay: 1.5s;
-}
-
-
-/* ==========================================================
-   05. HEADER REVEAL
-   ========================================================== */
-
-.features-section .section-title,
-.features-section .section-subtitle {
-    opacity: 0;
-
-    transform: translateY(20px);
-
-    animation:
-        featuresFadeUp 0.8s ease forwards;
-}
-
-.features-section .section-subtitle {
-    animation-delay: 0.2s;
-}
-
-
-/* ==========================================================
-   06. FEATURE CARD BASE
-   ========================================================== */
-
-.features-section .feature-card {
-    position: relative;
-
+    isolation: isolate;
     overflow: hidden;
-
-    width: 100%;
-    height: 100%;
-
-    padding: 45px 35px;
-
-    border-radius: 34px;
-
-    background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.95),
-        rgba(248, 250, 255, 0.92)
-    );
-
-    border: 1px solid rgba(255, 255, 255, 0.7);
-
-    backdrop-filter: blur(20px);
-
-    opacity: 0;
-
-    transform: translateY(40px);
-
-    transition:
-        0.45s,
-        box-shadow 0.4s,
-        transform 0.4s;
-
-    box-shadow:
-        0 15px 30px rgba(15, 23, 42, 0.05),
-        0 25px 80px rgba(99, 102, 241, 0.08),
-        inset 0 1px rgba(255, 255, 255, 0.9);
+    padding: clamp(32px, 3.2vw, 46px) 0 clamp(28px, 3vw, 40px);
+    color: var(--ft-text);
+    background: linear-gradient(180deg, #081c4d 0%, #061540 50%, #050f2e 100%);
 }
 
-.features-section .feature-card.show {
-    opacity: 1;
+.ft *, .ft *::before, .ft *::after { box-sizing: border-box; }
 
-    transform: translateY(0);
-}
-
-
-/* ==========================================================
-   07. FEATURE CARD HOVER
-   ========================================================== */
-
-.features-section .feature-card:hover {
-    transform: translateY(-15px) scale(1.03);
-
-    box-shadow:
-        0 40px 90px rgba(99, 102, 241, 0.18),
-        0 10px 40px rgba(6, 182, 212, 0.15),
-        0 0 0 1px rgba(99, 102, 241, 0.2),
-        inset 0 1px rgba(255, 255, 255, 0.4);
-}
-
-
-/* ==========================================================
-   08. PREMIUM CARD BORDER
-   ========================================================== */
-
-.features-section .feature-card::before {
+/* divider with the signature touch: a thin line and a light that slowly passes along it */
+.ft::before,
+.ft::after {
     content: "";
-
     position: absolute;
-
-    inset: 0;
-
-    border-radius: inherit;
-
-    padding: 1px;
-
-    background: linear-gradient(
-        140deg,
-        rgba(99, 102, 241, 0.55),
-        transparent 45%,
-        rgba(6, 182, 212, 0.45)
-    );
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    -webkit-mask-composite: xor;
-
-    mask-composite: exclude;
-
-    opacity: 0;
-
-    transition: 0.45s;
-}
-
-.features-section .feature-card:hover::before {
-    opacity: 1;
-}
-
-
-/* ==========================================================
-   09. CARD SHINE
-   ========================================================== */
-
-.features-section .feature-card::after {
-    content: "";
-
-    position: absolute;
-
-    top: -40%;
-
-    left: -120%;
-
-    width: 70px;
-
-    height: 180%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.8),
-        transparent
-    );
-
-    transform: rotate(25deg);
-
-    transition: left 0.8s;
-
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 1;
+    width: min(1240px, calc(100% - 32px));
+    height: 1px;
+    margin-inline: auto;
     pointer-events: none;
 }
 
-.features-section .feature-card:hover::after {
-    left: 140%;
+.ft::before {
+    background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.45) 20%, rgba(34, 211, 238, 0.6) 50%, rgba(96, 165, 250, 0.45) 80%, transparent);
 }
 
-
-/* ==========================================================
-   10. CARD LIGHT
-   ========================================================== */
-
-.features-section .card-light {
-    position: absolute;
-
-    width: 250px;
-    height: 250px;
-
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        rgba(255, 255, 255, 0.35),
-        transparent 70%
-    );
-
-    pointer-events: none;
-
-    left: 0;
-    top: 0;
-
-    transform: translate(-50%, -50%);
-
-    opacity: 0;
-
-    transition: 0.25s;
-
-    mix-blend-mode: screen;
-
-    filter: blur(8px);
-}
-
-
-/* ==========================================================
-   11. CARD NUMBER
-   ========================================================== */
-
-.features-section .card-number {
-    position: absolute;
-
-    top: 18px;
-
-    right: 25px;
-
-    font-size: 4rem;
-
-    font-weight: 900;
-
-    color: rgba(99, 102, 241, 0.05);
-
-    user-select: none;
-}
-
-
-/* ==========================================================
-   12. CARD ICON
-   ========================================================== */
-
-.features-section .feature-card .icon {
-    width: 90px;
-    height: 90px;
-
-    margin: auto;
-    margin-bottom: 28px;
-
-    border-radius: 24px;
-
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-
-    background: linear-gradient(
-        135deg,
-        #6366f1,
-        #06b6d4
-    );
-
-    color: #fff;
-
-    font-size: 38px;
-
-    box-shadow:
-        0 18px 45px rgba(99, 102, 241, 0.35);
-
-    transition: 0.45s;
-
-    animation:
-        featuresIconFloat 4s ease-in-out infinite;
-}
-
-.features-section .feature-card:hover .icon {
-    transform:
-        translateY(-8px)
-        rotate(-8deg)
-        scale(1.08);
-}
-
-
-/* ==========================================================
-   13. CARD TEXT
-   ========================================================== */
-
-.features-section .feature-card h5 {
-    font-size: 24px;
-
-    font-weight: 800;
-
-    color: #0f172a;
-
-    margin-bottom: 15px;
-}
-
-.features-section .feature-card p {
-    color: #64748b;
-
-    line-height: 1.8;
-
-    font-size: 15px;
-}
-
-
-/* ==========================================================
-   14. GRID ALIGNMENT
-   ========================================================== */
-
-.features-section .row > .col-lg-4 {
-    display: flex;
-}
-
-
-/* ==========================================================
-   15. KEYFRAMES
-   ========================================================== */
-
-@keyframes featuresFloatGlow {
-
-    from {
-        transform:
-            translateY(0)
-            scale(1);
-    }
-
-    to {
-        transform:
-            translateY(40px)
-            scale(1.1);
-    }
-}
-
-@keyframes featuresFadeUp {
-
-    to {
-        opacity: 1;
-
-        transform: translateY(0);
-    }
-}
-
-@keyframes featuresBadgeShine {
-
-    from {
-        transform: translateX(-140%);
-    }
-
-    to {
-        transform: translateX(140%);
-    }
-}
-
-@keyframes featuresIconFloat {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-6px);
-    }
-}
-
-@keyframes featuresBadgeFloatLeft {
-
-    0%,
-    100% {
-        transform:
-            translateY(0)
-            rotate(0deg);
-    }
-
-    50% {
-        transform:
-            translateY(-3px)
-            rotate(-8deg);
-    }
-}
-
-@keyframes featuresBadgeFloatRight {
-
-    0%,
-    100% {
-        transform:
-            translateY(0)
-            rotate(0deg);
-    }
-
-    50% {
-        transform:
-            translateY(-3px)
-            rotate(8deg);
-    }
-}
-
-@keyframes featuresDividerShine {
-
-    from {
-        transform: translateX(-100%);
-    }
-
-    to {
-        transform: translateX(100%);
-    }
-}
-
-
-/* ==========================================================
-   16. RESPONSIVE — TABLET
-   ========================================================== */
-
-@media (max-width: 991px) {
-
-    .features-section .feature-card {
-        padding: 36px 28px;
-    }
-}
-
-
-/* ==========================================================
-   17. RESPONSIVE — MOBILE
-   ========================================================== */
-
-@media (max-width: 768px) {
-
-    .features-section {
-        padding: 70px 0;
-    }
-
-    .features-section .feature-card {
-        border-radius: 28px;
-    }
-
-    .features-section .feature-card .icon {
-        width: 75px;
-        height: 75px;
-
-        font-size: 30px;
-    }
-
-    .features-section .feature-card h5 {
-        font-size: 21px;
-    }
-}
-
-
-/* ==========================================================
-   18. RESPONSIVE — SMALL MOBILE
-   ========================================================== */
-
-@media (max-width: 576px) {
-
-    .features-section .feature-card {
-        padding: 30px 22px;
-    }
-
-    .features-section .card-number {
-        font-size: 3rem;
-    }
-}
-
-
-/* ==========================================================
-   19. PREMIUM DIVIDER
-   ========================================================== */
-
-.features-section .features-divider {
-    width: 220px;
-
+.ft::after {
     height: 2px;
-
-    margin: 80px auto 0;
-
-    position: relative;
-
-    overflow: hidden;
-
-    border-radius: 50px;
-
-    background: rgba(96, 165, 250, 0.18);
+    margin-block-start: -0.5px;
+    background: linear-gradient(90deg, transparent 0, transparent 42%, #7dd3fc 50%, transparent 58%, transparent 100%) 100% 0 / 250% 100% no-repeat;
+    filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.9));
+    animation: ft-sweep 7s ease-in-out infinite;
 }
 
-.features-section .features-divider::before {
-    content: "";
+@keyframes ft-sweep {
+    from { background-position: 100% 0; }
+    to { background-position: 0% 0; }
+}
 
+/* ---------- background */
+.ft-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.ft-orb { position: absolute; border-radius: 50%; }
+.ft-orb--a {
+    width: min(600px, 90vw); aspect-ratio: 1;
+    inset-block-start: -6%; inset-inline-start: -14%;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.16), transparent 68%);
+}
+.ft-orb--b {
+    width: min(560px, 85vw); aspect-ratio: 1;
+    inset-block-end: -12%; inset-inline-end: -12%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.22), transparent 68%);
+}
+.ft-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+        linear-gradient(rgba(148, 197, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 197, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 25%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 25%, transparent 75%);
+}
+
+/* ---------- side tiles (decoration only) */
+.ft-tile {
+    --s: 44px;
+    --x: 0px;
+    --off: calc((368px + min(620px, 50vw - 16px)) / 2);
     position: absolute;
+    inset-block-start: var(--y);
+    display: none;
+    place-items: center;
+    width: var(--s);
+    height: var(--s);
+    border: 1px solid var(--ft-line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--c, #7dd3fc);
+    font-size: 1.1rem;
+    box-shadow: 0 12px 30px rgba(2, 8, 30, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: ft-bob 7s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+}
+.ft-tile--s { inset-inline-start: calc(50% - var(--off) - var(--s) / 2 - var(--x)); }
+.ft-tile--e { inset-inline-end: calc(50% - var(--off) - var(--s) / 2 - var(--x)); }
 
-    inset: 0;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #60a5fa,
-        #fff,
-        #60a5fa,
-        transparent
-    );
-
-    animation:
-        featuresDividerShine 3s linear infinite;
-
-    box-shadow:
-        0 0 18px #60a5fa,
-        0 0 45px #60a5fa,
-        0 0 80px #60a5fa;
+@keyframes ft-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
 }
 
-/* ==========================================================
-        FEATURES — CARD NUMBER VISIBILITY FIX
-        Scoped Override — Safe & Isolated
-========================================================== */
+@media (min-width: 1100px) { .ft-tile { display: grid; } }
+@media (min-width: 1700px) { .ft-tile { --s: 56px; border-radius: 16px; font-size: 1.35rem; } }
 
-.features-section .feature-card .card-number {
-    color: rgba(79, 70, 229, 0.40);
+/* ---------- head */
+.ft-container { width: min(1240px, calc(100% - 32px)); margin-inline: auto; }
+.ft-head { max-width: 46rem; margin: 0 auto clamp(22px, 3vw, 32px); text-align: center; }
 
-    opacity: 1;
+.ft-eyebrow {
+    display: inline-flex; align-items: center; gap: 11px;
+    margin: 0 0 20px; padding: 10px 22px;
+    border: 1px solid var(--ft-line); border-radius: 999px;
+    background: rgba(59, 130, 246, 0.1); color: #cfe0ff;
+    font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem); font-weight: 700;
+}
+.ft-eyebrow i { color: var(--ft-cyan); font-size: 1.15em; }
 
-    z-index: 5;
+.ft-title {
+    margin: 0 0 16px; color: #fff;
+    font-size: clamp(1.75rem, 1.05rem + 2.6vw, 3rem);
+    font-weight: 800; line-height: 1.18; letter-spacing: -0.015em; text-wrap: balance;
+}
+[dir="rtl"] .ft-title { line-height: 1.5; letter-spacing: 0; }
+.ft-t1 { display: block; }
+.ft-grad {
+    display: block; width: fit-content; margin-inline: auto; padding-block: 0.1em;
+    background: linear-gradient(90deg, #60a5fa, #22d3ee 55%, #a5b4fc);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+}
+.ft-sub { margin: 0; color: var(--ft-soft); font-size: clamp(0.98rem, 0.92rem + 0.3vw, 1.12rem); line-height: 1.85; }
 
-    pointer-events: none;
+/* ---------- cards */
+.ft-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 
-    user-select: none;
+.ft-card {
+    --mx: 50%;
+    --my: 0%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px 24px;
+    overflow: hidden;
+    border: 1px solid var(--ft-line);
+    border-radius: 22px;
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015) 55%), rgba(8, 20, 56, 0.6);
+    box-shadow: 0 20px 50px rgba(2, 8, 30, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transition: transform 0.4s var(--ft-ease), border-color 0.3s, box-shadow 0.4s;
+}
+
+/* light that follows the pointer (set by features.js) */
+.ft-card::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(320px circle at var(--mx) var(--my), color-mix(in srgb, var(--a) 26%, transparent), transparent 65%);
+    opacity: 0; transition: opacity 0.35s; pointer-events: none;
+}
+
+.ft-card:hover, .ft-card:focus-within {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--a) 55%, transparent);
+    box-shadow: 0 28px 60px rgba(2, 8, 30, 0.5), 0 0 0 1px color-mix(in srgb, var(--a) 22%, transparent);
+}
+.ft-card:hover::before, .ft-card:focus-within::before { opacity: 1; }
+.ft-card:has(.ft-card__link:focus-visible) { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+
+.ft-card__num {
+    position: absolute;
+    inset-block-start: 14px; inset-inline-end: 22px;
+    font-size: 4rem; font-weight: 900; line-height: 1;
+    color: color-mix(in srgb, var(--a) 32%, transparent);
+    -webkit-text-stroke: 1.5px rgba(191, 228, 255, 0.6);
+    transition: color 0.3s;
+    user-select: none; pointer-events: none;
+}
+
+.ft-card:hover .ft-card__num { color: color-mix(in srgb, var(--a) 55%, transparent); }
+
+.ft-card__icon {
+    position: relative;
+    display: grid; place-items: center;
+    width: 52px; height: 52px; margin-bottom: 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--a), var(--b));
+    color: #fff; font-size: 1.3rem;
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--a) 40%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.ft-card__title { position: relative; margin: 0 0 10px; color: #fff; font-size: 1.2rem; font-weight: 800; line-height: 1.35; }
+.ft-card__text { position: relative; margin: 0 0 18px; color: var(--ft-soft); font-size: 0.95rem; line-height: 1.75; }
+
+.ft-card__points { position: relative; display: grid; gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; }
+.ft-card__points li { display: flex; align-items: flex-start; gap: 10px; color: var(--ft-text); font-size: 0.9rem; line-height: 1.6; }
+.ft-card__points li i {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 22px; height: 22px; margin-top: 1px;
+    border-radius: 50%; background: color-mix(in srgb, var(--a) 22%, transparent);
+    color: #bfe4ff; font-size: 0.65rem;
+}
+
+/* the whole card is the click target: the link's ::after covers the card */
+.ft-card__link {
+    display: inline-flex; align-items: center; gap: 9px;
+    margin-top: auto;
+    color: #7dd3fc; font-size: 0.95rem; font-weight: 700; text-decoration: none;
+}
+.ft-card__link::after { content: ""; position: absolute; inset: 0; }
+.ft-card__link i { font-size: 0.8rem; transition: transform 0.3s var(--ft-ease); }
+.ft-card:hover .ft-card__link i { transform: translateX(4px); }
+[dir="rtl"] .ft-flip { transform: scaleX(-1); }
+[dir="rtl"] .ft-card:hover .ft-card__link i { transform: scaleX(-1) translateX(4px); }
+
+/* ---------- reveal on scroll (only when JS runs) */
+.ft.is-ready [data-ft-reveal] { opacity: 0; transform: translateY(24px); }
+.ft.is-ready [data-ft-reveal].is-in {
+    opacity: 1; transform: none;
+    transition: opacity 0.7s var(--ft-ease), transform 0.7s var(--ft-ease), border-color 0.3s, box-shadow 0.4s;
+    transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s;
+}
+.ft.is-ready .ft-card.is-in:hover, .ft.is-ready .ft-card.is-in:focus-within { transform: translateY(-6px); transition-delay: 0s; }
+
+/* ---------- responsive: 3 columns from 992px, one column below (no lone card) */
+@media (max-width: 991.98px) {
+    .ft-grid { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin-inline: auto; }
+}
+@media (max-width: 575.98px) {
+    .ft-container { width: calc(100% - 24px); }
+    .ft-card { padding: 22px 18px 20px; }
+    .ft-card__num { font-size: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ft *, .ft *::before, .ft *::after { animation: none !important; transition: none !important; }
+    .ft::after { opacity: 0; }
+    .ft.is-ready [data-ft-reveal] { opacity: 1; transform: none; }
 }

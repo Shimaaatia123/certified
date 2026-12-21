@@ -1,228 +1,42 @@
-<section class="faq-section" id="faq">
-
-    {{-- ================= Background ================= --}}
-    <div class="faq-noise" aria-hidden="true"></div>
-
-    <div class="container">
-
-        {{-- ================= Section Header ================= --}}
-        <div class="faq-heading faq-reveal">
-
-            <span class="faq-badge">
-                <i class="bi bi-patch-question-fill" aria-hidden="true"></i>
-
-                <span>
-                    {{ __('home_faq.badge') }}
-                </span>
-            </span>
-
-            <h2 class="faq-title">
-                {{ __('home_faq.title') }}
-            </h2>
-
-            <p class="faq-text">
-                {{ __('home_faq.description') }}
-            </p>
-
-        </div>
-
-
-        {{-- ================= FAQ List ================= --}}
-        <div class="faq-list">
-
-            {{-- ==================================================
-                 Item 1
-            ================================================== --}}
-            <div class="faq-item faq-reveal">
-
-                <div class="active-bar" aria-hidden="true"></div>
-
-                <button
-                    class="faq-question"
-                    type="button"
-                    aria-expanded="true"
-                    aria-controls="faq-answer-about"
-                >
-
-                    <div class="faq-question-left">
-
-                        <div
-                            class="faq-question-icon"
-                            aria-hidden="true"
-                        >
-                            <i class="bi bi-patch-check-fill"></i>
-                        </div>
-
-                        <span>
-                            {{ __('home_faq.items.about.question') }}
-                        </span>
-
-                    </div>
-
-                    <div class="faq-icon" aria-hidden="true">
-                        <i class="bi bi-chevron-down"></i>
-                    </div>
-
-                </button>
-
-
-                <div
-                    class="faq-answer"
-                    id="faq-answer-about"
-                >
-                    <div class="faq-answer-content">
-                        {{ __('home_faq.items.about.answer') }}
-                    </div>
-                </div>
-
-            </div>
-
-
-            {{-- ==================================================
-                 Item 2
-            ================================================== --}}
-            <div class="faq-item faq-reveal">
-
-                <div class="active-bar" aria-hidden="true"></div>
-
-                <button
-                    class="faq-question"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="faq-answer-security"
-                >
-
-                    <div class="faq-question-left">
-
-                        <div
-                            class="faq-question-icon"
-                            aria-hidden="true"
-                        >
-                            <i class="bi bi-shield-lock-fill"></i>
-                        </div>
-
-                        <span>
-                            {{ __('home_faq.items.security.question') }}
-                        </span>
-
-                    </div>
-
-                    <div class="faq-icon" aria-hidden="true">
-                        <i class="bi bi-chevron-down"></i>
-                    </div>
-
-                </button>
-
-
-                <div
-                    class="faq-answer"
-                    id="faq-answer-security"
-                >
-                    <div class="faq-answer-content">
-                        {{ __('home_faq.items.security.answer') }}
-                    </div>
-                </div>
-
-            </div>
-
-
-            {{-- ==================================================
-                 Item 3
-            ================================================== --}}
-            <div class="faq-item faq-reveal">
-
-                <div class="active-bar" aria-hidden="true"></div>
-
-                <button
-                    class="faq-question"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="faq-answer-verification"
-                >
-
-                    <div class="faq-question-left">
-
-                        <div
-                            class="faq-question-icon"
-                            aria-hidden="true"
-                        >
-                            <i class="bi bi-award-fill"></i>
-                        </div>
-
-                        <span>
-                            {{ __('home_faq.items.verification.question') }}
-                        </span>
-
-                    </div>
-
-                    <div class="faq-icon" aria-hidden="true">
-                        <i class="bi bi-chevron-down"></i>
-                    </div>
-
-                </button>
-
-
-                <div
-                    class="faq-answer"
-                    id="faq-answer-verification"
-                >
-                    <div class="faq-answer-content">
-                        {{ __('home_faq.items.verification.answer') }}
-                    </div>
-                </div>
-
-            </div>
-
-
-            {{-- ==================================================
-                 Item 4
-            ================================================== --}}
-            <div class="faq-item faq-reveal">
-
-                <div class="active-bar" aria-hidden="true"></div>
-
-                <button
-                    class="faq-question"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="faq-answer-mobile"
-                >
-
-                    <div class="faq-question-left">
-
-                        <div
-                            class="faq-question-icon"
-                            aria-hidden="true"
-                        >
-                            <i class="bi bi-phone-fill"></i>
-                        </div>
-
-                        <span>
-                            {{ __('home_faq.items.mobile.question') }}
-                        </span>
-
-                    </div>
-
-                    <div class="faq-icon" aria-hidden="true">
-                        <i class="bi bi-chevron-down"></i>
-                    </div>
-
-                </button>
-
-
-                <div
-                    class="faq-answer"
-                    id="faq-answer-mobile"
-                >
-                    <div class="faq-answer-content">
-                        {{ __('home_faq.items.mobile.answer') }}
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
+<section class="hq sec-line" id="faq">
+<div class="container">
+<header class="hq-head"><h2>{{ __('closing-home.faq.title') }}</h2><p>{{ __('closing-home.faq.lead') }}</p></header>
+<div class="hq-board">
+<input type="radio" name="hq" id="hq-real" class="hq-r" checked>
+<label for="hq-real" class="hq-q c1">{{ __('closing-home.faq.real.q') }}</label>
+<div class="hq-a c1">
+    <p>{{ __('closing-home.faq.real.a') }}</p>
+    <figure dir="ltr"><figcaption>README / routes</figcaption><code>Laravel · Blade · MySQL<br>EN + AR (RTL)</code></figure>
+    <a href="https://github.com/Shimaaatia123/certified" target="_blank" rel="noopener">{{ __('closing-home.faq.real.proof') }}</a>
+</div>
+<input type="radio" name="hq" id="hq-how" class="hq-r">
+<label for="hq-how" class="hq-q c2">{{ __('closing-home.faq.how.q') }}</label>
+<div class="hq-a c2">
+    <p>{{ __('closing-home.faq.how.a') }}</p>
+    <figure dir="ltr"><figcaption>GET /api/certificates/verify</figcaption><code>200  valid | revoked<br>400  missing certificate_id<br>404  not found</code></figure>
+    <a href="{{ route('certificates') }}#verification-demo">{{ __('closing-home.faq.how.proof') }}</a>
+</div>
+<input type="radio" name="hq" id="hq-hash" class="hq-r">
+<label for="hq-hash" class="hq-q c3">{{ __('closing-home.faq.hash.q') }}</label>
+<div class="hq-a c3">
+    <p>{{ __('closing-home.faq.hash.a') }}</p>
+    <figure dir="ltr"><figcaption>CertificateController.php</figcaption><code>hash('sha256',<br>&nbsp;&nbsp;$certificate-&gt;certificate_code<br>&nbsp;&nbsp;. '|' . $certificate-&gt;user_id<br>&nbsp;&nbsp;. '|' . $certificate-&gt;course_id<br>&nbsp;&nbsp;. '|' . $certificate-&gt;issue_date);</code></figure>
+    <a href="https://github.com/Shimaaatia123/certified/blob/master/app/Http/Controllers/API/CertificateController.php" target="_blank" rel="noopener">{{ __('closing-home.faq.hash.proof') }}</a>
+</div>
+<input type="radio" name="hq" id="hq-api" class="hq-r">
+<label for="hq-api" class="hq-q c4">{{ __('closing-home.faq.api.q') }}</label>
+<div class="hq-a c4">
+    <p>{{ __('closing-home.faq.api.a') }}</p>
+    <figure dir="ltr"><figcaption>routes/api.php</figcaption><code>Route::get('/categories/all')<br>Route::get('/courses/all')<br>Route::get('/certificates/verify')</code></figure>
+    <a href="https://github.com/Shimaaatia123/certified/blob/master/routes/api.php" target="_blank" rel="noopener">{{ __('closing-home.faq.api.proof') }}</a>
+</div>
+<input type="radio" name="hq" id="hq-tests" class="hq-r">
+<label for="hq-tests" class="hq-q c5">{{ __('closing-home.faq.tests.q') }}</label>
+<div class="hq-a c5">
+    <p>{{ __('closing-home.faq.tests.a') }}</p>
+    <figure dir="ltr"><figcaption>CertificateVerificationTest.php</figcaption><code>requires_a_certificate_id<br>returns_404_for_unknown<br>details_for_a_valid<br>reports_a_revoked</code></figure>
+    <a href="https://github.com/Shimaaatia123/certified/blob/master/tests/Feature/CertificateVerificationTest.php" target="_blank" rel="noopener">{{ __('closing-home.faq.tests.proof') }}</a>
+</div>
+</div>
+</div>
 </section>

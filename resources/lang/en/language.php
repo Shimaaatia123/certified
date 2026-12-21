@@ -414,4 +414,5 @@ return [
     */
 
     "welcome" => "Welcome",
+    'back_to_top' => 'Back to top',
 ];

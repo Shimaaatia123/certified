@@ -26,9 +26,7 @@
     <script src="{{ asset('js/home/stats.js') }}"></script>
     <script src="{{ asset('js/home/about.js') }}"></script>
     <script src="{{ asset('js/home/services.js') }}"></script>
-    <script src="{{ asset('js/home/how-it-works.js') }}"></script>
-    <script src="{{ asset('js/home/call-to-action.js') }}"></script>
-    <script src="{{ asset('js/home/faq.js') }}"></script>
+    <script src="{{ asset('js/home/how-it-works.js') }}"></script>    
 @endpush
 
 @section('content')
@@ -40,8 +38,8 @@
     <x-ui.home.stats />
     <x-ui.home.services />
     <x-ui.home.how-it-works />
-    <x-ui.home.call-to-action />
     <x-ui.home.faq />
+    <x-ui.home.call-to-action />
     <x-ui.footer />
     <x-ui.back-to-top />
 @endsection

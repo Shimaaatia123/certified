@@ -9,8 +9,7 @@
     isolation: isolate;
     overflow: hidden;
     padding-block: 48px 24px;
-    background: linear-gradient(160deg, #0b1226 0%, #14203f 50%, #1e3a8a 100%);
-    color: #cbd5e1;
+    background: linear-gradient(160deg, #050f2e 0%, #081c4d 55%, #1e3a8a 100%);    color: #cbd5e1;
     overflow-wrap: anywhere;
 }
 
@@ -134,6 +133,7 @@
 
 .footer-nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .footer-nav a {
+    flex: 1 1 96px; justify-content: center; white-space: nowrap;
     display: inline-flex; align-items: center; min-height: 44px; padding-inline: 16px;
     border: 1px solid rgba(148, 197, 253, .22); border-radius: 999px;
     color: #e2e8f0; text-decoration: none; background: rgba(255, 255, 255, .04);
@@ -141,8 +141,21 @@
 }
 .footer-nav a:hover { color: #fff; border-color: #7dd3fc; background: rgba(56, 189, 248, .16); }
 
-.footer-place { display: flex; align-items: center; gap: 10px; }
-.footer-place i { color: #7dd3fc; }
+.footer-place {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 12px 18px; border: 1px solid rgba(125, 211, 252, .35); border-radius: 16px;
+    background: linear-gradient(90deg, rgba(37, 99, 235, .28), rgba(139, 92, 246, .28));
+    color: #fff; font-size: 1.15rem; font-weight: 800;
+}
+.footer-place i {
+    display: grid; place-items: center; flex: none; width: 40px; height: 40px;
+    border-radius: 50%; color: #fff; background: linear-gradient(135deg, #2563eb, #8b5cf6);
+    animation: footerPin 2s ease-out infinite;
+}
+@keyframes footerPin {
+    from { box-shadow: 0 0 0 0 rgba(56, 189, 248, .6); }
+    to   { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0); }
+}
 
 /* ---------- Developer card ---------- */
 .footer-dev { position: relative; padding: 2px; border-radius: 22px; overflow: hidden; isolation: isolate; }
@@ -156,7 +169,7 @@
 .footer-dev__inner {
     display: grid; gap: 16px; padding: 24px;
     border-radius: 20px;
-    background: linear-gradient(160deg, #101b38, #0c1530);
+    background: linear-gradient(160deg, #0e2260, #08173f);
 }
 
 .footer-dev__head { display: flex; align-items: center; gap: 16px; }

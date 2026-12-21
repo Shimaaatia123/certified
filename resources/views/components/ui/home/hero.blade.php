@@ -1,215 +1,114 @@
- {{-- ==========================================================
-     CERTIFIED — HOME HERO SECTION
-     ==========================================================
+{{--
+    Certified home hero
+    Files: this blade · public/css/home-hero.css · public/js/home-hero.js
+           resources/lang/en|ar/home-hero.php
+    Every class starts with "hh-" so nothing else on the page is affected.
+    The card on the right is an illustration with sample data (it says so on screen).
+--}}
+<section class="hh" id="home-hero" aria-labelledby="hh-title" data-hh>
+
+    <div class="hh-bg" aria-hidden="true">
+        <span class="hh-orb hh-orb--a"></span>
+        <span class="hh-orb hh-orb--b"></span>
+        <span class="hh-grid"></span>
+    </div>
+
+    <div class="hh-container">
+
+        {{-- Copy --}}
+        <div class="hh-copy">
+
+            <p class="hh-eyebrow hh-rise" style="--d: 0ms;">
+                <span class="hh-eyebrow__dot" aria-hidden="true"></span>
+                {{ __('home-hero.eyebrow') }}
+            </p>
+
+            <h1 class="hh-title hh-rise" id="hh-title" style="--d: 80ms;">
+                {{ __('home-hero.title_1') }}
+                <span class="hh-grad">{{ __('home-hero.title_2') }}</span>
+            </h1>
+
+            <p class="hh-lead hh-rise" style="--d: 160ms;">{{ __('home-hero.lead') }}</p>
+
+            <div class="hh-cta hh-rise" style="--d: 240ms;">
+                <a href="{{ route('courses.route') }}" class="hh-btn hh-btn--primary">
+                    <span>{{ __('home-hero.cta_courses') }}</span>
+                    <i class="fa-solid fa-arrow-right hh-flip" aria-hidden="true"></i>
+                </a>
+                <a href="{{ route('certificates') }}#verification-demo" class="hh-btn hh-btn--ghost">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span>{{ __('home-hero.cta_verify') }}</span>
+                </a>
+            </div>
+
+            <ul class="hh-proof hh-rise" style="--d: 320ms;">
+                <li><i class="fa-solid fa-fingerprint" aria-hidden="true"></i>{{ __('home-hero.proof_id') }}</li>
+                <li><i class="fa-solid fa-lock" aria-hidden="true"></i>{{ __('home-hero.proof_fingerprint') }}</li>
+                <li><i class="fa-solid fa-language" aria-hidden="true"></i>{{ __('home-hero.proof_bilingual') }}</li>
+            </ul>
+
+        </div>
+
+        {{-- Visual: the verification feature, drawn in HTML/CSS (no image to download) --}}
+        <div class="hh-visual hh-rise" style="--d: 200ms;" data-hh-visual>
+            <div class="hh-stage">
+
+                <span class="hh-chip hh-chip--a" aria-hidden="true">
+                    <i class="fa-solid fa-globe"></i>{{ __('home-hero.chip_public') }}
+                </span>
+
+                <figure class="hh-card" data-hh-card role="img" aria-label="{{ __('home-hero.card_aria') }}">
+                    <div class="hh-demo" data-hh-demo aria-hidden="true">
+
+                        <div class="hh-card__bar">
+                            <span class="hh-card__dots"><i></i><i></i><i></i></span>
+                            <span class="hh-card__title">{{ __('home-hero.card_title') }}</span>
+                            <span class="hh-card__badge">{{ __('home-hero.card_badge') }}</span>
+                        </div>
+
+                        <div class="hh-card__body">
+                            <span class="hh-label">{{ __('home-hero.card_id_label') }}</span>
+
+                            <div class="hh-field">
+                                <span class="hh-field__text" dir="ltr">
+                                    <span data-hh-type data-text="CERT-2026-AX91">CERT-2026-AX91</span><span class="hh-caret"></span>
+                                </span>
+                                <span class="hh-field__btn">{{ __('home-hero.card_verify_btn') }}</span>
+                            </div>
+
+                            <div class="hh-result">
+                                <div class="hh-status">
+                                    <span class="hh-status__icon"><i class="fa-solid fa-check"></i></span>
+                                    <strong>{{ __('home-hero.card_status') }}</strong>
+                                </div>
+
+                                <dl class="hh-rows">
+                                    <div>
+                                        <dt>{{ __('home-hero.card_student') }}</dt>
+                                        <dd>{{ __('home-hero.card_student_value') }}</dd>
+                                    </div>
+                                    <div>
+                                        <dt>{{ __('home-hero.card_course') }}</dt>
+                                        <dd>{{ __('home-hero.card_course_value') }}</dd>
+                                    </div>
+                                    <div>
+                                        <dt>{{ __('home-hero.card_fingerprint') }}</dt>
+                                        <dd>{{ __('home-hero.card_fingerprint_value') }}</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </div>
+
+                        <p class="hh-card__note">{{ __('home-hero.card_note') }}</p>
+                    </div>
+                </figure>
 
-     PURPOSE
-     -------
-     Main landing section of the Certified platform.
-     Introduces the platform, communicates its core value
-     proposition, highlights key marketing statistics, and
-     provides primary navigation toward the Courses page.
+                <span class="hh-chip hh-chip--b" aria-hidden="true">
+                    <i class="fa-solid fa-language"></i>{{ __('home-hero.chip_lang') }}
+                </span>
 
+            </div>
+        </div>
 
-     FRONTEND RESPONSIBILITIES
-     --------------------------
-     - Blade markup / component structure
-     - Laravel localization
-     - Hero image asset
-     - Animated marketing statistics
-     - Mouse-based parallax interaction
-     - Floating informational cards
-     - Responsive layout
-     - Visual animations and hover effects
-
-
-     BACKEND INTEGRATION
-     -------------------
-     Status: NOT REQUIRED
-
-     Reason:
-     Hero statistics are currently marketing values and are
-     intentionally not derived from transactional database
-     records.
-
-     Current values:
-     - 5,000+ Students
-     - 120+ Courses
-     - 98% Success Rate
-
-     These values are presentation content, not live metrics.
-
-
-     DATABASE
-     --------
-     No database query is required for this section.
-
-
-     ROUTING
-     -------
-     Get Started     → courses.route
-     Explore Courses → courses.route
-
-     Both actions currently lead to the Courses page because
-     no separate onboarding flow is implemented.
-
-
-     JAVASCRIPT
-     ----------
-     - IntersectionObserver
-     - Counter animation
-     - Mouse-based parallax
-     - Floating card interaction
-
-
-     LOCALIZATION
-     ------------
-     Supported languages:
-     - Arabic
-     - English
-
-     Text content is loaded through Laravel translation files.
-
-
-     ASSETS
-     ------
-     Hero image:
-     public/images/hero/hero-banner.webp
-
-
-     RESPONSIVE BEHAVIOR
-     -------------------
-     - Desktop two-column layout
-     - Tablet stacked layout
-     - Mobile single-column layout
-     - Floating cards hidden on small phones
-
-
-     ISOLATION
-     ---------
-     Hero styles must remain scoped to .hero-section to prevent
-     CSS leakage into other Home sections.
-
-     Generic utility names should be avoided where possible.
-
-
-     FINAL STATUS
-     ------------
-     Frontend: COMPLETE
-     Routing: COMPLETE
-     Backend Integration: NOT REQUIRED
-     Localization: COMPLETE
-     Responsive Design: COMPLETE
-     Documentation: COMPLETE
-
-     ========================================================== --}}
- <section class="hero-section">
-
-     <div class="container mt-3 pt-2">
-
-         <div class="hero-content">
-             <div class="hero-badge">
-
-                 <div class="hero-badge-icon">
-                     <i class="bi bi-stars"></i>
-                 </div>
-
-                 <div class="hero-badge-text">
-                     {{ __('home-hero.badge') }}
-                     <strong>5,000+</strong>
-                     {{ __('home-hero.students_worldwide') }}
-                 </div>
-
-             </div>
-             <h1 class="hero-title">
-                 <i class="fa-solid fa-shield-halved"></i>
-                 {{ __('home-hero.title') }}
-                 <span>Certified</span>
-             </h1>
-
-             <p class="hero-subtitle">
-                 {{ __('home-hero.subtitle_line_1') }}
-
-                 <br>
-
-                 {{ __('home-hero.subtitle_line_2') }}
-             </p>
-
-             <div class="hero-buttons">
-
-                 <a href="{{ route('courses.route') }}" class="btn-primary-custom">
-                     {{ __('home-hero.get_started') }}
-                 </a>
-
-                 <a href="{{ route('courses.route') }}" class="btn-secondary-custom">
-                     {{ __('home-hero.explore_courses') }}
-                 </a>
-
-             </div>
-
-             <div class="hero-stats">
-
-                 <div class="stat-box">
-
-                     <h3 class="hero-counter" data-target="5000" data-suffix="+">
-
-                         0
-
-                     </h3>
-
-                     <p>{{ __('home-hero.students') }}</p>
-
-                 </div>
-
-                 <div class="stat-box">
-
-                     <h3 class="hero-counter" data-target="120" data-suffix="+">
-
-                         0
-
-                     </h3>
-
-                     <p>{{ __('home-hero.courses') }}</p>
-
-                 </div>
-
-                 <div class="stat-box">
-
-                     <h3 class="hero-counter" data-target="98" data-suffix="%">
-
-                         0
-
-                     </h3>
-
-                     <p>{{ __('home-hero.success_rate') }}</p>
-
-                 </div>
-
-             </div>
-
-         </div>
-
-         <div class="hero-image-wrapper">
-
-        <img src="{{ asset('images/hero/hero-banner.webp') }}" class="hero-image" alt="Hero" width="800" height="533" fetchpriority="high" decoding="async">
-            <div class="floating-card hero-card-one">
-
-                 <i class="fa-solid fa-certificate"></i>
-
-                 <span>{{ __('home-hero.certified_courses') }}</span>
-
-             </div>
-
-             <div class="floating-card hero-card-two">
-
-                 <i class="fa-solid fa-user-graduate"></i>
-
-                 <span>{{ __('home-hero.expert_mentors') }}</span>
-
-             </div>
-
-         </div>
-
-     </div>
-
- </section>
- <!-- End of HERO Section -->
+    </div>
+</section>

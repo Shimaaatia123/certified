@@ -1,164 +1,128 @@
-/* ==========================================================
-   CERTIFIED — HOME HERO JAVASCRIPT
-   ==========================================================
+/*
+ * Certified home hero behaviour
+ * Works with: home-hero.blade.php + home-hero.css
+ * 1) the verification card types a sample ID, "presses" Verify and shows the result, in a loop
+ * 2) a light 3D tilt on mouse devices
+ * Without JavaScript (or with reduced motion) the card simply shows the finished result.
+ */
+(function () {
+    "use strict";
 
-   RESPONSIBILITY
-   --------------
-   Handles interactive behavior and animations for the Home
-   Hero section.
+    var root = document.querySelector("[data-hh]");
+    if (!root) return;
 
-   FEATURES
-   --------
-   1. Mouse-based parallax
-   2. Floating card movement
-   3. Animated statistics counters
-   4. IntersectionObserver-based counter activation
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var demo = root.querySelector("[data-hh-demo]");
+    var typeEl = root.querySelector("[data-hh-type]");
+    var card = root.querySelector("[data-hh-card]");
+    var visual = root.querySelector("[data-hh-visual]");
 
-   BACKEND
-   -------
-   No API request.
-   No database query.
-   No server-side dependency.
+    /* ---------------------------------------------- typing loop */
 
-   DATA SOURCE
-   -----------
-   Counter values are defined directly in the Blade markup
-   using data attributes:
+    if (demo && typeEl && !reduce) {
+        var text = typeEl.getAttribute("data-text") || typeEl.textContent;
+        var timers = [];
+        var running = false;
+        var inView = false;
 
-   data-target
-   data-suffix
+        var later = function (fn, ms) { timers.push(window.setTimeout(fn, ms)); };
 
-   SCOPE
-   -----
-   JavaScript targets only:
+        var clearAll = function () {
+            timers.forEach(window.clearTimeout);
+            timers = [];
+        };
 
-   .hero-image-wrapper
-   .hero-image
-   .floating-card
-   .hero-section .hero-counter
+        var showFinal = function () {
+            clearAll();
+            running = false;
+            typeEl.textContent = text;
+            demo.classList.remove("is-pressing");
+            demo.classList.add("is-live", "is-done");
+        };
 
-   PERFORMANCE
-   -----------
-   Counter animation uses requestAnimationFrame.
-   IntersectionObserver prevents unnecessary counter
-   execution before the section becomes visible.
+        var cycle = function () {
+            if (!running) return;
 
-   ========================================================== */
+            var i = 0;
+            typeEl.textContent = "";
+            demo.classList.add("is-live");
+            demo.classList.remove("is-done", "is-pressing");
 
-document.addEventListener("DOMContentLoaded", () => {
+            var step = function () {
+                if (!running) return;
+                if (i <= text.length) {
+                    typeEl.textContent = text.slice(0, i);
+                    i += 1;
+                    later(step, 70);
+                    return;
+                }
+                later(function () {
+                    demo.classList.add("is-pressing");
+                    later(function () {
+                        demo.classList.remove("is-pressing");
+                        demo.classList.add("is-done");
+                        later(cycle, 5200);
+                    }, 380);
+                }, 350);
+            };
 
-    /* ==========================================================
-       HERO PARALLAX
-       ========================================================== */
+            later(step, 500);
+        };
 
-    const wrapper = document.querySelector(".hero-image-wrapper");
+        var sync = function () {
+            var shouldRun = inView && !document.hidden;
+            if (shouldRun && !running) {
+                running = true;
+                cycle();
+            } else if (!shouldRun && running) {
+                showFinal();
+            }
+        };
 
-    if (wrapper) {
-
-        const image = wrapper.querySelector(".hero-image");
-        const cards = wrapper.querySelectorAll(".floating-card");
-
-        wrapper.addEventListener("mousemove", (e) => {
-
-            const rect = wrapper.getBoundingClientRect();
-
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            const rotateX = (y / rect.height - 0.5) * -8;
-            const rotateY = (x / rect.width - 0.5) * 8;
-
-            image.style.transform = `
-                rotateX(${rotateX}deg)
-                rotateY(${rotateY}deg)
-                translateZ(20px)
-            `;
-
-            cards.forEach((card, index) => {
-
-                const depth = (index + 1) * 12;
-
-                card.style.transform = `
-                    translateX(${(rotateY * depth) / 8}px)
-                    translateY(${(rotateX * depth) / 8}px)
-                `;
-            });
-        });
-
-        wrapper.addEventListener("mouseleave", () => {
-
-            image.style.transform = "";
-
-            cards.forEach((card) => {
-                card.style.transform = "";
-            });
-        });
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+                inView = entries[0].isIntersecting;
+                sync();
+            }, { threshold: 0.25 }).observe(demo);
+        } else {
+            inView = true;
+            sync();
+        }
+        document.addEventListener("visibilitychange", sync);
     }
 
+    /* ---------------------------------------------- tilt (mouse only) */
 
-    /* ==========================================================
-       HERO COUNTERS
-       ========================================================== */
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    const counters = document.querySelectorAll(
-        ".hero-section .hero-counter"
-    );
+    if (card && visual && fine && !reduce) {
+        var raf = 0;
+        var rx = 0;
+        var ry = 0;
 
-    if (!counters.length) return;
+        var paint = function () {
+            card.style.setProperty("--rx", rx.toFixed(2) + "deg");
+            card.style.setProperty("--ry", ry.toFixed(2) + "deg");
+            raf = 0;
+        };
 
-    const observer = new IntersectionObserver(
-        (entries) => {
+        var queue = function () {
+            if (!raf) raf = window.requestAnimationFrame(paint);
+        };
 
-            entries.forEach((entry) => {
+        visual.addEventListener("pointermove", function (e) {
+            var r = visual.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width - 0.5;
+            var y = (e.clientY - r.top) / r.height - 0.5;
+            ry = x * 8;
+            rx = y * -8;
+            queue();
+        });
 
-                if (!entry.isIntersecting) return;
-
-                const counter = entry.target;
-
-                const target = Number(
-                    counter.dataset.target
-                );
-
-                const suffix =
-                    counter.dataset.suffix || "";
-
-                let current = 0;
-
-                const duration = 1800;
-
-                const increment =
-                    target / (duration / 16);
-
-                const update = () => {
-
-                    current += increment;
-
-                    if (current < target) {
-
-                        counter.textContent =
-                            Math.floor(current) + suffix;
-
-                        requestAnimationFrame(update);
-
-                    } else {
-
-                        counter.textContent =
-                            target + suffix;
-                    }
-                };
-
-                update();
-
-                observer.unobserve(counter);
-            });
-        },
-        {
-            threshold: 0.55,
-        }
-    );
-
-    counters.forEach((counter) => {
-        observer.observe(counter);
-    });
-
-});
+        visual.addEventListener("pointerleave", function () {
+            rx = 0;
+            ry = 0;
+            queue();
+        });
+    }
+})();

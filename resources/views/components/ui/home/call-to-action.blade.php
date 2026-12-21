@@ -1,91 +1,35 @@
-<section class="cta-section">
-
-    {{-- ================= Background Effects ================= --}}
-    <div class="cta-aurora" aria-hidden="true"></div>
-    <div class="cta-grid" aria-hidden="true"></div>
-    <div class="cta-particles" aria-hidden="true"></div>
-
-    {{-- Continuous Moving Light --}}
-    <div class="cta-light-sweep" aria-hidden="true"></div>
-
-    <div class="container">
-
-        <div class="cta-content reveal-cta">
-
-            {{-- 3D / Mouse Glow Layers --}}
-            <div class="cta-3d-layer" aria-hidden="true"></div>
-            <div class="cta-glow" aria-hidden="true"></div>
-
-            {{-- ================= Badge ================= --}}
-            <span class="cta-badge">
-
-                <span class="cta-badge-icon" aria-hidden="true">
-                    ✦
-                </span>
-
-                <span>
-                    {{ __('home_cta.badge') }}
-                </span>
-
-            </span>
-
-            {{-- ================= Title ================= --}}
-            <h2 class="cta-title">
-                {{ __('home_cta.title') }}
-            </h2>
-
-            {{-- ================= Description ================= --}}
-            <p class="cta-description">
-                {{ __('home_cta.description') }}
-            </p>
-
-            {{-- ================= Buttons ================= --}}
-            <div class="cta-buttons">
-
-                <a href="{{ route('register') }}" class="btn-cta-primary">
-                    <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
-                    <span>
-                        {{ __('home_cta.buttons.get_started') }}
-                    </span>
-                </a>
-
-                <a href="{{ route('contact') }}" class="btn-cta-secondary">
-                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-                    <span>
-                        {{ __('home_cta.buttons.contact_us') }}
-                    </span>
-                </a>
-
-            </div>
-
-            {{-- ================= Features ================= --}}
-            <div class="cta-features">
-
-                <div class="cta-feature">
-                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                    <span>
-                        {{ __('home_cta.features.secure_platform') }}
-                    </span>
-                </div>
-
-                <div class="cta-feature">
-                    <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-                    <span>
-                        {{ __('home_cta.features.fast_processing') }}
-                    </span>
-                </div>
-
-                <div class="cta-feature">
-                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                    <span>
-                        {{ __('home_cta.features.trusted_worldwide') }}
-                    </span>
-                </div>
-
-            </div>
-
-        </div>
-
+@php
+$cards = [
+    'verify' => ['icon' => 'bi-patch-check-fill', 'url' => route('certificates').'#verification-demo', 'external' => false],
+    'code'   => ['icon' => 'bi-code-slash', 'url' => 'https://github.com/Shimaaatia123/certified', 'external' => true],
+    'talk'   => ['icon' => 'bi-send-fill', 'url' => route('contact').'#contact-panel', 'external' => false],
+];
+@endphp
+<section class="hc sec-line" aria-labelledby="hc-title">
+    <div class="hc-tiles" aria-hidden="true">
+        <i class="bi bi-award-fill"></i><i class="bi bi-shield-check"></i><i class="bi bi-github"></i>
+        <i class="bi bi-envelope-fill"></i><i class="bi bi-terminal-fill"></i><i class="bi bi-stars"></i>
     </div>
-
+    <div class="container">
+        <header class="hc-head">
+            <span class="hc-badge"><i class="bi bi-cursor-fill" aria-hidden="true"></i> {{ __('cta-home.badge') }}</span>
+            <h2 id="hc-title">{{ __('cta-home.title') }} <span>{{ __('cta-home.highlight') }}</span></h2>
+            <p>{{ __('cta-home.lead') }}</p>
+        </header>
+        <div class="hc-grid">
+            @foreach ($cards as $key => $card)
+                <article class="hc-card hc-{{ $key }}">
+                    <i class="bi {{ $card['icon'] }} hc-ghost" aria-hidden="true"></i>
+                    <i class="bi {{ $card['icon'] }} hc-icon" aria-hidden="true"></i>
+                    <h3>{{ __("cta-home.$key.title") }}</h3>
+                    <ul>
+                        @foreach (__("cta-home.$key.points") as $point)
+                            <li>{{ $point }}</li>
+                        @endforeach
+                    </ul>
+                    <a href="{{ $card['url'] }}" @if($card['external']) target="_blank" rel="noopener" @endif>{{ __("cta-home.$key.action") }}</a>
+                </article>
+            @endforeach
+        </div>
+    </div>
 </section>
