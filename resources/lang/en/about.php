@@ -18,27 +18,27 @@ return [
 
         'title_highlight' => 'Verification',
 
-        'description'     =>
-        'We are building a secure, transparent, and reliable ecosystem for digital certificates and professional verification.',
+                'description'     =>
+        'A demo platform for issuing certificates and checking them by their certificate ID.',
 
         'stats'           => [
 
             'secure'  => [
-                'value'       => '100%',
-                'title'       => 'Secure',
-                'description' => 'End-to-end encryption',
+                'value'       => 'SHA-256',
+                'title'       => 'Fingerprint',
+                'description' => 'Generated on each lookup',
             ],
 
             'trusted' => [
-                'value'       => 'Global',
-                'title'       => 'Trusted',
-                'description' => 'Built for professional trust',
+                'value'       => 'Open',
+                'title'       => 'Source',
+                'description' => 'Code available on GitHub',
             ],
 
             'instant' => [
-                'value'       => 'Instant',
-                'title'       => 'Verify',
-                'description' => 'Real-time validation',
+                'value'       => 'Live',
+                'title'       => 'Lookup',
+                'description' => 'Read from the database',
             ],
 
         ],
