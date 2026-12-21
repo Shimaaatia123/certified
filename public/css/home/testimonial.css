@@ -253,23 +253,6 @@
     .ff-progress, .ff-play { display: none; }
 }
 
-/* ---------------------------------------------------------- TEMPORARY: used by the Stats section (stats.blade.php).
-   These rules used to live in the old testimonials CSS. Move them to stats.css, then delete this block. */
-
-.reveal-up {
-    opacity: 0;
-    transform: translateY(60px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal-up.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.delay-1 { transition-delay: 0.15s; }
-.delay-2 { transition-delay: 0.3s; }
-.delay-3 { transition-delay: 0.45s; }
 
 /* ---------- featured card: a light that travels around the edge + a spot glow */
 @property --ff-angle {
