@@ -95,10 +95,10 @@
             @yield('content')
         </main>
 
-                <div role="note" class="demo-note">
-            {{ app()->getLocale() === 'ar'
-                ? 'مشروع تجريبي: الأرقام والآراء والشركات للعرض فقط'
-                : 'Demo project: stats, reviews and companies are sample data' }}
+        <div role="note" class="demo-note">
+             {{ app()->getLocale() === 'ar'
+             ? 'مشروع تجريبي: الكورسات والشهادات بيانات للعرض فقط'
+             : 'Demo project: courses and certificates are sample data' }}
         </div>
 
         <style>
