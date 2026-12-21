@@ -347,8 +347,3 @@
 </section>
 
 
-@once
-    @push('scripts')
-        <script src="{{ asset('assets/js/contact/communication-flow.js') }}"></script>
-    @endpush
-@endonce

@@ -89,7 +89,7 @@
                  LEFT — FORM
                  ============================================= --}}
 
-            <div class="conversation-terminal__form-panel">
+            <div class="conversation-terminal__form-panel" id="contact-panel">
 
                 <div class="conversation-terminal__panel-heading">
 

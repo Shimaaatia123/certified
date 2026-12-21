@@ -1705,3 +1705,6 @@
     }
 
 }
+
+#conversation-terminal { scroll-margin-top: 80px; }
+#contact-panel { scroll-margin-top: 90px; }
