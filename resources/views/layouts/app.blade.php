@@ -95,31 +95,35 @@
             @yield('content')
         </main>
 
+               {{-- Demo notice: tells visitors which data is sample data --}}
+        
+        {{-- Demo notice: tells visitors which data is sample data --}}
         <div role="note" class="demo-note">
-             {{ app()->getLocale() === 'ar'
-             ? 'مشروع تجريبي: الكورسات والشهادات بيانات للعرض فقط'
-             : 'Demo project: courses and certificates are sample data' }}
+            <i class="bi bi-info-circle-fill demo-note__icon" aria-hidden="true"></i>
+            <p class="demo-note__text">
+                <strong>{{ app()->getLocale() === 'ar' ? 'مشروع تجريبي' : 'Demo project' }}</strong>
+                <span>{{ app()->getLocale() === 'ar' ? 'الكورسات والشهادات بيانات للعرض فقط' : 'Courses and certificates are sample data' }}</span>
+            </p>
         </div>
 
         <style>
+            /* A normal strip at the end of the page on every screen, so it never covers content */
             .demo-note {
-                padding: 10px 16px;
-                background: #111827;
-                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                padding: 12px 16px;
+                background: #0b1430;
+                border-top: 1px solid rgba(148, 163, 184, .22);
+                color: #cbd5e1;
                 font-size: 12px;
-                text-align: center;
+                line-height: 1.5;
             }
 
-            @media (min-width: 992px) {
-                .demo-note {
-                    position: fixed;
-                    bottom: 12px;
-                    inset-inline-start: 12px;
-                    z-index: 1050;
-                    max-width: 260px;
-                    border-radius: 8px;
-                }
-            }
+            .demo-note__icon { color: #fbbf24; font-size: 18px; }
+            .demo-note__text { margin: 0; }
+            .demo-note__text strong { display: block; color: #fff; }
         </style>
 
     </div>
