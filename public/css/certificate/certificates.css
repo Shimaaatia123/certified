@@ -252,9 +252,3 @@ html { background-color: var(--cert-bg-3); }
     .cert-hero .cert-hero__floats { display: flex; order: 0; }
 }
 
-/* Journey content shows immediately, without the fade-in */
-.cert-journey .cert-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-}

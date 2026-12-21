@@ -508,3 +508,10 @@
 .cert-journey {
     padding-bottom: 32px;
 }
+
+/* Journey content shows immediately, without the fade-in */
+.cert-journey .cert-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}

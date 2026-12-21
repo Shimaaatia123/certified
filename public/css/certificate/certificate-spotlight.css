@@ -3166,163 +3166,146 @@
 }
 
 /* ==========================================================
-   CERTIFICATE SPOTLIGHT
-   RTL TRUST INDICATORS FIX
+   SPOTLIGHT: BOTTOM LAYOUT (buttons, trust box, floating cards)
    ========================================================== */
 
-.cert-spotlight__trust {
+/* 1) Section height and spacing */
+.cert-spotlight { min-height: 0; padding-bottom: 30px; }
+.cert-spotlight__footer-line { margin-top: 14px; }
+
+/* 2) Buttons: two equal columns, one column on phones */
+.cert-spotlight__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
     width: 100%;
-    max-width: 100%;
+    max-width: 560px;
+}
+.cert-spotlight__actions .cert-spotlight__button {
+    width: 100%;
+    min-width: 0;
+    min-height: 58px;
+    padding: 8px 14px;
+    gap: 10px;
+    justify-content: flex-start;
+}
+.cert-spotlight__actions .cert-spotlight__button-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+}
+.cert-spotlight__actions .cert-spotlight__button-text {
+    white-space: normal;
+    line-height: 1.25;
+    text-align: start;
+}
+@media (min-width: 992px) and (max-width: 1399px) {
+    .cert-spotlight__button-arrow { display: none; }
+}
+@media (max-width: 575px) {
+    .cert-spotlight__actions { grid-template-columns: 1fr; }
+}
 
-    display: flex;
-    align-items: stretch;
-
-    direction: rtl;
-
+/* 3) Trust box: 3 equal columns, follows the page direction */
+.cert-spotlight__trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    direction: inherit;
     gap: 0;
-    overflow: hidden;
-
-    box-sizing: border-box;
+    width: 100%;
+    max-width: 560px;
+    padding: 14px 6px;
+    overflow: visible;
 }
-
-
-/* ----------------------------------------------------------
-   Trust Item
-   ---------------------------------------------------------- */
-
+.cert-spotlight__trust-separator { display: none; }
 .cert-spotlight__trust-item {
-    flex: 1 1 0;
-    min-width: 0;
-    width: auto;
-
-    display: flex;
-    align-items: center;
-
-    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-inline: 8px;
+    text-align: center;
+    direction: inherit;
 }
-
-
-/* ----------------------------------------------------------
-   Trust Content
-   ---------------------------------------------------------- */
-
-.cert-spotlight__trust-content {
-    min-width: 0;
-    flex: 1 1 auto;
-
-    overflow: hidden;
-    box-sizing: border-box;
+.cert-spotlight__trust-separator + .cert-spotlight__trust-item {
+    border-inline-start: 1px solid rgba(78, 130, 209, 0.35);
 }
-
-
+.cert-spotlight__trust-content { align-items: center; overflow: visible; }
 .cert-spotlight__trust-content strong,
 .cert-spotlight__trust-content span {
-    display: block;
-
-    max-width: 100%;
-
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-
-    box-sizing: border-box;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+}
+@media (max-width: 479px) {
+    .cert-spotlight__trust { grid-template-columns: 1fr; gap: 12px; padding: 14px; }
+    .cert-spotlight__trust-item { flex-direction: row; gap: 10px; padding-inline: 0; text-align: start; }
+    .cert-spotlight__trust-separator + .cert-spotlight__trust-item { border-inline-start: 0; }
+    .cert-spotlight__trust-content { align-items: flex-start; }
 }
 
-
-/* ----------------------------------------------------------
-   Trust Icon
-   ---------------------------------------------------------- */
-
-.cert-spotlight__trust-icon {
-    flex: 0 0 auto;
+/* 4) Stage: certificate + cards centred vertically inside the visual */
+.cert-spotlight__visual {
+    --cs-cert-w: 325px;
+    --cs-cert-h: 410px;
+    --cs-gap: 42px;
+    --cs-card-h: 66px;
+    --cs-top: max(24px, calc((100% - var(--cs-cert-h) - var(--cs-gap) - var(--cs-card-h)) / 2));
+    min-height: calc(var(--cs-cert-h) + var(--cs-gap) + var(--cs-card-h) + 64px);
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+    .cert-spotlight__visual { --cs-cert-w: 285px; --cs-cert-h: 365px; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+    .cert-spotlight__visual { --cs-cert-w: 300px; --cs-cert-h: 380px; }
+}
+@media (min-width: 576px) and (max-width: 767px) {
+    .cert-spotlight__visual { --cs-cert-w: 270px; --cs-cert-h: 345px; }
+}
+@media (max-width: 575px) {
+    .cert-spotlight__visual { --cs-cert-w: 235px; --cs-cert-h: 305px; --cs-gap: 28px; --cs-card-h: 56px; }
+}
+@media (max-width: 400px) {
+    .cert-spotlight__visual { --cs-cert-w: 210px; --cs-cert-h: 278px; }
+}
+.cert-spotlight__certificate {
+    top: calc(var(--cs-top) + var(--cs-cert-h) / 2);
+    left: 50%;
+    width: var(--cs-cert-w);
+    height: var(--cs-cert-h);
 }
 
-
-/* ----------------------------------------------------------
-   Separator
-   ---------------------------------------------------------- */
-
-.cert-spotlight__trust-separator {
-    flex: 0 0 1px;
-    width: 1px;
-    min-width: 1px;
+/* 5) Rings and floor glow sit under the certificate */
+.cert-spotlight__visual-ring {
+    left: 50%;
+    top: calc(var(--cs-top) + var(--cs-cert-h) + var(--cs-gap) - 6px);
+}
+.cert-spotlight__visual::after {
+    left: 50%;
+    top: calc(var(--cs-top) + var(--cs-cert-h) + var(--cs-gap) - 2px);
 }
 
-
-/* ==========================================================
-   RTL CONTENT
-   ========================================================== */
-
-[dir="rtl"] .cert-spotlight__trust {
-    direction: rtl;
+/* 6) Floating cards: same line, same size, centred under the certificate */
+.cert-spotlight__visual .cert-spotlight__floating {
+    top: calc(var(--cs-top) + var(--cs-cert-h) + var(--cs-gap));
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: min(204px, calc(50% - 14px));
+    min-width: 0;
+    min-height: var(--cs-card-h);
+    transform: none;
+    rotate: none;
+    animation-name: certSpotlightBadgeBob;
+    animation-delay: 0s;
 }
-
-[dir="rtl"] .cert-spotlight__trust-item {
-    direction: rtl;
-    text-align: right;
+.cert-spotlight__visual .cert-spotlight__floating--top {
+    inset-inline-end: calc(50% + 7px);
 }
-
-[dir="rtl"] .cert-spotlight__trust-content {
-    text-align: right;
+.cert-spotlight__visual .cert-spotlight__floating--bottom {
+    inset-inline-start: calc(50% + 7px);
 }
-
-
-/* ==========================================================
-   DESKTOP WIDTH PROTECTION
-   ========================================================== */
-
-@media (min-width: 992px) {
-
-    .cert-spotlight__trust {
-        width: 100%;
-    }
-
-    .cert-spotlight__trust-item {
-        flex: 1 1 33.333%;
-    }
-
-}
-
-
-/* ==========================================================
-   TABLET
-   ========================================================== */
-
-@media (max-width: 991px) {
-
-    .cert-spotlight__trust {
-        flex-wrap: wrap;
-        row-gap: 12px;
-    }
-
-    .cert-spotlight__trust-item {
-        flex: 1 1 calc(33.333% - 1px);
-    }
-
-}
-
-
-/* ==========================================================
-   MOBILE
-   ========================================================== */
-
-@media (max-width: 600px) {
-
-    .cert-spotlight__trust {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .cert-spotlight__trust-item {
-        width: 100%;
-        flex: 1 1 100%;
-    }
-
-    .cert-spotlight__trust-separator {
-        width: 100%;
-        height: 1px;
-        min-width: 100%;
-        min-height: 1px;
-    }
-
+.cert-spotlight__floating-content small { white-space: normal; }
+@keyframes certSpotlightBadgeBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
 }

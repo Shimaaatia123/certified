@@ -189,8 +189,7 @@ return [
         'badge' => 'Your Achievement, Our Certification.',
 
         'title_1' => 'Get Your Certificate.',
-        'title_2' => 'Prove Your Excellence.',
-
+        'title_2' => 'Prove Your Excellence',
         'description' =>
             'Complete industry-aligned courses, pass assessments, and receive a verified certificate that showcases your skills and helps you stand out in your career.',
 
