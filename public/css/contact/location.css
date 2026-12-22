@@ -1,0 +1,14 @@
+.cl { display: grid; gap: 32px; padding: clamp(40px, 5vw, 72px) max(16px, (100% - 1140px) / 2); background: #050f2e; color: #c3d3ee; scroll-margin-top: 90px; }
+.cl h2 { color: #fff; font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.5; }
+.cl ul { display: grid; gap: 10px; padding: 0; list-style: none; }
+.cl li { padding: 12px 16px; border-inline-start: 4px solid #22d3ee; border-radius: 14px; background: rgba(255,255,255,.06); }
+.cl li strong { display: block; color: #fff; }
+.cl b { color: #67e8f9; }
+.cl a { display: inline-block; padding: 12px 24px; border-radius: 14px; background: linear-gradient(120deg, #2563eb, #7c3aed, #db2777); color: #fff; font-weight: 800; text-decoration: none; }
+.cl__map { min-height: 320px; overflow: hidden; border: 1px solid rgba(125,211,252,.35); border-radius: 24px; background: radial-gradient(rgba(125,211,252,.18) 1px, transparent 1px) 0 0 / 22px 22px, #0a1540; }
+.cl__map button, .cl__map iframe { width: 100%; height: 100%; min-height: 320px; border: 0; }
+.cl__map button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: none; color: #fff; font-weight: 800; cursor: pointer; }
+.cl__map i { width: 16px; height: 16px; border-radius: 50%; background: #22d3ee; animation: cl-ping 2s infinite; }
+@keyframes cl-ping { from { box-shadow: 0 0 0 0 rgba(34,211,238,.7); } to { box-shadow: 0 0 0 42px rgba(34,211,238,0); } }
+@media (min-width: 900px) { .cl { grid-template-columns: 1fr 1fr; align-items: stretch; } }
+@media (prefers-reduced-motion: reduce) { .cl__map i { animation: none; } }
