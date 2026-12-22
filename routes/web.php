@@ -38,8 +38,8 @@ Route::group(
 
         Route::view('/contact', 'pages.contact')->name('contact');
 
-        Route::post('/contact/send', [ContactMessageController::class, 'send'])->name('contact.send');
-
+        Route::post('/contact/send', [ContactMessageController::class, 'send'])->middleware('throttle:3,1')->name('contact.send');
+        
         Route::middleware('auth')->group(function () {
             Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
             Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

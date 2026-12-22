@@ -1,125 +1,101 @@
-/* =========================================================
-   CERTIFIED — SECURE CONVERSATION TERMINAL
-   Section 03
-   ========================================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
-    const terminal = document.querySelector("[data-conversation-terminal]");
+    const form = document.querySelector("[data-conversation-form]");
+    if (!form) return;
 
-    if (!terminal) {
-        return;
-    }
+    const T = document.documentElement.lang.startsWith("ar")
+        ? { topics: ["فرصة عمل", "سؤال عن المشروع", "ملاحظة"], bad: "راجع البيانات دي", limit: "محاولات كتير، استنى دقيقة.", fail: "الرسالة ما اتبعتتش، حاول تاني.", done: "رسالتك وصلت!", ref: "رقم المتابعة", again: "ابعت رسالة تانية" }
+        : { topics: ["Job opportunity", "Project question", "Feedback"], bad: "Please check this field", limit: "Too many attempts, wait a minute.", fail: "Message not sent, please try again.", done: "Message received!", ref: "Reference", again: "Send another message" };
 
-    const form = terminal.querySelector("[data-conversation-form]");
+    const fields = ["name", "email", "subject", "message"].map((n) => form.elements.namedItem(n));
+    const [name, email, subject, message] = fields;
+    const button = form.querySelector("[data-submit-button]");
+    const label = form.querySelector("[data-submit-text]");
+    const status = form.querySelector("[data-form-status]");
+    const original = label.textContent;
+    const add = (tag, className, text = "") => Object.assign(document.createElement(tag), { className, textContent: text });
+    const bar = add("div", "ct-progress");
+    const chips = add("div", "ct-chips");
+    const counter = add("span", "ct-counter");
+    form.prepend(bar);
+    subject.parentElement.before(chips);
+    message.parentElement.append(counter);
+    message.maxLength = 5000;
 
-    const submitButton = terminal.querySelector("[data-submit-button]");
+    const isValid = (f) => f === email ? f.value !== "" && f.validity.valid
+        : f.value.trim().length >= (f === name ? 3 : f === message ? 10 : 1);
+    const showError = (f, text) => {
+        f.setAttribute("aria-invalid", String(Boolean(text)));
+        document.getElementById(`conversation-${f.name}-error`).textContent = text;
+    };
+    const refresh = () => {
+        bar.style.setProperty("--done", fields.filter(isValid).length / fields.length);
+        counter.textContent = `${message.value.length} / 5000`;
+        fields.forEach((f) => f.parentElement.classList.toggle("is-valid", isValid(f)));
+    };
 
-    const submitText = terminal.querySelector("[data-submit-text]");
-
-    const formStatus = terminal.querySelector("[data-form-status]");
-
-    /* =====================================================
-       MOUSE LIGHT
-       ===================================================== */
-
-    const supportsPointer = window.matchMedia("(pointer: fine)").matches;
-
-    if (supportsPointer) {
-        terminal.addEventListener("pointermove", (event) => {
-            const rect = terminal.getBoundingClientRect();
-
-            const x = event.clientX - rect.left;
-            const y = event.clientY - rect.top;
-
-            terminal.style.setProperty("--terminal-mouse-x", `${x}px`);
-
-            terminal.style.setProperty("--terminal-mouse-y", `${y}px`);
-
-            terminal.classList.add("is-pointer-active");
-        });
-
-        terminal.addEventListener("pointerleave", () => {
-            terminal.classList.remove("is-pointer-active");
-        });
-    }
-
-    /* =====================================================
-       FIELD STATE
-       ===================================================== */
-
-    const fields = terminal.querySelectorAll(".conversation-terminal__field");
-
-    fields.forEach((field) => {
-        const input = field.querySelector("input, textarea");
-
-        if (!input) {
-            return;
-        }
-
-        input.addEventListener("input", () => {
-            updateTerminalState();
-        });
+    T.topics.forEach((topic) => {
+        const chip = add("button", "", topic);
+        chip.type = "button";
+        chip.onclick = () => { subject.value = topic; showError(subject, ""); refresh(); };
+        chips.append(chip);
     });
 
-    function updateTerminalState() {
-        const name = form.querySelector('[name="name"]');
+    form.addEventListener("input", (e) => {
+        if (fields.includes(e.target)) showError(e.target, "");
+        refresh();
+    });
 
-        const email = form.querySelector('[name="email"]');
+    const success = (reference) => {
+        const card = add("div", "ct-success");
+        card.setAttribute("role", "status");
+        const again = add("button", "", T.again);
+        again.type = "button";
+        again.onclick = () => { card.remove(); form.hidden = false; name.focus(); };
+        card.append(add("span", "ct-success__icon", "✓"), add("h4", "", T.done), add("p", "", `${T.ref}: ${reference}`), again);
+        form.hidden = true;
+        form.after(card);
+        again.focus();
+    };
 
-        const message = form.querySelector('[name="message"]');
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        status.textContent = "";
+        const bad = fields.filter((f) => !isValid(f));
+        bad.forEach((f) => showError(f, T.bad));
+        if (bad.length) return bad[0].focus();
 
-        /* Identity */
-
-        const identityCard = terminal.querySelector('[data-status="identity"]');
-
-        if (
-            name &&
-            name.value.trim().length >= 2 &&
-            email &&
-            email.validity.valid
-        ) {
-            identityCard.classList.add("is-ready");
-        } else {
-            identityCard.classList.remove("is-ready");
+        button.disabled = true;
+        label.textContent = label.dataset.sending;
+        try {
+            const res = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+            const data = await res.json().catch(() => ({}));
+            if (res.status === 422) {
+                fields.forEach((f) => showError(f, data.errors?.[f.name]?.[0] ?? ""));
+            } else if (res.ok && data.reference) {
+                form.reset();
+                fields.forEach((f) => { f.value = ""; });
+                refresh();
+                success(data.reference);
+            } else {
+                status.textContent = res.status === 429 ? T.limit : T.fail;
+            }
+        } catch {
+            status.textContent = T.fail;
+        } finally {
+            button.disabled = false;
+            label.textContent = original;
         }
+    });
 
-        /* Delivery */
-
-        const deliveryCard = terminal.querySelector('[data-status="delivery"]');
-
-        if (message && message.value.trim().length >= 10) {
-            deliveryCard.classList.add("is-ready");
-        } else {
-            deliveryCard.classList.remove("is-ready");
-        }
-    }
-
-    /* =====================================================
-       FORM SUBMIT STATE
-       ===================================================== */
-
-    if (form) {
-        form.addEventListener("submit", () => {
-            if (!form.checkValidity()) {
-                return;
-            }
-
-            if (submitButton) {
-                submitButton.disabled = true;
-
-                submitButton.style.pointerEvents = "none";
-            }
-
-            if (submitText) {
-                submitText.textContent =
-                    submitText.dataset.sending || "TRANSMITTING...";
-            }
-
-            if (formStatus) {
-                formStatus.textContent =
-                    formStatus.dataset.transmitting ||
-                    "Preparing secure transmission...";
-            }
-        });
+    refresh();
+});
+document.querySelector("[data-copy]")?.addEventListener("click", async ({ currentTarget: button }) => {
+    const original = button.textContent;
+    try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = button.dataset.done;
+        setTimeout(() => { button.textContent = original; }, 2000);
+    } catch {
+        button.textContent = button.dataset.copy;
     }
 });
