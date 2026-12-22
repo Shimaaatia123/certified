@@ -7,7 +7,7 @@
             <a class="ch__btn" href="#contact-panel">{{ __('contact-hero.write') }} <i class="fa-solid fa-paper-plane"></i></a>
             <a class="ch__btn ch__btn--ghost" href="https://github.com/Shimaaatia123" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> {{ __('contact-hero.code') }}</a>
         </div>
-    </div>
+        <div class="ch__want"><strong>{{ __('contact-hero.want') }}</strong><span dir="ltr">Junior Laravel Developer</span><span dir="ltr">React Developer</span><span dir="ltr">Full Stack</span><span dir="ltr">PHP Backend</span></div>    </div>
     <article class="ch__card">
         <header>
         <img src="{{ asset('images/shaimaa.webp') }}" alt="Shaimaa Attia" width="400" height="400">

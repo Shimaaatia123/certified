@@ -4,7 +4,7 @@
     if (!clock || !button) return;
 
     const tick = () => clock.textContent = new Date().toLocaleTimeString('en-US', {
-        timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit'
+        timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', timeZoneName: 'short'
     });
     tick();
     setInterval(tick, 30000);

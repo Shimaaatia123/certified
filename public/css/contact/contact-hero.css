@@ -80,3 +80,13 @@
   .ch__stack { margin: 10px 0; }
   .ch__work { padding-block: 5px; }
 }
+
+.ch__intro { container-type: inline-size; }
+.ch__want { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+.ch__want strong { grid-column: 1 / -1; }
+.ch__want span { display: grid; place-items: center; min-height: 42px; padding: 6px 10px; border: 1px solid rgba(167,139,250,.5); border-radius: 16px; background: rgba(139,92,246,.16); font-size: .82rem; font-weight: 700; text-align: center; }
+@container (min-width: 560px) { .ch__want { grid-template-columns: repeat(4, auto); } }
+
+.cl__map iframe { filter: invert(92%) hue-rotate(180deg) brightness(1.05) contrast(.95) saturate(1.6); }
+.cl__map:has(iframe)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #0b2260; mix-blend-mode: screen; opacity: .8; pointer-events: none; }
+.cl__map:has(iframe)::after { z-index: 2; }

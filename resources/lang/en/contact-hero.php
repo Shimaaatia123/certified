@@ -9,4 +9,5 @@ return [
     'wip' => 'In progress', 'view' => 'Code',
     'wake' => 'Free hosting: may take a moment to wake',
     'name' => 'Shaimaa Attia',
+    'want' => 'Looking for:',
 ];

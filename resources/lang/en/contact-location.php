@@ -12,4 +12,5 @@ return [
     'write' => 'Send me a message',
     'map' => 'Map of Qalyubia',
     'show' => 'Show the map',
+    'place' => 'Qalyubia, Egypt',
 ];
