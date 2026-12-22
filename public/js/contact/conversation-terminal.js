@@ -2,9 +2,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector("[data-conversation-form]");
     if (!form) return;
 
-    const T = document.documentElement.lang.startsWith("ar")
-        ? { topics: ["فرصة عمل", "سؤال عن المشروع", "ملاحظة"], bad: "راجع البيانات دي", limit: "محاولات كتير، استنى دقيقة.", fail: "الرسالة ما اتبعتتش، حاول تاني.", done: "رسالتك وصلت!", ref: "رقم المتابعة", again: "ابعت رسالة تانية" }
-        : { topics: ["Job opportunity", "Project question", "Feedback"], bad: "Please check this field", limit: "Too many attempts, wait a minute.", fail: "Message not sent, please try again.", done: "Message received!", ref: "Reference", again: "Send another message" };
+        const T = document.documentElement.lang.startsWith("ar")
+        ? { topics: ["فرصة عمل", "سؤال عن المشروع", "ملاحظة"], bad: "راجع البيانات دي", limit: "محاولات كتير، استنى دقيقة.", fail: "الرسالة ما اتبعتتش، حاول تاني.", done: "رسالتك وصلت!", ref: "رقم المتابعة", close: "إغلاق" }
+        : { topics: ["Job opportunity", "Project question", "Feedback"], bad: "Please check this field", limit: "Too many attempts, wait a minute.", fail: "Message not sent, please try again.", done: "Message received!", ref: "Reference", close: "Close" };
 
     const fields = ["name", "email", "subject", "message"].map((n) => form.elements.namedItem(n));
     const [name, email, subject, message] = fields;
@@ -45,16 +45,30 @@ document.addEventListener("DOMContentLoaded", () => {
         refresh();
     });
 
-    const success = (reference) => {
-        const card = add("div", "ct-success");
+        const success = (reference) => {
+        form.parentElement.querySelector(".ct-done")?.remove();
+        const card = add("div", "ct-done");
         card.setAttribute("role", "status");
-        const again = add("button", "", T.again);
-        again.type = "button";
-        again.onclick = () => { card.remove(); form.hidden = false; name.focus(); };
-        card.append(add("span", "ct-success__icon", "✓"), add("h4", "", T.done), add("p", "", `${T.ref}: ${reference}`), again);
-        form.hidden = true;
-        form.after(card);
-        again.focus();
+        const text = add("p", "", T.done);
+        text.append(add("small", "", `${T.ref}: ${reference}`));
+        const close = add("button", "", "×");
+        close.type = "button";
+        close.setAttribute("aria-label", T.close);
+        card.append(add("span", "ct-done__icon", "✓"), text, close);
+        form.before(card);
+
+        const open = [{ height: "0px", opacity: 0, paddingBlock: "0px", marginBottom: "0px", borderBlockWidth: "0px" },
+            { height: `${card.offsetHeight}px`, opacity: 1 }];
+        const time = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 400;
+        card.animate(open, time);
+        card.scrollIntoView({ block: "nearest", behavior: time ? "smooth" : "auto" });
+
+        const hide = () => {
+            clearTimeout(timer);
+            card.animate([...open].reverse(), { duration: time, fill: "forwards" }).onfinish = () => card.remove();
+        };
+        const timer = setTimeout(hide, 8000);
+        close.onclick = hide;
     };
 
     form.addEventListener("submit", async (e) => {
