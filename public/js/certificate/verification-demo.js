@@ -335,6 +335,12 @@
                 signal: controller.signal,
             });
 
+           const body = await response.clone().json().catch(() => null);
+           root.dispatchEvent(new CustomEvent("cvd:response", {
+           detail: { path: url.pathname + url.search, status: response.status, body },
+           }));  
+
+
             if (!response.ok) {
                 const message = await getErrorMessage(response);
 
@@ -385,10 +391,7 @@
 
             setState("result");
 
-            announceStatus(
-                window.cvdTranslations?.successAnnounce ??
-                    "Certificate verified successfully.",
-            );
+            announceStatus(root.querySelector("[data-cvd-result-heading]").textContent.trim());
 
             const resultHeading = root.querySelector(
                 "[data-cvd-result-heading]",
@@ -481,6 +484,9 @@
                 setError("");
 
                 announceStatus("");
+                input.value = "";
+                root.querySelector("[data-cvd-share]")?.setAttribute("hidden", "");
+                root.querySelector("[data-cvd-dev]")?.setAttribute("hidden", "");
 
                 input.focus();
             });

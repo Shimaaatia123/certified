@@ -146,6 +146,26 @@
 
             </form>
 
+            @php $sample = ''; @endphp
+   <div class="cvd__extras" data-cvd-extras
+     data-revoked-title="{{ __('verify.revoked_title') }}"
+     data-revoked-kicker="{{ __('verify.revoked_kicker') }}"
+     data-copied="{{ __('verify.copied') }}">
+    @if ($sample)
+        <button type="button" class="cvd__chip" data-cvd-sample="{{ $sample }}">{{ __('verify.sample') }}</button>
+    @endif
+    <button type="button" class="cvd__chip" data-cvd-share hidden>{{ __('verify.share') }}</button>
+    <details class="cvd__dev" data-cvd-dev hidden>
+        <summary>{{ __('verify.developer') }}</summary>
+        <pre dir="ltr"></pre>
+    </details>
+    </div>
+
+    <div class="cvd__proof">
+    <a href="https://github.com/Shimaaatia123/certified/blob/master/app/Http/Controllers/API/CertificateController.php" target="_blank" rel="noopener">{{ __('verify.proof_code') }} ↗</a>
+    <a href="https://github.com/Shimaaatia123/certified/blob/master/tests/Feature/CertificateVerificationTest.php" target="_blank" rel="noopener">{{ __('verify.proof_tests') }} ↗</a>
+    </div>
+
             {{-- ACCESSIBILITY ANNOUNCEMENT --}}
             <p
                 class="cvd__sr-only"
@@ -200,33 +220,11 @@
 
                 </div>
 
-                <div class="cvd__trust-list">
-
-                    <div class="cvd__trust-item">
-                        <span class="cvd__trust-check">
-                            <i class="fa-solid fa-check"></i>
-                        </span>
-
-                        {{ __('certificates.verification.trust.encrypted_lookup') }}
-                    </div>
-
-                    <div class="cvd__trust-item">
-                        <span class="cvd__trust-check">
-                            <i class="fa-solid fa-check"></i>
-                        </span>
-
-                        {{ __('certificates.verification.trust.hash_matching') }}
-                    </div>
-
-                    <div class="cvd__trust-item">
-                        <span class="cvd__trust-check">
-                            <i class="fa-solid fa-check"></i>
-                        </span>
-
-                        {{ __('certificates.verification.trust.qr_authenticity') }}
-                    </div>
-
-                </div>
+                <ol class="cvd__trust-list">
+                    @foreach (__('verify.steps') as $step)
+                    <li class="cvd__trust-item"><span class="cvd__trust-check">{{ $loop->iteration }}</span>{{ $step }}</li>
+                    @endforeach
+                </ol>
 
             </div>
 
@@ -379,7 +377,7 @@
 
                 <div class="cvd__secure-badge">
 
-                    <i class="fa-solid fa-shield-check" aria-hidden="true"></i>
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
 
                     <span>
                         {{ __('certificates.verification.secured_badge') }}

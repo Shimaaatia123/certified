@@ -20,6 +20,7 @@
     {{-- QR Code Generator: must load before verification-demo.js (it uses it) --}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="{{ asset('js/certificate/verification-demo.js') }}"></script>
+    <script src="{{ asset('js/certificate/verification-demo-extras.js') }}" defer></script>
 @endpush
 
 @section('content')
