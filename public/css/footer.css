@@ -323,3 +323,46 @@
         transition-duration: .01ms !important;
     }
 }
+
+/* Layout balance: no voids, no lonely items */
+@media (max-width: 767px) {
+.footer-verify { flex-direction: column; justify-content: center; text-align: center; }
+}.footer-brand, .footer-dev__inner { container-type: inline-size; }
+
+.footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.footer-nav a { padding-inline: 6px; }
+.footer-nav a:last-child { grid-column: 1 / -1; }
+
+.footer-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.footer-stack li { justify-content: center; padding-inline: 6px; white-space: nowrap; }
+.footer-dev__role { justify-self: stretch; text-align: center; }
+
+@container (min-width: 520px) {
+    .footer-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .footer-nav a:last-child { grid-column: auto; }
+}
+@container (min-width: 420px) {
+    .footer-stack { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 992px) {
+    .footer-brand { justify-content: space-between; gap: 20px; }
+    .footer-flow li { min-height: 130px; }
+    .footer-flow li i { width: auto; font-size: 2rem; }
+}
+
+/* Developer card: calm, full gradient frame */
+.footer-dev::before { inset: 0; background: linear-gradient(135deg, #38bdf8, #a78bfa, #f0abfc, #38bdf8); animation: none; }
+.footer .footer-dev__name { animation: none; }
+
+/* Developer card: inner panel fills the frame */
+.footer-dev { display: grid; }
+.footer-dev__inner { align-content: space-between; }
+
+/* Verify button: same primary style as the send-message button */
+.footer-verify .footer-btn {
+    width: min(100%, 280px);
+    min-height: 54px;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    background: linear-gradient(120deg, #2563eb, #0891b2, #7c3aed);
+}

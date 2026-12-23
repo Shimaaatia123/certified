@@ -22,8 +22,7 @@
                 <h2 class="footer-verify__title">{{ __('footer.verify_title') }}</h2>
                 <p class="footer-verify__text">{{ __('footer.verify_text') }}</p>
             </div>
-            <a class="footer-btn footer-btn--light" href="{{ route('certificates') }}#verification-demo">
-                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <a class="footer-btn footer-btn--solid" href="{{ route('certificates') }}#verification-demo">                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
                 <span>{{ __('footer.verify_button') }}</span>
             </a>
         </div>
