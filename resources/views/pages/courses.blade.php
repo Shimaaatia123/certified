@@ -20,8 +20,11 @@
 @section('content')
 
     <x-ui.course.hero :courses="$courses" />
+    <x-ui.section-divider />
     @include('components.ui.course.courses', ['courses' => $courses])
+    <x-ui.section-divider />
     <x-ui.course.categories />
+    <x-ui.section-divider />
     <x-ui.course.course-cta />
     <x-ui.footer />
     <x-ui.back-to-top />

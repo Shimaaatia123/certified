@@ -1,160 +1,90 @@
 "use strict";
 
-/* ==========================================================
-                    COURSES SECTION
-========================================================== */
-
 document.addEventListener("DOMContentLoaded", () => {
-    console.log("Courses Section Initialized");
+    const section = document.querySelector(".cs");
+    if (!section) return;
 
-    const coursesSection = document.querySelector(".courses-section");
+    const find = (selector) => section.querySelector(selector);
+    const items = [...section.querySelectorAll(".cs-item")];
+    const buttons = [...section.querySelectorAll(".cs-filter")];
 
-    if (!coursesSection) return;
-
-    /* ==========================================================
-                    SECTION DIVIDER
-    ========================================================== */
-
-    const divider = coursesSection.querySelector(".section-divider");
-
-    if (divider) {
-        const dividerObserver = new IntersectionObserver(
-            (entries, observer) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-
-                    entry.target.classList.add("show");
-
-                    observer.unobserve(entry.target);
-                });
-            },
-            {
-                threshold: 0.35,
-            },
-        );
-
-        dividerObserver.observe(divider);
+    // Widen a card that would sit alone on the last row
+    function layout() {
+        const visible = items.filter((item) => item.style.display !== "none");
+        const cols = Number(getComputedStyle(section).getPropertyValue("--cols")) || 1;
+        items.forEach((item) => item.classList.remove("is-wide", "is-half"));
+        const rest = visible.length % cols;
+        if (rest === 1) visible.at(-1).classList.add("is-wide");
+        if (rest === 2) visible.slice(-2).forEach((item) => item.classList.add("is-half"));
+        find("#csShown").textContent = visible.length;
+        find("#csEmpty").hidden = visible.length > 0;
+        find("#csReset").hidden = visible.length === items.length;
     }
 
-    /* ==========================================================
-                FILTER BUTTONS
-========================================================== */
+    function show(ids) {
+        items.forEach((item) => {
+            const id = item.querySelector(".cs-card").dataset.courseId;
+            item.style.display = !ids || ids.includes(id) ? "" : "none";
+        });
+        layout();
+    }
 
-    const filterButtons = coursesSection.querySelectorAll(".filter-btn");
-    const coursesGrid = coursesSection.querySelector("#coursesGrid");
+    function setActive(filter) {
+        buttons.forEach((b) => b.classList.toggle("active", b.dataset.filter === filter));
+    }
 
-    filterButtons.forEach((button) => {
+    buttons.forEach((button) => {
         button.addEventListener("click", async () => {
-            filterButtons.forEach((btn) => {
-                btn.classList.remove("active");
-            });
-
-            button.classList.add("active");
-
             const filter = button.dataset.filter;
-
+            setActive(filter);
+            if (filter === "all") return show(null);
             try {
-                const response = await fetch(
-                    `/api/courses/all?filter=${encodeURIComponent(filter)}`,
-                );
-
-                if (!response.ok) {
-                    throw new Error("Filter request failed");
-                }
-
+                const response = await fetch(`/api/courses/all?filter=${encodeURIComponent(filter)}`);
+                if (!response.ok) throw new Error(`Filter failed: ${response.status}`);
                 const result = await response.json();
-
-                const courses = result["data🌍"] || [];
-
-                console.log("Filter:", filter);
-                console.log("Courses:", courses);
-
-                /* ==========================================================
-                SHOW FILTERED COURSES
-========================================================== */
-
-                const resultIds = courses.map((course) =>
-                    String(course["Identity💎"]),
-                );
-
-                const courseCards =
-                    coursesGrid.querySelectorAll(".course-card");
-
-                courseCards.forEach((card) => {
-                    const courseId = String(card.dataset.courseId);
-
-                    const wrapper = card.closest(".col-lg-4, .col-md-6");
-
-                    if (!wrapper) return;
-
-                    if (resultIds.includes(courseId)) {
-                        wrapper.style.display = "";
-                    } else {
-                        wrapper.style.display = "none";
-                    }
-                });
+                // Ignore a slow reply if another filter was clicked meanwhile
+                if (!button.classList.contains("active")) return;
+                show((result["data🌍"] || []).map((course) => String(course["Identity💎"])));
             } catch (error) {
-                console.error("Course Filter Error:", error);
+                console.error(error);
             }
         });
     });
 
-    /* ==========================================================
-                    CARD TILT EFFECT
-    ========================================================== */
+    find("#csReset").addEventListener("click", () => {
+        const search = document.querySelector("#courseSearchInput");
+        if (search) search.value = "";
+        setActive("all");
+        show(null);
+    });
 
-    if (window.matchMedia("(hover: hover)").matches) {
-        const courseCards = coursesSection.querySelectorAll(".course-card");
-
-        courseCards.forEach((card) => {
-            card.addEventListener(
-                "mousemove",
-                (event) => {
-                    if (window.innerWidth <= 768) return;
-
-                    const rect = card.getBoundingClientRect();
-
-                    const x = event.clientX - rect.left;
-                    const y = event.clientY - rect.top;
-
-                    const rotateY = (x / rect.width - 0.5) * 10;
-                    const rotateX = (0.5 - y / rect.height) * 10;
-
-                    card.style.transform = `
-                        perspective(1200px)
-                        rotateX(${rotateX}deg)
-                        rotateY(${rotateY}deg)
-                        translateY(-10px)
-                    `;
-                },
-                { passive: true },
-            );
-
-            card.addEventListener("mouseleave", () => {
-                card.style.transform = "";
-            });
+    // Course details dialog
+    const dialog = find("#csDialog");
+    section.querySelectorAll(".cs-open").forEach((button) => {
+        button.addEventListener("click", () => {
+            const data = button.closest(".cs-card").dataset;
+            find("#csdTitle").textContent = data.title;
+            find("#csdDesc").textContent = data.desc;
+            find("#csdDuration").textContent = data.duration;
+            find("#csdPrice").textContent = data.price;
+            const image = find("#csdImage");
+            image.hidden = !data.image;
+            image.src = data.image || "data:,";
+            image.alt = data.title;
+            const admin = find("#csdAdmin");
+            admin.hidden = !data.admin;
+            if (data.admin) admin.href = data.admin;
+            dialog.showModal();
         });
-    }
-});
+    });
+    find(".cs-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+    });
 
-const courseCards = document.querySelectorAll(".course-card");
-
-const courseObserver = new IntersectionObserver(
-    (entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-
-            entry.target.classList.add("show");
-
-            courseObserver.unobserve(entry.target);
-        });
-    },
-    {
-        threshold: 0,
-        rootMargin: "0px 0px -150px 0px",
-    },
-);
-
-courseCards.forEach((card) => {
-    courseObserver.observe(card);
+    // The hero search hides cards by itself, so re-run the layout when it does
+    const observer = new MutationObserver(layout);
+    items.forEach((item) => observer.observe(item, { attributes: true, attributeFilter: ["style"] }));
+    window.addEventListener("resize", layout);
+    layout();
 });

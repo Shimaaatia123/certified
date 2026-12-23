@@ -32,45 +32,56 @@
             </div>
 
             <ul class="ch__stats">
-                <li><strong>{{ $courses->count() }}</strong><span>{{ __('course-hero.stat_courses') }}</span></li>
-                <li><strong>2</strong><span>{{ __('course-hero.stat_languages') }}</span></li>
-                <li><strong dir="ltr">SHA-256</strong><span>{{ __('course-hero.stat_fingerprint') }}</span></li>
-            </ul>
+            <li><i class="fa-solid fa-book-open" aria-hidden="true"></i><strong>{{ $courses->count() }}</strong><span>{{ __('course-hero.stat_courses') }}</span></li>
+            <li><i class="fa-solid fa-language" aria-hidden="true"></i><strong>2</strong><span>{{ __('course-hero.stat_languages') }}</span></li>
+            <li><i class="fa-solid fa-fingerprint" aria-hidden="true"></i><strong dir="ltr">SHA-256</strong><span>{{ __('course-hero.stat_fingerprint') }}</span></li>
+           </ul>
         </div>
 
         @if ($latest->isNotEmpty())
             <div class="ch__panel">
                 <div class="ch__cert">
-                    <div class="ch__paper">
-                        <div class="ch__frame">
-                            <div class="ch__top">
-                                <span class="ch__brand">
-                                    <img src="{{ asset('images/logo/logo.webp') }}" alt="" width="28" height="28">
-                                    Certified
-                                </span>
-                                <span class="ch__sample">{{ __('course-hero.sample') }}</span>
-                            </div>
+            <div class="ch__paper">
+            <div class="ch__frame">
+            <div class="ch__sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ch__top">
+                <span class="ch__brand">
+                    <img src="{{ asset('images/logo/logo.webp') }}" alt="" width="28" height="28">
+                    Certified
+                </span>
+                <span class="ch__sample">{{ __('course-hero.sample') }}</span>
+            </div>
 
-                            <h2>{{ __('course-hero.cert_title') }}</h2>
-                            <p>{{ __('course-hero.awarded') }}</p>
-                            <div class="ch__holder">{{ __('course-hero.your_name') }}</div>
-                            <p>{{ __('course-hero.completing') }}</p>
-                            <div class="ch__course" data-ch-name aria-live="polite">{{ $latest[0]->title }}</div>
+            <h2>{{ __('course-hero.cert_title') }}</h2>
+            <p class="ch__line">{{ __('course-hero.awarded') }}</p>
+            <label class="ch__name">
+                <input class="ch__holder" type="text" maxlength="28" autocomplete="off"
+                    placeholder="{{ __('course-hero.your_name') }}" aria-label="{{ __('course-hero.your_name') }}">
+                <i class="fa-solid fa-pen" aria-hidden="true"></i>
+            </label>
+            <p class="ch__line">{{ __('course-hero.completing') }}</p>
+            <div class="ch__course" aria-live="polite">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <span data-ch-name>{{ $latest[0]->title }}</span>
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+            </div>
 
-                            <div class="ch__foot">
-                                <div class="ch__meta">
-                                    <strong data-ch-duration>{{ $label($latest[0]->duration) }}</strong>
-                                    <span>{{ __('course-hero.duration') }}</span>
-                                </div>
-                                <div class="ch__seal" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
-                                <div class="ch__meta">
-                                    <strong dir="ltr">CT-SAMPLE</strong>
-                                    <span>{{ __('course-hero.code_label') }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <div class="ch__foot">
+                <div class="ch__meta">
+                    <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                    <strong data-ch-duration>{{ $label($latest[0]->duration) }}</strong>
+                    <span>{{ __('course-hero.duration') }}</span>
                 </div>
+                <div class="ch__seal" aria-hidden="true"><i class="fa-solid fa-award"></i></div>
+                <div class="ch__meta">
+                    <i class="fa-solid fa-fingerprint" aria-hidden="true"></i>
+                    <strong dir="ltr">CT-SAMPLE</strong>
+                    <span>{{ __('course-hero.code_label') }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
                 <div class="ch__tabs">
                     @foreach ($latest as $course)

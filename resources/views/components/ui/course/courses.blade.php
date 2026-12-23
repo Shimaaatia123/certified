@@ -1,155 +1,83 @@
-<section class="courses-section">
+@php $isAdmin = auth()->check() && auth()->user()->role === 'admin'; @endphp
 
-    <div class="courses-stars">
-
-        @for ($i = 0; $i < 18; $i++)
-            <span></span>
-        @endfor
-
-    </div>
-
-
-    <!-- HEADER -->
-    <div class="courses-header">
-
-        <span class="courses-subtitle">
-            {{ __('courses-section.subtitle') }}
-        </span>
-
-        <h2 class="courses-title">
-            {{ __('courses-section.title') }}
-            <span>{{ __('courses-section.title_highlight') }}</span>
-        </h2>
-
-        <p class="courses-desc">
-            {{ __('courses-section.description') }}
-        </p>
-
-    </div>
-
-    <!-- FILTERS -->
-    <div class="courses-filters">
-
-        <button class="filter-btn active" data-filter="all">
-            {{ __('courses-section.filters.all') }}
-        </button>
-
-        <button class="filter-btn" data-filter="popular">
-            {{ __('courses-section.filters.popular') }}
-        </button>
-
-        <button class="filter-btn" data-filter="new">
-            {{ __('courses-section.filters.new') }}
-        </button>
-
-        <button class="filter-btn" data-filter="free">
-            {{ __('courses-section.filters.free') }}
-        </button>
-
-    </div>
-
-    <!-- GRID -->
-    <div class="courses-grid" id="coursesGrid">
-
-        @foreach ($courses as $course)
-            <div class="col-lg-4 col-md-6">
-
-                <div class="course-card" data-course-id="{{ $course->id }}">
-
-                    <div class="course-image">
-
-                        {{-- COURSE IMAGE --}}
-                        @if ($course->image)
-                            <img src="{{ asset('storage/' . $course->image) }}" alt="{{ $course->title }}"
-                                class="img-fluid">
-                        @else
-                            <div class="course-image-placeholder">
-                                <i class="fa-solid fa-image"></i>
-                            </div>
-                        @endif
-
-
-                        {{-- COURSE BADGE --}}
-                        <span class="course-badge">
-                            {{ __('language.' . $course->badge) }}
-                        </span>
-
-                    </div>
-
-
-                    <div class="course-content">
-
-                        {{-- COURSE TITLE --}}
-                        <h3>
-                            {{ $course->title }}
-                        </h3>
-
-
-                        {{-- COURSE DESCRIPTION --}}
-                        <p>
-                            {{ $course->description }}
-                        </p>
-
-
-                        <div class="course-footer">
-
-                            {{-- COURSE BUTTON --}}
-                            <a href="{{ route('courses.show', $course->id) }}" class="course-btn">
-
-                                {{ __('courses-section.button') }}
-
-                                <i class="fa-solid fa-arrow-right"></i>
-
-                            </a>
-
-
-                            {{-- COURSE DURATION --}}
-                            <span class="course-time">
-
-                                <i class="fa-solid fa-clock"></i>
-
-                                {{ __('language.' . $course->duration) }}
-
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+<section class="courses-section cs" id="all-courses">
+    <div class="cs-wrap">
+        <header class="cs-head">
+            <div class="cs-heading">
+    <span class="cs-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+        <div>
+        <h2 class="cs-title">{{ __('courses-list.title') }}</h2>
+        <p class="cs-count">{{ __('courses-list.showing') }} <b id="csShown">{{ $courses->count() }}</b> / {{ $courses->count() }}</p>
+        </div>
+        </div>
+            <div class="cs-filters">
+                @foreach (['all' => 'fa-layer-group', 'popular' => 'fa-fire', 'new' => 'fa-wand-magic-sparkles', 'free' => 'fa-gift'] as $key => $icon)
+                    <button type="button" class="filter-btn cs-filter {{ $key === 'all' ? 'active' : '' }}" data-filter="{{ $key }}">
+                        <i class="fa-solid {{ $icon }}"></i> <span>{{ __('courses-section.filters.' . $key) }}</span>
+                    </button>
+                @endforeach
             </div>
-        @endforeach
+        </header>
 
-    </div>
-    <div id="courseSearchStatus" class="course-search-status" hidden></div>
-
-    <div id="coursesConfig" data-locale="{{ app()->getLocale() }}" data-show-url="{{ url('/courses/show') }}"
-        data-all-label="{{ __('courses-section.button') }}" data-no-results="{{ __('courses-section.no_results') }}"
-        data-search-error="{{ __('courses-section.search_error') }}" hidden>
-    </div>
-    <!-- ==========================================================
-                    COURSES TO HERO TRANSITION
-========================================================== -->
-
-    <div class="courses-transition">
-
-        <div class="transition-glow"></div>
-
-        <div class="transition-border"></div>
-
-        <div class="transition-curve">
-
-            <span class="transition-icon">
-
-                <i class="fa-solid fa-arrow-down"></i>
-
-            </span>
-
+        <div class="cs-grid" id="coursesGrid">
+            @foreach ($courses as $course)
+                @php
+                    $badge = strtolower(trim((string) $course->badge));
+                    $badgeText = trans()->has('courses-list.badges.' . $badge) ? __('courses-list.badges.' . $badge) : $course->badge;
+                    $duration = trans()->has('language.' . $course->duration) ? __('language.' . $course->duration) : $course->duration;
+                    $price = (float) $course->price > 0 ? rtrim(rtrim(number_format($course->price, 2), '0'), '.') : __('courses-list.free');
+                    $image = $course->image ? asset('storage/' . $course->image) : '';
+                @endphp
+                <div class="col-lg-4 cs-item">
+                    <article class="course-card cs-card" data-course-id="{{ $course->id }}" data-title="{{ $course->title }}"
+                        data-desc="{{ $course->description }}" data-duration="{{ $duration }}" data-price="{{ $price }}"
+                        data-image="{{ $image }}" data-admin="{{ $isAdmin ? route('courses.show', $course->id) : '' }}">
+                        <div class="cs-media">
+                            @if ($image)
+                                <img src="{{ $image }}" alt="{{ $course->title }}" loading="lazy" width="640" height="360">
+                            @else
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            @endif
+                            @if ($badgeText)
+                                <span class="cs-badge" data-badge="{{ $badge }}"><i class="fa-solid {{ ['new' => 'fa-wand-magic-sparkles', 'popular' => 'fa-fire', 'featured' => 'fa-star'][$badge] ?? 'fa-award' }}"></i> {{ $badgeText }}</span>
+                            @endif
+                        </div>
+                        <div class="cs-body">
+                            <h3>{{ $course->title }}</h3>
+                            <p>{{ $course->description }}</p>
+                            <div class="cs-meta">
+                                <span><i class="fa-solid fa-clock"></i> {{ $duration }}</span>
+                                <span><i class="fa-solid fa-tag"></i> {{ $price }}</span>
+                            </div>
+                            <button type="button" class="cs-btn cs-open">
+                                <i class="fa-solid fa-book-open"></i> {{ __('courses-list.details') }}
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            @endforeach
         </div>
 
+        <p class="cs-empty" id="csEmpty" hidden>{{ __('courses-section.no_results') }}</p>
+        <button type="button" class="cs-reset" id="csReset" hidden>
+            <i class="fa-solid fa-rotate-left"></i> {{ __('courses-list.show_all') }}
+        </button>
     </div>
 
-
-
+    <dialog class="cs-dialog" id="csDialog" aria-labelledby="csdTitle">
+        <button type="button" class="cs-close" aria-label="{{ __('courses-list.close') }}">&times;</button>
+        <img id="csdImage" src="data:," alt="">
+        <div class="cs-dialog-body">
+            <h3 id="csdTitle"></h3>
+            <p id="csdDesc"></p>
+            <div class="cs-meta">
+                <span><i class="fa-solid fa-clock"></i> <b id="csdDuration"></b></span>
+                <span><i class="fa-solid fa-tag"></i> <b id="csdPrice"></b></span>
+            </div>
+            <a class="cs-btn" href="{{ route('certificates') }}#verification-demo">
+                <i class="fa-solid fa-shield-halved"></i> {{ __('courses-list.verify') }}
+            </a>
+            <a class="cs-admin" id="csdAdmin" href="{{ route('courses.route') }}" hidden>{{ __('courses-list.admin') }}</a>
+        </div>
+    </dialog>
 </section>

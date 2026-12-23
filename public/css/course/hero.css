@@ -71,3 +71,53 @@
 }
 @media (max-width: 480px) { .ch__search button span { display: none; } .ch__search button { padding: 0 16px; } }
 @media (prefers-reduced-motion: reduce) { .ch .ch__title, .ch__course.is-new { animation: none; } }
+
+/* ===== Premium touches ===== */
+.ch__badge{position:relative;overflow:hidden;border-color:transparent;color:#fff;background:linear-gradient(120deg,#0e7490,#2563eb,#be185d)}
+.ch__badge::after,.ch__paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-110%);animation:chSweep 4.5s ease-in-out infinite}
+@keyframes chSweep{55%,100%{transform:translateX(110%)}}
+
+.ch__stats li{transition:transform .2s,border-color .2s}
+.ch__stats li:hover{transform:translateY(-4px);border-color:#38bdf8}
+.ch__stats li>i{display:inline-grid;place-items:center;width:36px;height:36px;margin-bottom:4px;border-radius:11px;background:linear-gradient(135deg,#0e7490,#2563eb);color:#fff}
+.ch__stats li:nth-child(2)>i{background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.ch__stats li:nth-child(3)>i{background:linear-gradient(135deg,#7c3aed,#db2777)}
+
+.ch__cert{background:linear-gradient(120deg,#22d3ee,#3b82f6,#a855f7,#ec4899,#22d3ee);background-size:300% 100%;animation:chBorder 8s linear infinite}
+@keyframes chBorder{to{background-position:150% 0}}
+.ch__paper{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#0b5563,#1e3a8a 45%,#4c1d95 75%,#831843)}
+.ch__paper::after{opacity:.35;animation-duration:6s}
+.ch__frame{position:relative;gap:9px;padding:16px 16px 14px;border-color:#f5d27a;outline-color:rgba(245,210,122,.55);background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.13),transparent 65%)}
+.ch__brand{color:#fff}
+.ch .ch__paper h2{color:#fde6a8;letter-spacing:.01em;text-shadow:0 2px 14px rgba(245,210,122,.45)}
+.ch .ch__paper p.ch__line{display:flex;align-items:center;justify-content:center;gap:10px;color:#dbeafe}
+.ch__line::before,.ch__line::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#f5d27a)}
+.ch__line::after{transform:scaleX(-1)}
+.ch__name{display:flex;align-items:center;gap:8px;width:min(100%,320px);border-bottom:2px solid #f5d27a;color:#fde6a8;cursor:text}
+.ch__name:focus-within{border-color:#67e8f9;box-shadow:0 8px 16px -10px #67e8f9}
+.ch__name input.ch__holder{flex:1;min-width:0;width:100%;padding:0 0 0 20px;border:0;outline:0;background:transparent;color:#fff;text-align:center}
+.ch__holder::placeholder{color:rgba(255,255,255,.75)}
+[dir="rtl"] .ch__name input.ch__holder{padding:0 20px 0 0}
+.ch__course{display:flex;align-items:center;justify-content:center;gap:10px;max-width:100%;padding:6px 18px;border:1px solid rgba(245,210,122,.7);border-radius:99px;background:rgba(3,7,30,.45);color:#fff;box-shadow:0 0 24px rgba(34,211,238,.3)}
+.ch__course i{color:#f5d27a;font-size:.7rem}
+.ch__course span.is-new{display:inline-block;animation:chIn .4s ease-out}
+.ch__meta>i{color:#67e8f9;margin-bottom:3px}
+.ch__meta strong{color:#fff}
+.ch__meta span{border-color:rgba(255,255,255,.3);color:#cbd5f5}
+.ch__seal{width:62px;height:62px;font-size:1.5rem;box-shadow:0 0 0 3px #1e3a8a,0 0 0 5px #f5d27a,0 0 26px rgba(245,210,122,.65)}
+.ch__seal::before,.ch__seal::after{top:48px;background:linear-gradient(#ec4899,#7c3aed)}
+.ch__seal::before{left:13px}
+.ch__seal::after{right:13px}
+.ch__sparks{position:absolute;inset:0;pointer-events:none}
+.ch__sparks i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fde68a;box-shadow:0 0 10px 2px #fde68a;animation:chSpark 3s ease-in-out infinite}
+@keyframes chSpark{0%,100%{opacity:.1}50%{opacity:1}}
+.ch__sparks i:nth-child(1){top:20%;left:8%}
+.ch__sparks i:nth-child(2){top:34%;right:9%;animation-delay:.5s}
+.ch__sparks i:nth-child(3){top:58%;left:6%;animation-delay:1s}
+.ch__sparks i:nth-child(4){top:66%;right:7%;animation-delay:1.5s}
+.ch__sparks i:nth-child(5){top:14%;right:30%;animation-delay:2s}
+.ch__sparks i:nth-child(6){top:45%;left:16%;animation-delay:2.5s}
+
+.ch .ch__actions a.ch__show{background:linear-gradient(120deg,#0e7490,#2563eb)}
+.ch .ch__actions a.ch__verify{background:linear-gradient(120deg,#2563eb,#7c3aed,#db2777)}
+@media (prefers-reduced-motion:reduce){.ch__badge::after,.ch__paper::after,.ch__cert,.ch__sparks i{animation:none}}
