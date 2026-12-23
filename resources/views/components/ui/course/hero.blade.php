@@ -1,144 +1,96 @@
-<section class="courses-hero">
+@props(['courses'])
 
-    <!-- Background Effects -->
+@php
+    $latest = $courses->take(3)->values();
+    $label = fn ($d) => $d && \Illuminate\Support\Facades\Lang::has("language.$d") ? __("language.$d") : ($d ?: '—');
+@endphp
 
-    <div class="hero-background">
+<section class="ch">
+    <div class="ch__wrap">
+        <div class="ch__intro">
+            <span class="ch__badge">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                {{ __('course-hero.badge') }}
+            </span>
 
-        <div class="hero-glow hero-glow-1"></div>
+            <h1 class="ch__title">
+                {{ __('course-hero.title') }}
+                <span>{{ __('course-hero.title_highlight') }}</span>
+            </h1>
 
-        <div class="hero-glow hero-glow-2"></div>
+            <p class="ch__text">{{ __('course-hero.description') }}</p>
 
-        <div class="hero-grid"></div>
-
-        <div class="hero-particles"></div>
-
-    </div>
-    <div class="container">
-
-        <div class="row align-items-center gy-5">
-
-            <!-- Left -->
-            <div class="col-lg-6">
-
-                <div class="courses-hero-content">
-
-                    <span class="hero-badge">
-                        <span class="badge-icon">
-
-                            <i class="fa-solid fa-graduation-cap"></i>
-
-                        </span>
-                        {{ __('course-hero.badge') }}
-                    </span>
-
-                    <h1 class="hero-title">
-                        {{ __('course-hero.title') }}
-
-                        <span>
-                            {{ __('course-hero.title_highlight') }}
-                        </span>
-                    </h1>
-
-                    <p class="hero-description">
-                        {{ __('course-hero.description') }}
-                    </p>
-
-                    <!-- Search -->
-
-                    <div class="hero-search" id="courseSearch">
-
-                        <input type="text" id="courseSearchInput"
-                            placeholder="{{ __('course-hero.search_placeholder') }}" autocomplete="off">
-
-                        <button type="button" id="courseSearchButton"
-                            aria-label="{{ __('course-hero.search_placeholder') }}">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </button>
-
-                    </div>
-
-                    <!-- Popular -->
-
-                    <div class="popular-tags">
-
-                        @foreach (__('course-hero.popular') as $tag)
-                            <span>{{ $tag }}</span>
-                        @endforeach
-
-                    </div>
-
-                    <!-- Stats -->
-
-                    <div class="hero-stats">
-
-                        @foreach (__('course-hero.stats') as $stat)
-                            <div>
-
-                                <h3>{{ $stat['number'] }}</h3>
-
-                                <p>{{ $stat['title'] }}</p>
-
-                            </div>
-                        @endforeach
-
-                    </div>
-
-                </div>
-
+            <div class="ch__search" id="courseSearch">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="text" id="courseSearchInput" autocomplete="off"
+                    placeholder="{{ __('course-hero.search_placeholder') }}"
+                    aria-label="{{ __('course-hero.search_placeholder') }}">
+                <button type="button" id="courseSearchButton" aria-label="{{ __('course-hero.search_button') }}">
+                    <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                    <span>{{ __('course-hero.search_button') }}</span>
+                </button>
             </div>
 
-            <!-- Right -->
-
-            <div class="col-lg-6">
-
-                <div class="hero-image">
-
-                    <img src="{{ asset('images/hero/hero-course.png') }}" alt="Certified Courses" class="img-fluid">
-
-                </div>
-
-            </div>
-
+            <ul class="ch__stats">
+                <li><strong>{{ $courses->count() }}</strong><span>{{ __('course-hero.stat_courses') }}</span></li>
+                <li><strong>2</strong><span>{{ __('course-hero.stat_languages') }}</span></li>
+                <li><strong dir="ltr">SHA-256</strong><span>{{ __('course-hero.stat_fingerprint') }}</span></li>
+            </ul>
         </div>
 
-    </div>
-    <!-- Hero Divider -->
+        @if ($latest->isNotEmpty())
+            <div class="ch__panel">
+                <div class="ch__cert">
+                    <div class="ch__paper">
+                        <div class="ch__frame">
+                            <div class="ch__top">
+                                <span class="ch__brand">
+                                    <img src="{{ asset('images/logo/logo.webp') }}" alt="" width="28" height="28">
+                                    Certified
+                                </span>
+                                <span class="ch__sample">{{ __('course-hero.sample') }}</span>
+                            </div>
 
-    <!-- ==========================================================
-                    HERO CURVED DIVIDER
-========================================================== -->
+                            <h2>{{ __('course-hero.cert_title') }}</h2>
+                            <p>{{ __('course-hero.awarded') }}</p>
+                            <div class="ch__holder">{{ __('course-hero.your_name') }}</div>
+                            <p>{{ __('course-hero.completing') }}</p>
+                            <div class="ch__course" data-ch-name aria-live="polite">{{ $latest[0]->title }}</div>
 
-    <div class="hero-divider">
+                            <div class="ch__foot">
+                                <div class="ch__meta">
+                                    <strong data-ch-duration>{{ $label($latest[0]->duration) }}</strong>
+                                    <span>{{ __('course-hero.duration') }}</span>
+                                </div>
+                                <div class="ch__seal" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+                                <div class="ch__meta">
+                                    <strong dir="ltr">CT-SAMPLE</strong>
+                                    <span>{{ __('course-hero.code_label') }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-        <svg class="hero-divider-svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
+                <div class="ch__tabs">
+                    @foreach ($latest as $course)
+                        <button type="button" data-ch-course="{{ $course->title }}"
+                            data-duration="{{ $label($course->duration) }}"
+                            aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ $course->title }}</button>
+                    @endforeach
+                </div>
 
-            <path class="hero-divider-path" d="M0,120
-               C280,200
-               520,30
-               720,80
-               C930,135
-               1160,200
-               1440,120" />
-
-            <circle class="hero-divider-dot" r="7">
-
-                <animateMotion dur="6s" repeatCount="indefinite">
-
-                    <mpath href="#dividerPath" />
-
-                </animateMotion>
-
-            </circle>
-
-            <path id="dividerPath" fill="none" d="M0,120
-               C280,200
-               520,30
-               720,80
-               C930,135
-               1160,200
-               1440,120" />
-
-        </svg>
-
+                <div class="ch__actions">
+                    <a class="ch__show" href="#coursesGrid" data-ch-search="{{ $latest[0]->title }}">
+                        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                        {{ __('course-hero.show_course') }}
+                    </a>
+                    <a class="ch__verify" href="{{ route('certificates') }}#verification-demo">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        {{ __('course-hero.verify') }}
+                    </a>
+                </div>
+            </div>
+        @endif
     </div>
 </section>

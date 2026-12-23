@@ -102,6 +102,7 @@ return [
     "10 Weeks" => "10 Weeks",
     "12 Weeks" => "12 Weeks",
     "14 Weeks" => "14 Weeks",
+    "3 Months" => "3 Months",
 
     "Beginner" => "Beginner",
     "Intermediate" => "Intermediate",

@@ -983,3 +983,29 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 });
+
+// Sample certificate: pick a course, then show it in the list
+document.addEventListener("click", (event) => {
+    const tab = event.target.closest("[data-ch-course]");
+    const show = event.target.closest("[data-ch-search]");
+
+    if (tab) {
+        const name = document.querySelector("[data-ch-name]");
+        document.querySelectorAll("[data-ch-course]").forEach((button) => {
+            button.setAttribute("aria-pressed", String(button === tab));
+        });
+        name.textContent = tab.dataset.chCourse;
+        document.querySelector("[data-ch-duration]").textContent = tab.dataset.duration;
+        document.querySelector("[data-ch-search]").dataset.chSearch = tab.dataset.chCourse;
+        name.classList.remove("is-new");
+        void name.offsetWidth; // restart the fade
+        name.classList.add("is-new");
+    }
+
+    const input = document.querySelector("#courseSearchInput");
+    if (show && input) {
+        event.preventDefault();
+        input.value = show.dataset.chSearch;
+        document.querySelector("#courseSearchButton").click();
+    }
+});
