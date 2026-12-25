@@ -4,7 +4,7 @@
 
 @push('styles')
     {{-- Certificates page CSS (original order kept: cascade depends on it) --}}
-    @foreach (['certificates', 'journey', 'trust-system', 'certificate-cta', 'certificate-tasks', 'certificate-spotlight', 'verification-demo'] as $name)
+    @foreach (['certificates', 'journey', 'trust-system', 'certificate-cta', 'certificate-tasks', 'certificate-spotlight', 'verification-demo', 'verification-card'] as $name)
         <link rel="stylesheet" href="{{ asset("css/certificate/$name.css") }}?v={{ filemtime(public_path("css/certificate/$name.css")) }}">
     @endforeach
 @endpush

@@ -1,0 +1,115 @@
+﻿/* Verified certificate: same visual identity as the courses hero certificate.
+   Loaded after verification-demo.css and only skins the result state. */
+.cvd .cvd__state--result {
+    --vc-gold: #f5d27a;
+    --vc-paper: linear-gradient(135deg, #0b5563, #1e3a8a 45%, #4c1d95 75%, #831843);
+    --vc-frame: linear-gradient(120deg, #22d3ee, #3b82f6, #a855f7, #ec4899, #22d3ee);
+    border: 6px solid transparent;
+    border-radius: 22px;
+    background: var(--vc-paper) padding-box, var(--vc-frame) border-box;
+    background-size: 100% 100%, 300% 100%;
+    color: #fff;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .45), 0 0 60px rgba(99, 102, 241, .35);
+    animation: cvdIn .6s ease both, vcBorder 8s linear infinite;
+}
+.cvd .cvd__state--result::before { border-color: var(--vc-gold); box-shadow: inset 0 0 0 4px rgba(245, 210, 122, .18); }
+.cvd .cvd__state--result::after { background-color: var(--vc-gold); opacity: .1; }
+
+/* Header */
+.cvd .cvd__state--result .cvd__result-header { margin: 8px 8px 0; background: transparent; border-bottom: 1px solid rgba(245, 210, 122, .45); }
+.cvd .cvd__state--result h3 { color: #fde6a8; font-family: Georgia, "Segoe UI", serif; text-shadow: 0 2px 14px rgba(245, 210, 122, .45); }
+.cvd .cvd__result-header .cvd__status-kicker { color: #a5f3fc; }
+.cvd .cvd__verified-icon { color: #4a3305; background: radial-gradient(circle at 35% 30%, #fff1b8, #d9a520 70%); box-shadow: 0 0 0 3px #1e3a8a, 0 0 0 5px var(--vc-gold), 0 0 26px rgba(245, 210, 122, .65); }
+.cvd .cvd__result-header::after { animation: cvdShine 1.4s .4s ease forwards; }
+
+/* Student */
+.cvd .cvd__detail:first-child::before { background: linear-gradient(135deg, #fff1b8, #d9a520); }
+.cvd .cvd__detail:first-child .cvd__detail-label { color: #dbeafe; }
+.cvd .cvd__detail:first-child strong { background: none; color: #fff; font-style: italic; border-bottom-color: var(--vc-gold); text-shadow: 0 0 20px rgba(103, 232, 249, .55); }
+[dir="rtl"] .cvd .cvd__detail:first-child strong { font-style: normal; }
+
+/* Course */
+.cvd .cvd__detail:nth-child(2) { border-color: rgba(245, 210, 122, .7); border-radius: 99px; background: rgba(3, 7, 30, .45); box-shadow: 0 0 24px rgba(34, 211, 238, .3); }
+.cvd .cvd__detail:nth-child(2) strong { background: none; color: #fff; }
+.cvd .cvd__detail:nth-child(2) strong::before,
+.cvd .cvd__detail:nth-child(2) strong::after { content: "\2605"; margin-inline: 8px; color: var(--vc-gold); font-size: .7em; }
+
+/* Issued and status */
+.cvd .cvd__detail:nth-child(n+3) { border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .09); color: #fff; }
+.cvd .cvd__state--result .cvd__detail:nth-child(n+3) .cvd__detail-label { color: #cbd5f5; }
+.cvd .cvd__detail-status { color: #022c22; border-color: #6ee7b7; background: #6ee7b7; }
+
+/* Fingerprint and QR (the QR stays on white so it can be scanned) */
+.cvd .cvd__hash-box { border: 1px solid rgba(103, 232, 249, .35); background: rgba(3, 7, 30, .55); }
+.cvd .cvd__qr-box { border-color: var(--vc-gold); box-shadow: 0 0 20px rgba(245, 210, 122, .35); }
+.cvd .cvd__secure-badge { padding: 5px 16px; border: 1px solid rgba(110, 231, 183, .5); border-radius: 99px; background: rgba(6, 78, 59, .45); color: #a7f3d0; }
+
+/* Revoked keeps a red identity */
+.cvd.is-revoked .cvd__state--result {
+    --vc-gold: #fda4af;
+    --vc-paper: linear-gradient(135deg, #3f0713, #7f1d1d 55%, #4c0519);
+    --vc-frame: linear-gradient(120deg, #fb7185, #be123c, #fb7185);
+}
+.cvd.is-revoked .cvd__state--result::after { border-color: #fecdd3; background: none; color: #fecdd3; }
+.cvd.is-revoked .cvd__detail-status { color: #4c0519; border-color: #fda4af; background: #fda4af; }
+
+@keyframes vcBorder { to { background-position: 0 0, 150% 0; } }
+@media (prefers-reduced-motion: reduce) { .cvd .cvd__state--result { animation: none; } }
+
+/* ===== Intro column: same identity as the verified certificate ===== */
+.cvd {
+    --vc-frame-ui: linear-gradient(120deg, #22d3ee, #3b82f6, #a855f7, #ec4899, #22d3ee);
+    --vc-fill: linear-gradient(115deg, #0e7490, #2563eb 45%, #7c3aed 75%, #be185d);
+}
+.cvd .cvd__eyebrow { border-color: transparent; background: var(--vc-fill); color: #fff; box-shadow: 0 10px 26px rgba(99, 102, 241, .4); }
+.cvd .cvd__eyebrow-dot { background: #fde68a; box-shadow: 0 0 10px #fde68a; }
+.cvd .cvd__heading { padding-bottom: .12em; line-height: 1.35; background: linear-gradient(100deg, #fff, #67e8f9 35%, #a78bfa 68%, #f9a8d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cvd .cvd__meta-icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--vc-fill); color: #fff; }
+
+/* Input with a moving gradient frame */
+.cvd .cvd__input-shell { border: 3px solid transparent; border-radius: 20px; background: linear-gradient(#fff, #fff) padding-box, var(--vc-frame-ui) border-box; background-size: 100% 100%, 300% 100%; box-shadow: 0 18px 40px rgba(0, 0, 0, .35), 0 0 30px rgba(99, 102, 241, .35); animation: vcBorder 8s linear infinite; }
+.cvd .cvd__input-shell:focus-within { box-shadow: 0 0 0 4px rgba(103, 232, 249, .35), 0 0 36px rgba(168, 85, 247, .5); }
+.cvd .cvd__input-icon { color: #7c3aed; }
+
+/* Buttons */
+.cvd .cvd__submit,
+.cvd .cvd__extras .cvd__chip { position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, .3); border-radius: 14px; background: var(--vc-fill); color: #fff; box-shadow: 0 10px 26px rgba(99, 102, 241, .45); }
+.cvd .cvd__submit::after,
+.cvd .cvd__extras .cvd__chip::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .4) 50%, transparent 65%); transform: translateX(-110%); animation: vcSweep 4s ease-in-out infinite; }
+.cvd .cvd__dev summary { border: 2px solid transparent; border-radius: 14px; background: linear-gradient(#0a1540, #0a1540) padding-box, var(--vc-frame-ui) border-box; color: #e0e7ff; }
+.cvd .cvd__dev summary::before { color: #f5d27a; }
+.cvd .cvd__dev pre { border: 2px solid transparent; border-radius: 16px; background: linear-gradient(#050d2b, #050d2b) padding-box, var(--vc-frame-ui) border-box; color: #a5f3fc; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.cvd .cvd__retry,
+.cvd .cvd__proof a { border: 2px solid transparent; background: linear-gradient(#0a1540, #0a1540) padding-box, var(--vc-frame-ui) border-box; }
+
+@keyframes vcSweep { 55%, 100% { transform: translateX(110%); } }
+@media (prefers-reduced-motion: reduce) {
+    .cvd .cvd__input-shell,
+    .cvd .cvd__submit::after,
+    .cvd .cvd__extras .cvd__chip::after { animation: none; }
+}
+
+/* ===== Layout: buttons in one row, code panel ends where the certificate ends ===== */
+@media (min-width: 992px) {
+    .cvd .cvd__card { display: flex; flex-direction: column; }
+    .cvd .cvd__state { flex: 1; }
+    .cvd .cvd__extras { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: stretch; gap: 10px; }
+    .cvd .cvd__chip[hidden] + .cvd__dev { grid-column: 1 / -1; }
+    .cvd .cvd__extras .cvd__chip { height: 52px; white-space: nowrap; }
+    .cvd .cvd__dev,
+    .cvd .cvd__dev[open] { width: 100%; min-width: 0; }
+    .cvd .cvd__dev summary { display: flex; width: 100%; height: 52px; padding: 0 12px; line-height: 1.3; }
+
+    .cvd:has(.cvd__dev[open]:not([hidden])) .cvd__container { align-items: stretch; }
+    .cvd:has(.cvd__dev[open]:not([hidden])) .cvd__intro { display: flex; flex-direction: column; align-self: stretch; }
+    .cvd .cvd__eyebrow { align-self: flex-start; }
+    .cvd:has(.cvd__dev[open]:not([hidden])) .cvd__extras { flex: 1 1 0; min-height: 210px; }
+    .cvd:has(.cvd__dev[open]:not([hidden])) .cvd__dev pre { position: absolute; top: 62px; bottom: 0; inset-inline: 0; max-height: none; margin: 0; }
+    .cvd:has([data-cvd-state="error"]:not([hidden])):has(.cvd__dev[open]) .cvd__proof { margin-top: 10px; }
+}
+@media (max-width: 991px) {
+    .cvd .cvd__extras { align-items: stretch; width: min(100%, 560px); margin-inline: auto; }
+    .cvd .cvd__dev,
+    .cvd .cvd__dev[open] { width: 100%; }
+    .cvd .cvd__dev summary { display: flex; width: 100%; }
+}
