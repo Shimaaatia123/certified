@@ -151,7 +151,7 @@ return [
 
             'instant' => 'Instant',
 
-            'authentic' => '100% Authentic',
+            'authentic' => 'Checked by ID',
 
             'qr_verification' => 'QR Verification',
         ],

@@ -153,8 +153,8 @@ return [
 
             'instant' => 'فوري',
 
-            'authentic' => 'أصلي 100%',
-
+            'authentic' => 'تحقق برقمها',
+            
             'qr_verification' => 'التحقق عبر رمز QR',
         ],
     ],
