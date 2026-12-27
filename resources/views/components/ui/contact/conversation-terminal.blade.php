@@ -17,7 +17,7 @@
             <h3>{{ __('contact.conversation_terminal.message_title') }}</h3>
             <form id="contact-form" class="conversation-terminal__form" method="POST" action="{{ route('contact.send') }}" data-conversation-form novalidate>
                 @csrf
-                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="ct-trap">
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="ct-trap" readonly>
 
                 @foreach (['name' => 'text', 'email' => 'email', 'subject' => 'text', 'message' => null] as $field => $type)
                     <div class="conversation-terminal__field" data-field="{{ $field }}">
