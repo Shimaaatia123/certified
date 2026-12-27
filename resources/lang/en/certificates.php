@@ -178,60 +178,7 @@ return [
         'cta' => ['title' => 'Try it yourself', 'description' => 'Enter a certificate ID and see the result.', 'button' => 'Verify a certificate'],
     ],
 
-    /*
-    |--------------------------------------------------------------------------
-    | Certificate Spotlight
-    |--------------------------------------------------------------------------
-    */
-
-    'spotlight' => [
-
-        'badge' => 'Your Achievement, Our Certification.',
-
-        'title_1' => 'Get Your Certificate.',
-        'title_2' => 'Prove Your Excellence',
-        'description' =>
-            'Complete industry-aligned courses, pass assessments, and receive a verified certificate that showcases your skills and helps you stand out in your career.',
-
-        'primary_btn' => 'Browse Courses',
-
-        'secondary_btn' => "Why It's Trusted",
-
-        'trust' => [
-
-            'verified_title' => '100% Verified',
-            'verified_text' => 'Authentic Certificates',
-
-            'secure_title' => 'Secure & Safe',
-            'secure_text' => 'End-to-End Security',
-
-            'instant_title' => 'Instant Access',
-            'instant_text' => 'Verify in Seconds',
-        ],
-
-        /*
-        |--------------------------------------------------------------------------
-        | Spotlight Certificate Visual
-        |--------------------------------------------------------------------------
-        */
-
-        'eyebrow' => 'Certified',
-
-        'title' => 'Digital Credential',
-
-        'achievement' => 'ACHIEVEMENT',
-
-        'secure_id' => 'Secure ID',
-
-        'verified' => 'Verified',
-
-        'authentic' => '100% Authentic',
-
-        'instant' => 'Instant',
-
-        'qr_verification' => 'QR Verification',
-    ],
-
+   
     /*
     |--------------------------------------------------------------------------
     | Certificate Verification

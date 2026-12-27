@@ -7,17 +7,6 @@ html { scroll-behavior: smooth; }
 .cert-tasks *, .cert-tasks *::before { box-sizing: border-box; }
 .cert-tasks__container { position: relative; width: min(100% - 32px, 1200px); margin-inline: auto; }
 
-/* light lines: the light uses the same path as the line, so it cannot leave it */
-.cert-tasks__line { position: absolute; left: 0; width: 100%; height: 80px; fill: none; pointer-events: none; }
-.cert-tasks__line--top { top: 0; }
-.cert-tasks__line--bottom { bottom: 0; }
-.cert-tasks__track { stroke: #0a6fd0; stroke-width: 1.5; }
-.cert-tasks__light { stroke: #e8fbff; stroke-width: 2.5; stroke-linecap: round;
-    stroke-dasharray: 7 200; stroke-dashoffset: 7; animation: ct-run 6s linear infinite; }
-.cert-tasks__light--soft { stroke: #23b8ff; stroke-width: 8; opacity: .35; }
-.cert-tasks__line--bottom .cert-tasks__light { animation-direction: reverse; animation-delay: -3s; }
-@keyframes ct-run { to { stroke-dashoffset: -100; } }
-
 .cert-tasks__header { max-width: 720px; margin: 0 auto 48px; text-align: center; }
 .cert-tasks__title { margin: 0 0 16px; color: inherit; font-size: clamp(1.8rem, 4.5vw, 3.2rem); font-weight: 800; line-height: 1.3; }
 .cert-tasks__title span { display: block; }
@@ -59,5 +48,5 @@ html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .cert-tasks__light { display: none; }
+   
 }

@@ -4,7 +4,7 @@
 
 @push('styles')
     {{-- Certificates page CSS (original order kept: cascade depends on it) --}}
-    @foreach (['certificates', 'journey', 'trust-system', 'certificate-cta', 'certificate-tasks', 'certificate-spotlight', 'verification-demo', 'verification-card'] as $name)
+    @foreach (['certificates', 'journey', 'trust-system', 'certificate-cta', 'certificate-tasks', 'verification-demo', 'verification-card'] as $name)
         <link rel="stylesheet" href="{{ asset("css/certificate/$name.css") }}?v={{ filemtime(public_path("css/certificate/$name.css")) }}">
     @endforeach
 @endpush
@@ -15,7 +15,6 @@
     <script src="{{ asset('js/certificate/journey.js') }}" defer></script>
     <script src="{{ asset('js/certificate/certificate-cta.js') }}"></script>
     <script src="{{ asset('js/certificate/certificate-tasks.js') }}"></script>
-    <script src="{{ asset('js/certificate/cert-spotlight.js') }}"></script>
 
     {{-- QR Code Generator: must load before verification-demo.js (it uses it) --}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
