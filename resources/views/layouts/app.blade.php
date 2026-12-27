@@ -66,7 +66,9 @@
 
     @stack('styles')
 
-    {{-- @vite(['resources/sass/app.scss', 'resources/js/app.js']) --}}
+   <link rel="stylesheet" href="{{ asset('css/ui.css') }}?v={{ filemtime(public_path('css/ui.css')) }}"> 
+
+  {{-- @vite(['resources/sass/app.scss', 'resources/js/app.js']) --}}
 
 
 

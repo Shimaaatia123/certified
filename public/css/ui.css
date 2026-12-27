@@ -1,0 +1,221 @@
+/* Certified UI identity: colors only, no layout rules */
+:root {
+    --ui-grad: linear-gradient(115deg, #0e7490, #2563eb 50%, #be185d);
+    --ui-ring-line: linear-gradient(135deg, #22d3ee, #3b82f6, #a855f7);
+    --ui-surface: linear-gradient(150deg, #0e4560, #14256b 40%, #331a70 75%, #5b1748);
+    --ui-gold: #fde6a8;
+}
+
+/* Primary buttons */
+body :is(.nb-btn--primary, .footer-btn--solid, .hh-btn--primary, .ab-btn--primary,
+    .about-hero__button--primary, .cert-hero__button--primary,
+    .cert-spotlight__button--primary, .cert-cta__button--primary,
+    .cert-journey__play, .cert-trust__verify-btn, .course-cta-btn-primary,
+    .ch__btn:not(.ch__btn--ghost), .ct-send, .cvd__submit),
+body :is(.nb-btn--primary, .footer-btn--solid, .hh-btn--primary, .ab-btn--primary,
+    .about-hero__button--primary, .cert-hero__button--primary,
+    .cert-spotlight__button--primary, .cert-cta__button--primary,
+    .cert-journey__play, .cert-trust__verify-btn, .course-cta-btn-primary,
+    .ch__btn:not(.ch__btn--ghost), .ct-send, .cvd__submit):hover {
+    background-image: var(--ui-grad);
+    color: #fff;
+}
+
+/* Verify card: same family as the valid certificate */
+body .cvd__card {
+    border: 2px solid transparent;
+    background: var(--ui-surface) padding-box, var(--ui-ring-line) border-box;
+}
+
+/* Contact form panel */
+body .ct-panel { background: var(--ui-surface); color: #e8eeff; }
+body .ct-panel h3 { color: var(--ui-gold); }
+body .ct-counter { color: #b8c6ea; }
+body .conversation-terminal__field small,
+body .ct-status { color: #fecdd3; }
+
+body .ct-chips button {
+    background: rgba(255, 255, 255, .08);
+    border-color: rgba(147, 197, 253, .5);
+    color: #fff;
+}
+body .ct-chips button:hover { background: var(--ui-grad); }
+
+body .conversation-terminal__field :is(input, textarea):focus,
+body .cvd__input-shell:focus-within {
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, .45);
+}
+
+/* Main headings */
+body :is(.cert-spotlight__title-line, .cert-cta__title, .cert-cta__title span,
+    .cert-tasks__title span, .cert-trust__title, .footer-verify__title) {
+    background-image: linear-gradient(90deg, #67e8f9, #93c5fd 50%, #f9a8d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+body .cert-spotlight__title-line::after { -webkit-text-fill-color: #f9a8d4; }
+
+/* Secondary buttons + footer GitHub tiles */
+body :is(.cert-spotlight__button--secondary, .cert-cta__button--secondary, .footer-tile),
+body :is(.cert-spotlight__button--secondary, .cert-cta__button--secondary, .footer-tile):hover {
+    border: 2px solid transparent;
+    background: linear-gradient(120deg, #0f3a5c, #1b2d78 55%, #5b1c55) padding-box,
+        var(--ui-ring-line) border-box;
+}
+
+/* Footer role pill + "Verify a certificate" button */
+body .footer-dev__role,
+body .cert-tasks__cta a,
+body .cert-tasks__cta a:hover { background: var(--ui-grad); color: #fff; }
+
+/* Big cards edge */
+body :is(.cert-cta__card, .cert-spotlight__card, .cert-tasks__cta, .cert-trust__card) {
+    border: 2px solid transparent;
+    background: var(--ui-surface) padding-box, var(--ui-ring-line) border-box;
+}
+
+/* Six cards: each keeps its own color (--c) */
+body .cert-tasks__card {
+    background: linear-gradient(160deg, rgba(var(--c), .24), #0b1440 55%, rgba(190, 24, 93, .22));
+    box-shadow: inset 0 3px 0 rgb(var(--c)), 0 16px 34px rgba(var(--c), .14);
+}
+
+/* Contact inputs: same edge as the Verify box */
+body .conversation-terminal__field :is(input, textarea) {
+    border: 2px solid transparent;
+    background: linear-gradient(#fff, #fff) padding-box, var(--ui-ring-line) border-box;
+}
+
+/* Headings */
+body :is(#certificate-journey .cert-journey__title,
+    #certificate-journey .cert-journey__title span, #certificate-trust .cert-trust__title) {
+    background-image: linear-gradient(90deg, #67e8f9, #93c5fd 50%, #f9a8d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Sample student name */
+body .cert-hero__body h3 { color: var(--ui-gold); border-bottom: 2px solid rgba(253, 230, 168, .55); padding-bottom: 8px; }
+html:not([dir="rtl"]) body .cert-hero__body h3 { font-family: Georgia, serif; font-style: italic; }
+
+/* Cards */
+body :is(.cert-hero__certificate, .cert-hero__fact, .cert-hero__float,
+    #certificate-journey .cert-journey__card, .hh-card, .footer-flow li,
+    .footer-nav a, .footer-place) {
+    border: 2px solid transparent;
+    background: var(--ui-surface) padding-box, var(--ui-ring-line) border-box;
+}
+
+/* Secondary buttons */
+body :is(.cert-hero__button--secondary, .hh-btn--ghost),
+body :is(.cert-hero__button--secondary, .hh-btn--ghost):hover {
+    border: 2px solid transparent;
+    background: linear-gradient(120deg, #0f3a5c, #1b2d78 55%, #5b1c55) padding-box,
+        var(--ui-ring-line) border-box;
+}
+
+/* Journey button and section labels */
+body #certificate-journey .cert-journey__play,
+body #certificate-journey .cert-journey__play:hover {
+    background: var(--ui-grad);
+    color: #fff;
+    border: 0;
+    padding: 16px 36px;
+    box-shadow: 0 14px 34px rgba(37, 99, 235, .45);
+}
+body :is(#certificate-journey .cert-journey__badge, #certificate-trust .cert-trust__badge) {
+    background: var(--ui-grad);
+    color: #fff;
+    font-size: 1.05rem;
+    padding: 10px 24px;
+}
+
+/* Darker seam between Journey and Verification */
+body #certificate-journey.cert-journey { background: linear-gradient(180deg, #0a1433, #14256b 55%, #0a1433); padding-bottom: 56px; }
+body #certificate-trust { background: linear-gradient(180deg, #0a1433, #0f1b4a); padding-top: 64px; }
+
+/* Equal journey cards */
+@media (min-width: 768px) {
+    body #certificate-journey .cert-journey__steps { grid-auto-rows: 1fr; }
+}
+
+/* Hero title: one gradient across all three lines */
+body .cert-hero__title {
+    background-image: linear-gradient(175deg, #67e8f9 10%, #93c5fd 50%, #f9a8d4 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+body .cert-hero__title .cert-hero__title-highlight { background: none; animation: none; }
+
+/* Verification section */
+body #certificate-trust.cert-trust {
+    background: linear-gradient(180deg, #0a1433, #16285f 50%, #0a1433);
+}
+body #certificate-trust.cert-trust :is(.cert-trust__card, .cert-trust__panel, .cert-trust__roadmap) {
+    border: 2px solid transparent;
+    background: var(--ui-surface) padding-box, var(--ui-ring-line) border-box;
+}
+body #certificate-trust.cert-trust .cert-trust__verify-btn,
+body #certificate-trust.cert-trust .cert-trust__verify-btn:hover {
+    background: var(--ui-grad);
+    color: #fff;
+}
+
+body .cert-hero__badge {
+    background: var(--ui-grad);
+    border: 1px solid rgba(255, 255, 255, .35);
+    color: #fff;
+    box-shadow: 0 10px 28px rgba(37, 99, 235, .45);
+}
+body .cert-hero__badge i { color: var(--ui-gold); }
+
+body #certificate-journey .cert-journey__icon,
+body #certificate-trust.cert-trust .cert-trust__card-icon {
+    background: var(--ui-grad);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, .4);
+}
+
+/* Home hero: title */
+body .hh-title {
+    padding-bottom: .12em;
+    background-image: linear-gradient(175deg, #67e8f9 10%, #93c5fd 50%, #f9a8d4 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+body .hh-title .hh-grad { background: none; animation: none; }
+
+/* Demo badge with a moving shine */
+body .hh-eyebrow {
+    position: relative;
+    overflow: hidden;
+    background: var(--ui-grad);
+    border-color: rgba(255, 255, 255, .4);
+    color: #fff;
+    box-shadow: 0 10px 28px rgba(37, 99, 235, .45);
+}
+body .hh-eyebrow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .45), transparent 65%);
+    transform: translateX(-110%);
+    animation: uiShine 3.5s ease-in-out infinite;
+}
+body .hh-eyebrow__dot { background: var(--ui-gold); }
+@keyframes uiShine { 55%, 100% { transform: translateX(110%); } }
+@media (prefers-reduced-motion: reduce) { body .hh-eyebrow::after { animation: none; } }
+
+/* Card button, floating chips and note */
+body .hh-field__btn { background: var(--ui-grad); }
+body .hh-chip {
+    border: 2px solid transparent;
+    background: var(--ui-surface) padding-box, var(--ui-ring-line) border-box;
+}
+body .hh-card__note { padding-bottom: 28px; }

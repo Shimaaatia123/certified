@@ -12,19 +12,6 @@
 
 <section class="cert-tasks" id="certificate-tasks" aria-labelledby="cert-tasks-title">
 
-    <div class="cert-tasks__lines" aria-hidden="true">
-        <svg class="cert-tasks__line cert-tasks__line--top" viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
-            <path class="cert-tasks__track" d="M0 18 Q720 92 1440 18" pathLength="100"/>
-            <path class="cert-tasks__light cert-tasks__light--soft" d="M0 18 Q720 92 1440 18" pathLength="100"/>
-            <path class="cert-tasks__light" d="M0 18 Q720 92 1440 18" pathLength="100"/>
-        </svg>
-        <svg class="cert-tasks__line cert-tasks__line--bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
-            <path class="cert-tasks__track" d="M0 62 Q720 -12 1440 62" pathLength="100"/>
-            <path class="cert-tasks__light cert-tasks__light--soft" d="M0 62 Q720 -12 1440 62" pathLength="100"/>
-            <path class="cert-tasks__light" d="M0 62 Q720 -12 1440 62" pathLength="100"/>
-        </svg>
-    </div>
-
     <div class="cert-tasks__container">
         <header class="cert-tasks__header">
             <h2 class="cert-tasks__title" id="cert-tasks-title">
