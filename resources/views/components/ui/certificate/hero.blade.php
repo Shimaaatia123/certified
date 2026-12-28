@@ -75,7 +75,9 @@
                     <header class="cert-hero__header">
                         <span class="cert-hero__logo"><i class="fa-solid fa-graduation-cap"></i></span>
                         <div>
-                            <h2>{{ __('certificates.hero.brand') }}</h2>
+                        <h2 class="cert-word">
+                         <bdi dir="ltr"><span class="cert-word__c">{{ mb_substr(__('certificates.hero.brand'), 0, 1) }}</span><span class="cert-word__rest">{{ mb_substr(__('certificates.hero.brand'), 1) }}</span></bdi>
+                        </h2>
                             <p>{{ __('certificates.hero.sample_text') }}</p>
                         </div>
 

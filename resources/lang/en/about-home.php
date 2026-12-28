@@ -24,7 +24,7 @@ return [
     'next_title' => 'On the roadmap',
     'next_1' => 'Store each certificate fingerprint and compare it at verification time. Today the SHA-256 fingerprint is calculated on request.',
     'next_2' => 'Bring the management API back, protected with Sanctum and an admin role.',
-    'note' => 'Statistics, reviews and company names on this site are sample data.',
+    'note' => 'The sample certificate shown on this site is for illustration only.',
 
     'cta_verify' => 'Verify a certificate',
     'cta_courses' => 'Browse courses',
