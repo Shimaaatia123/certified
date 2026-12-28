@@ -13,7 +13,6 @@
     {{-- Certificates page JS (original order kept) --}}
     <script src="{{ asset('js/certificate/certificates.js') }}"></script>
     <script src="{{ asset('js/certificate/journey.js') }}" defer></script>
-    <script src="{{ asset('js/certificate/certificate-cta.js') }}"></script>
     <script src="{{ asset('js/certificate/certificate-tasks.js') }}"></script>
 
     {{-- QR Code Generator: must load before verification-demo.js (it uses it) --}}
@@ -28,6 +27,7 @@
    <x-ui.certificate.journey />
    <x-ui.section-divider />
    <x-ui.certificate.trust-system />
+   <x-ui.section-divider />
    <x-ui.certificate.certificate-cta />
    <x-ui.section-divider />
    <x-ui.certificate.tasks />

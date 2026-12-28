@@ -122,39 +122,12 @@ return [
         'primary_btn' => 'Browse Courses',
         'secondary_btn' => 'Why Certificates Matter',
 
-        'trust' => [
-
-            'verified' => 'Verified credentials',
-            'secure' => 'Secure verification',
-            'instant' => 'Instant validation',
-        ],
-
-        /*
-        |--------------------------------------------------------------------------
-        | CTA Certificate Visual
-        |--------------------------------------------------------------------------
-        */
-
-        'visual' => [
-
-            'brand' => 'Certified',
-
-            'credential' => 'Digital Credential',
-
-            'verified_certificate' => 'VERIFIED CERTIFICATE',
-
-            'achievement' => 'ACHIEVEMENT',
-
-            'secure_id' => 'Secure ID',
-
-            'verified' => 'Verified',
-
-            'instant' => 'Instant',
-
-            'authentic' => 'Checked by ID',
-
-            'qr_verification' => 'QR Verification',
-        ],
+    'proof' => [
+    'code' => ['title' => 'Verification code', 'text' => 'The controller that looks up a certificate and answers the request.'],
+    'tests' => ['title' => 'Feature tests', 'text' => 'Missing, unknown, valid and revoked certificates are each tested.'],
+    'routes' => ['title' => 'Public API routes', 'text' => 'The public endpoints only read data.'],
+    'link' => 'View on GitHub',
+],
     ],
 
     /*
