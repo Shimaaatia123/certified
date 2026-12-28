@@ -7,6 +7,8 @@
         ['key' => 'https', 'icon' => 'fa-lock', 'hash' => '9dfeefb'],
         ['key' => 'storage', 'icon' => 'fa-hard-drive', 'hash' => 'ca423ae'],
         ['key' => 'honest', 'icon' => 'fa-fingerprint', 'hash' => null],
+        ['key' => 'delete', 'icon' => 'fa-trash-can', 'hash' => 'a87464b'],
+        ['key' => 'claims', 'icon' => 'fa-scale-balanced', 'hash' => 'd53709b'],
     ];
     $total = count($items);
 @endphp

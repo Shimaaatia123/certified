@@ -68,8 +68,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (toggle) toggle.addEventListener("click", () => { state.user = !state.user; sync(); });
 
     // pause while the mouse is over the slider or the keyboard focus is inside it
-    slider.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { state.hover = true; sync(); } });
-    slider.addEventListener("pointerleave", () => { state.hover = false; sync(); });
+    // pause only over the card and the controls, not the empty space around them
+   slider.querySelectorAll(".ff-track, .ff-controls").forEach((area) => {
+    area.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { state.hover = true; sync(); } });
+    area.addEventListener("pointerleave", () => { state.hover = false; sync(); });
+   });
     slider.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) { state.focus = true; sync(); } });
     slider.addEventListener("focusout", (e) => { if (!slider.contains(e.relatedTarget)) { state.focus = false; sync(); } });
 

@@ -262,3 +262,19 @@ body .cert-cta__badge i { color: var(--ui-gold); font-size: 1.2rem; animation: u
 @keyframes uiLift { 50% { transform: translate(2px, -4px); } }
 #coursesGrid { scroll-margin-top: 130px; }
 @media (prefers-reduced-motion: reduce) { body :is(.cert-word__c, .cert-word__rest, .cert-hero__ribbon, .cert-cta__badge i) { animation: none; } }
+
+/* Found and fixed: slider controls */
+body #fixes .ff-controls { width: fit-content; max-width: 100%; margin-inline: auto; padding: 8px 12px; border: 2px solid transparent; border-radius: 99px; background: var(--ui-surface) padding-box, var(--ui-ring-line) border-box; box-shadow: 0 14px 34px rgba(0, 0, 0, .35); }
+body #fixes .ff-arrow { border: 0; border-radius: 50%; background: var(--ui-grad); color: #fff; box-shadow: 0 8px 18px rgba(37, 99, 235, .4); }
+body #fixes .ff-arrow:hover { filter: brightness(1.15); }
+body #fixes .ff-play { border-radius: 50%; border-color: rgba(103, 232, 249, .55); color: #67e8f9; }
+body #fixes .ff-dot[aria-current="true"] { background: var(--ui-grad); box-shadow: 0 0 10px rgba(103, 232, 249, .7); }
+body #fixes .ff-count { color: var(--ui-gold); }
+@media (max-width: 520px) {
+    body #fixes .ff-controls { flex-wrap: nowrap; gap: 6px; padding: 6px 8px; }
+    body #fixes .ff-count { display: none; }
+    body #fixes :is(.ff-arrow, .ff-play) { flex-shrink: 0; width: 38px; height: 38px; }
+    body #fixes .ff-dots { gap: 6px; padding-inline: 2px; }
+    body #fixes .ff-dot { width: 8px; height: 8px; }
+    body #fixes .ff-dot[aria-current="true"] { width: 20px; }
+}
