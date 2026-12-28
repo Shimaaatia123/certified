@@ -10,12 +10,11 @@
 body :is(.nb-btn--primary, .footer-btn--solid, .hh-btn--primary, .ab-btn--primary,
     .about-hero__button--primary, .cert-hero__button--primary,
     .cert-spotlight__button--primary, .cert-cta__button--primary,
-    .cert-journey__play, .cert-trust__verify-btn, .course-cta-btn-primary,
-    .ch__btn:not(.ch__btn--ghost), .ct-send, .cvd__submit),
+    .cert-journey__play, .cert-trust__verify-btn,    .ch__btn:not(.ch__btn--ghost), .ct-send, .cvd__submit),
 body :is(.nb-btn--primary, .footer-btn--solid, .hh-btn--primary, .ab-btn--primary,
     .about-hero__button--primary, .cert-hero__button--primary,
     .cert-spotlight__button--primary, .cert-cta__button--primary,
-    .cert-journey__play, .cert-trust__verify-btn, .course-cta-btn-primary,
+    .cert-journey__play, .cert-trust__verify-btn,
     .ch__btn:not(.ch__btn--ghost), .ct-send, .cvd__submit):hover {
     background-image: var(--ui-grad);
     color: #fff;
