@@ -25,15 +25,22 @@
 @endpush
 
 @section('content')
-    {{-- Home sections, in display order --}}
-    <x-ui.home.hero />
-    <x-ui.home.trusted />
-    <x-ui.home.about />
-    <x-ui.home.features />
-    <x-ui.home.testimonials />
-    <x-ui.home.stats />
-    <x-ui.home.faq />
-    <x-ui.home.call-to-action />
+{{-- Home sections, in display order --}}
+<x-ui.home.hero />
+<x-ui.section-divider />
+<x-ui.home.trusted />
+<x-ui.section-divider />
+<x-ui.home.about />
+<x-ui.section-divider />
+<x-ui.home.features />
+<x-ui.section-divider />
+<x-ui.home.testimonials />
+<x-ui.section-divider />
+<x-ui.home.stats />
+<x-ui.section-divider />
+<x-ui.home.faq />
+<x-ui.section-divider />
+<x-ui.home.call-to-action />
 
     {{-- Shared layout components --}}
     <x-ui.footer />
