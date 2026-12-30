@@ -282,3 +282,16 @@ body #fixes .ff-count { color: var(--ui-gold); }
 /* Home: the signature divider replaces the old section lines */
 body :is(.tr, .ab, .ft, .ff, .sn, .sec-line)::before { display: none; }
 body :is(.tr.tr, .ab.ab, .ft.ft, .ff.ff, .sn.sn) { padding-block: clamp(52px, 5vw, 72px); }
+
+/* Footer email: animated gradient edge */
+body .footer-email__link {
+    border: 2px solid transparent;
+    background: linear-gradient(120deg, #0f3a5c, #1b2d78 55%, #5b1c55) padding-box,
+        linear-gradient(100deg, #2dd4bf, #7dd3fc, #f9a8d4, #2dd4bf) border-box;
+    background-size: 100% 100%, 250% 100%;
+    color: #fde6a8;
+    animation: uiMail 6s linear infinite;
+}
+body .footer-email__link:hover { color: #fff; }
+@keyframes uiMail { to { background-position: 0 0, -250% 0; } }
+@media (prefers-reduced-motion: reduce) { body .footer-email__link { animation: none; } }
