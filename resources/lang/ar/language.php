@@ -110,6 +110,7 @@ return [
     "Professional" => "احترافي",
     "Popular" => "شائع",
     "Featured" => "مميز",
+    "New" => "جديد",
 
     "6 Weeks" => "6 أسابيع",
     "8 Weeks" => "8 أسابيع",

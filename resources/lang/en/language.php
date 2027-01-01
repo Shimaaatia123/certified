@@ -109,6 +109,7 @@ return [
     "Advanced" => "Advanced",
     "Popular" => "Popular",
     "Featured" => "Featured",
+    "New" => "New",
     "Professional" => "Professional",
 
     /*
