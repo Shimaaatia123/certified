@@ -40,7 +40,7 @@ class ExamController extends Controller
             'total_marks' => ['required', 'numeric', 'min:1'],
             'pass_marks'  => ['required', 'numeric', 'lt:total_marks'],
             'duration'    => ['required', 'numeric', 'min:1'],
-            'status'      => ['required'],
+            'status'      => ['required', 'in:0,1'],
         ]);
 
         Exam::create([
@@ -81,7 +81,7 @@ class ExamController extends Controller
 
             'duration'    => ['required', 'numeric', 'min:1'],
 
-            'status'      => ['required'],
+            'status'      => ['required', 'in:0,1'],
 
         ]);
 
