@@ -12,11 +12,11 @@
 
     // Each page has its own icon and colour pair (--a / --b).
     $links = [
-        ['route' => 'home',          'match' => 'home',         'label' => 'navbar.home',         'icon' => 'fa-house',          'a' => '#3b82f6', 'b' => '#38bdf8'],
-        ['route' => 'courses.route', 'match' => 'courses.*',    'label' => 'navbar.courses',      'icon' => 'fa-graduation-cap', 'a' => '#8b5cf6', 'b' => '#6366f1'],
-        ['route' => 'certificates',  'match' => 'certificates', 'label' => 'navbar.certificates', 'icon' => 'fa-award',          'a' => '#f59e0b', 'b' => '#f97316'],
-        ['route' => 'about',         'match' => 'about',        'label' => 'navbar.about',        'icon' => 'fa-circle-info',    'a' => '#10b981', 'b' => '#2dd4bf'],
-        ['route' => 'contact',       'match' => 'contact',      'label' => 'navbar.contact',      'icon' => 'fa-envelope',       'a' => '#f43f5e', 'b' => '#ec4899'],
+        ['route' => 'home',          'match' => 'home',         'label' => 'navbar.home',         'icon' => 'fa-house',          'a' => '#0e7490', 'b' => '#2563eb'],
+        ['route' => 'courses.route', 'match' => 'courses.*',    'label' => 'navbar.courses',      'icon' => 'fa-graduation-cap', 'a' => '#be185d', 'b' => '#0e7490'],
+        ['route' => 'certificates',  'match' => 'certificates', 'label' => 'navbar.certificates', 'icon' => 'fa-award',          'a' => '#2563eb', 'b' => '#be185d'],
+        ['route' => 'about',         'match' => 'about',        'label' => 'navbar.about',        'icon' => 'fa-circle-info',    'a' => '#0e7490', 'b' => '#0284c7'],
+        ['route' => 'contact',       'match' => 'contact',      'label' => 'navbar.contact',      'icon' => 'fa-envelope',       'a' => '#db2777', 'b' => '#0284c7'],
     ];
 @endphp
 
@@ -58,6 +58,11 @@
 
         {{-- Actions --}}
         <div class="nb-actions">
+
+            <a href="{{ route('certificates') }}#verification-demo" class="nb-verify" aria-label="{{ app()->getLocale() === 'ar' ? 'تحقق من شهادة' : 'Verify a certificate' }}">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <span>{{ app()->getLocale() === 'ar' ? 'تحقق' : 'Verify' }}</span>
+            </a>
 
             {{-- Language: one click, no dropdown --}}
             <a href="{{ LaravelLocalization::getLocalizedURL($otherLocale) }}"
@@ -187,6 +192,11 @@
     </nav>
 
     {{-- Language: tap to switch --}}
+        <a href="{{ route('certificates') }}#verification-demo" class="nb-dverify" aria-label="{{ app()->getLocale() === 'ar' ? 'تحقق من شهادة' : 'Verify a certificate' }}">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>{{ app()->getLocale() === 'ar' ? 'تحقق' : 'Verify' }}</span>
+        </a>
+
     <div class="nb-box">
         <span class="nb-box__title">
             <i class="fa-solid fa-globe" aria-hidden="true"></i>

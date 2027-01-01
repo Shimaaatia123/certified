@@ -114,13 +114,20 @@
 
     var lastFocus = null;
 
+    // while the drawer is open, the page behind it can't be reached by Tab or a screen reader
+    function lockPage(locked) {
+        document.querySelectorAll(".nb, .app-main, footer, .demo-note").forEach(function (el) { el.inert = locked; });
+    }
+
     function setDrawer(open) {
         if (!drawer || !burger) return;
 
         if (open) {
             lastFocus = document.activeElement;
+            lockPage(true);
             drawer.removeAttribute("inert");
         } else {
+            lockPage(false);
             // move focus out first, otherwise the browser warns about hidden focus
             if (drawer.contains(document.activeElement)) {
                 (lastFocus && lastFocus.focus ? lastFocus : burger).focus();
