@@ -72,6 +72,7 @@
 
 
 
+    <link rel="stylesheet" href="{{ asset('css/demo-note.css') }}">
 </head>
 
 <body class="app-body">
@@ -97,36 +98,15 @@
             @yield('content')
         </main>
 
-               {{-- Demo notice: tells visitors which data is sample data --}}
-        
         {{-- Demo notice: tells visitors which data is sample data --}}
+        @php($arabic = app()->getLocale() === 'ar')
         <div role="note" class="demo-note">
-            <i class="bi bi-info-circle-fill demo-note__icon" aria-hidden="true"></i>
-            <p class="demo-note__text">
-                <strong>{{ app()->getLocale() === 'ar' ? 'مشروع تجريبي' : 'Demo project' }}</strong>
-                <span>{{ app()->getLocale() === 'ar' ? 'الكورسات والشهادات بيانات للعرض فقط' : 'Courses and certificates are sample data' }}</span>
-            </p>
+            <span class="demo-note__badge"><i class="bi bi-stars" aria-hidden="true"></i>{{ $arabic ? 'مشروع تجريبي' : 'Demo project' }}</span>
+            <p class="demo-note__text">{{ $arabic ? 'الكورسات والشهادات بيانات للعرض فقط' : 'Courses and certificates are sample data' }}</p>
+            <a class="demo-note__link" href="https://github.com/Shimaaatia123/certified" target="_blank" rel="noopener">
+                <i class="bi bi-github" aria-hidden="true"></i>{{ $arabic ? 'الكود على GitHub' : 'Source on GitHub' }}
+            </a>
         </div>
-
-        <style>
-            /* A normal strip at the end of the page on every screen, so it never covers content */
-            .demo-note {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 10px;
-                padding: 12px 16px;
-                background: #0b1430;
-                border-top: 1px solid rgba(148, 163, 184, .22);
-                color: #cbd5e1;
-                font-size: 12px;
-                line-height: 1.5;
-            }
-
-            .demo-note__icon { color: #fbbf24; font-size: 18px; }
-            .demo-note__text { margin: 0; }
-            .demo-note__text strong { display: block; color: #fff; }
-        </style>
 
     </div>
 

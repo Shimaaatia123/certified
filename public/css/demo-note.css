@@ -1,0 +1,12 @@
+/* Demo notice shown under every page */
+#app { display:flex; flex-direction:column; min-height:100vh; }
+.app-main { flex:1 0 auto; }
+.demo-note { position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 22px; padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px)); background:radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 2px) 0 0/83px 47px,#0b1535; color:#cbd5e1; font-size:14px; line-height:1.6; }
+.demo-note::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,#ec4899,#2563eb,#0e7490,#38bdf8,#ec4899); background-size:200% 100%; animation:demoLine 6s linear infinite; }
+.demo-note__badge { display:inline-flex; align-items:center; gap:8px; padding:7px 18px; border-radius:99px; background:linear-gradient(115deg,#0e7490,#2563eb 50%,#be185d); color:#fff; font-weight:800; box-shadow:0 0 22px rgba(56,189,248,.35); }
+.demo-note__text { margin:0; text-align:center; }
+.demo-note__link { display:inline-flex; align-items:center; gap:8px; padding:7px 18px; border:1px solid rgba(148,163,184,.4); border-radius:99px; color:#fff; font-weight:700; text-decoration:none; transition:background .2s,transform .2s; }
+.demo-note__link:hover, .demo-note__link:focus-visible { background:rgba(255,255,255,.12); color:#fff; transform:translateY(-2px); }
+@keyframes demoLine { to { background-position:200% 0; } }
+@media (max-width:575px) { .demo-note { flex-direction:column; gap:12px; } }
+@media (prefers-reduced-motion:reduce) { .demo-note::before { animation:none; } }
