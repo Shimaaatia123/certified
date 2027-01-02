@@ -8,6 +8,8 @@ return [
     'copied' => 'الرابط اتنسخ',
     'revoked_kicker' => 'السجل موجود',
     'revoked_title' => 'الشهادة دي غير سارية',
+    'status_valid' => 'سارية',
+    'status_revoked' => 'ملغية',
     'proof_code' => 'كود التحقق',
     'proof_tests' => 'اختبارات التحقق',
 ];

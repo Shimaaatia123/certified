@@ -146,12 +146,12 @@
 
             </form>
 
-            @php $sample = ''; @endphp
-   <div class="cvd__extras" data-cvd-extras
+            @php $sample = rescue(fn () => \App\Models\Certificate::where('certificate_code', \Database\Seeders\DemoCertificateSeeder::VALID_CODE)->value('certificate_code'), '', false); @endphp   <div class="cvd__extras" data-cvd-extras
      data-revoked-title="{{ __('verify.revoked_title') }}"
      data-revoked-kicker="{{ __('verify.revoked_kicker') }}"
-     data-copied="{{ __('verify.copied') }}">
-    @if ($sample)
+     data-copied="{{ __('verify.copied') }}"
+     data-status-valid="{{ __('verify.status_valid') }}"
+     data-status-revoked="{{ __('verify.status_revoked') }}">    @if ($sample)
         <button type="button" class="cvd__chip" data-cvd-sample="{{ $sample }}">{{ __('verify.sample') }}</button>
     @endif
     <button type="button" class="cvd__chip" data-cvd-share hidden>{{ __('verify.share') }}</button>

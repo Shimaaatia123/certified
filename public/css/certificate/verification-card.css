@@ -44,14 +44,21 @@
 .cvd .cvd__qr-box { border-color: var(--vc-gold); box-shadow: 0 0 20px rgba(245, 210, 122, .35); }
 .cvd .cvd__secure-badge { padding: 5px 16px; border: 1px solid rgba(110, 231, 183, .5); border-radius: 99px; background: rgba(6, 78, 59, .45); color: #a7f3d0; }
 
-/* Revoked keeps a red identity */
+/* Revoked: same certificate, red identity */
 .cvd.is-revoked .cvd__state--result {
     --vc-gold: #fda4af;
-    --vc-paper: linear-gradient(135deg, #3f0713, #7f1d1d 55%, #4c0519);
-    --vc-frame: linear-gradient(120deg, #fb7185, #be123c, #fb7185);
+    --vc-paper: linear-gradient(145deg, #0a1540, #2a0f3d 50%, #5f0f24);
+    --vc-frame: linear-gradient(120deg, #fb7185, #a855f7, #be123c, #fb7185);
 }
-.cvd.is-revoked .cvd__state--result::after { border-color: #fecdd3; background: none; color: #fecdd3; }
-.cvd.is-revoked .cvd__detail-status { color: #4c0519; border-color: #fda4af; background: #fda4af; }
+.cvd.is-revoked .cvd__state--result::after { display: none; }
+.cvd.is-revoked .cvd__state--result .cvd__result-header { margin: 14px 14px 0; border: 1px solid rgba(253, 164, 175, .55); border-radius: 14px; background: linear-gradient(120deg, #9f1239, rgba(159, 18, 57, .35)); }
+.cvd.is-revoked .cvd__state--result h3 { color: #fff; text-shadow: none; }
+.cvd.is-revoked .cvd__result-header .cvd__status-kicker { color: #fecdd3; }
+.cvd.is-revoked .cvd__verified-icon { color: #fff; background: radial-gradient(circle at 35% 30%, #fb7185, #9f1239 70%); box-shadow: 0 0 0 3px #1e1040, 0 0 0 5px #fda4af, 0 0 26px rgba(251, 113, 133, .6); }
+.cvd.is-revoked .cvd__detail:first-child::before { background: linear-gradient(135deg, #fecdd3, #fb7185); }
+.cvd.is-revoked .cvd__detail:nth-child(2) { border-color: rgba(253, 164, 175, .6); box-shadow: 0 0 24px rgba(244, 63, 94, .28); }
+.cvd.is-revoked .cvd__detail:nth-child(2) .cvd__detail-label { background: linear-gradient(135deg, #fecdd3, #fb7185); color: #4c0519; }
+.cvd.is-revoked .cvd__detail-status { color: #fff; border-color: #fda4af; background: #be123c; padding-inline: 10px; white-space: nowrap; }
 
 @keyframes vcBorder { to { background-position: 0 0, 150% 0; } }
 @media (prefers-reduced-motion: reduce) { .cvd .cvd__state--result { animation: none; } }

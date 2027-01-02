@@ -8,6 +8,8 @@ return [
     'copied' => 'Link copied',
     'revoked_kicker' => 'Record found',
     'revoked_title' => 'This certificate is not valid',
+    'status_valid' => 'VALID',
+    'status_revoked' => 'REVOKED',
     'proof_code' => 'Verification code',
     'proof_tests' => 'Verification tests',
 ];

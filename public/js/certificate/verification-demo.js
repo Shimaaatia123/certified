@@ -191,8 +191,7 @@
              * We NEVER assume VALID.
              */
 
-            updateField("status", certificate.status);
-
+            updateField("status", root.querySelector("[data-cvd-extras]")?.getAttribute(`data-status-${String(certificate.status).toLowerCase()}`) || certificate.status);
             updateField("hash", certificate.hash);
 
             /* =====================================================
