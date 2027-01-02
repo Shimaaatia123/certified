@@ -1,5 +1,4 @@
 .sec-line{position:relative;overflow:hidden}
-.sec-line::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#3b82f633,#7dd3fc,#a78bfa,#3b82f633);background-size:200%;animation:sec-shine 5s linear infinite;z-index:2}
 @keyframes sec-shine{to{background-position:200% 0}}
 .hq{background:radial-gradient(60% 50% at 80% 0,#1d4ed855,transparent),#050f2e;color:#fff;padding:clamp(28px,3vw,44px) 0}
 .hq-head{text-align:center;margin-bottom:26px}
@@ -36,4 +35,4 @@
 @keyframes hq-turn{to{--hq-turn:360deg}}
 .hq-r:checked+.hq-q+.hq-a code{animation:hq-type 1.2s steps(10) both}
 @keyframes hq-type{from{clip-path:inset(0 0 100% 0)}}
-@media (prefers-reduced-motion:reduce){.sec-line::before,.hq h2,.hq-head::before,.hq-r:checked+.hq-q::after,.hq-r:checked+.hq-q+.hq-a,.hq-r:checked+.hq-q+.hq-a code{animation:none}}
+@media (prefers-reduced-motion:reduce){.hq h2,.hq-head::before,.hq-r:checked+.hq-q::after,.hq-r:checked+.hq-q+.hq-a,.hq-r:checked+.hq-q+.hq-a code{animation:none}}

@@ -18,34 +18,6 @@
 
 .ff *, .ff *::before, .ff *::after { box-sizing: border-box; }
 
-/* divider with the signature touch */
-.ff::before,
-.ff::after {
-    content: "";
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    z-index: 1;
-    width: min(1240px, calc(100% - 32px));
-    height: 1px;
-    margin-inline: auto;
-    pointer-events: none;
-}
-.ff::before {
-    background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.45) 20%, rgba(34, 211, 238, 0.6) 50%, rgba(96, 165, 250, 0.45) 80%, transparent);
-}
-.ff::after {
-    height: 2px;
-    margin-block-start: -0.5px;
-    background: linear-gradient(90deg, transparent 0, transparent 42%, #7dd3fc 50%, transparent 58%, transparent 100%) 100% 0 / 250% 100% no-repeat;
-    filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.9));
-    animation: ff-sweep 7s ease-in-out infinite;
-}
-@keyframes ff-sweep {
-    from { background-position: 100% 0; }
-    to { background-position: 0% 0; }
-}
-
 /* ---------- background */
 .ff-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .ff-orb { position: absolute; border-radius: 50%; }
@@ -249,7 +221,6 @@
 
 @media (prefers-reduced-motion: reduce) {
     .ff *, .ff *::before, .ff *::after { animation: none !important; transition: none !important; }
-    .ff::after { opacity: 0; }
     .ff-progress, .ff-play { display: none; }
 }
 

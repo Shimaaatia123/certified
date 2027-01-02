@@ -279,8 +279,7 @@ body #fixes .ff-count { color: var(--ui-gold); }
     body #fixes .ff-dot[aria-current="true"] { width: 20px; }
 }
 
-/* Home: the signature divider replaces the old section lines */
-body :is(.tr, .ab, .ft, .ff, .sn, .sec-line)::before { display: none; }
+/* Home: room around the signature divider */
 body :is(.tr.tr, .ab.ab, .ft.ft, .ff.ff, .sn.sn) { padding-block: clamp(52px, 5vw, 72px); }
 
 /* Footer email: animated gradient edge */

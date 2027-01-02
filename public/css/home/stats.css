@@ -42,45 +42,6 @@
             mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 100%);
 }
 
-/* =========================================================
-   DIVIDER  (top edge of the section)
-   Replace with the shared block from trusted.css
-   (.tr::before ...) renamed to .sn to make it identical.
-========================================================= */
-.sn::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2px;
-    z-index: 1;
-    background: linear-gradient(90deg, transparent, var(--sn-blue), var(--sn-cyan), transparent);
-    opacity: .7;
-}
-
-.sn::after {
-    content: "";
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    width: 140px;
-    height: 2px;
-    z-index: 2;
-    background: linear-gradient(90deg, transparent, #fff, transparent);
-    animation: sn-sweep 7s ease-in-out infinite;
-}
-
-@keyframes sn-sweep {
-    0%        { transform: translateX(-160px); }
-    60%, 100% { transform: translateX(100vw); }
-}
-
-[dir="rtl"] .sn::after { animation-name: sn-sweep-rtl; }
-
-@keyframes sn-sweep-rtl {
-    0%        { transform: translateX(160px); }
-    60%, 100% { transform: translateX(-100vw); }
-}
-
 /* ---------- Header ---------- */
 .sn-head {
     max-width: 720px;
@@ -361,8 +322,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .sn::after { display: none; }
-
     .sn-js .sn-reveal {
         opacity: 1;
         transform: none;
