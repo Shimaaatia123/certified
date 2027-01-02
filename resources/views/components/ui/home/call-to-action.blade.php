@@ -13,8 +13,7 @@ $cards = [
     <div class="container">
         <header class="hc-head">
             <span class="hc-badge"><i class="bi bi-cursor-fill" aria-hidden="true"></i> {{ __('cta-home.badge') }}</span>
-            <h2 id="hc-title">{{ __('cta-home.title') }} <span>{{ __('cta-home.highlight') }}</span></h2>
-            <p>{{ __('cta-home.lead') }}</p>
+            <h2 id="hc-title"><span class="hc-title-main">{{ __('cta-home.title') }}</span> <span>{{ __('cta-home.highlight') }}</span></h2>            <p>{{ __('cta-home.lead') }}</p>
         </header>
         <div class="hc-grid">
             @foreach ($cards as $key => $card)

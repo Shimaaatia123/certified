@@ -42,3 +42,11 @@
 @keyframes hc-float{to{transform:translateY(-10px)}}
 @media (max-width:991px){.hc-grid{grid-template-columns:minmax(0,1fr);max-width:540px;margin:auto}}
 @media (prefers-reduced-motion:reduce){.hc h2 span,.hc-card,.hc-tiles i,.hc-badge,.hc-badge i{animation:none}.hc-card{transition:none}}
+
+.hc h2 .hc-title-main {
+    background: linear-gradient(90deg, #fde6a8, #f9a8d4, #c4b5fd, #fde6a8);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
